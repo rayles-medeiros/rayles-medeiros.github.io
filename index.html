@@ -195,6 +195,26 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
 .info-box{display:flex;gap:10px;background:#FBF4EE;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px;color:var(--muted)}
 .info-box svg{flex:none;color:var(--brown);margin-top:1px}
 .wz-foot{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));padding:12px 0 6px;background:linear-gradient(to bottom,rgba(246,236,227,0),var(--bg) 30%);margin-top:8px;z-index:5}
+.coach{position:fixed;inset:0;background:rgba(30,18,8,.72);z-index:70;display:flex;flex-direction:column;align-items:center;padding:16px}
+.coach.pos-baixo{justify-content:flex-start;padding-top:max(40px,env(safe-area-inset-top))}
+.coach.pos-cima{justify-content:flex-end;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+.coach-card{background:#fff;border-radius:20px;padding:18px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.coach-card h3{margin-bottom:10px;color:var(--brown-d)}
+.coach-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line);font-size:16px}
+.coach-step .num{width:30px;height:30px;border-radius:50%;background:var(--brown);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.coach-step .ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#EEF2F8;color:#1C6EF2;vertical-align:middle;margin:0 2px}
+.coach-step .row-ilus{display:flex;align-items:center;gap:10px;background:#F4F4F6;border-radius:10px;padding:9px 12px;margin-top:8px;font-weight:600;color:#222;font-size:15px}
+.coach-step .row-ilus .sq{width:26px;height:26px;border:2px solid #333;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.coach-arrow{position:fixed;width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));pointer-events:none}
+.coach-arrow.baixo-centro{bottom:max(8px,env(safe-area-inset-bottom));left:50%;margin-left:-32px;animation:bdown 1s ease-in-out infinite}
+.coach-arrow.baixo-direita{bottom:max(8px,env(safe-area-inset-bottom));right:10px;animation:bdown 1s ease-in-out infinite}
+.coach-arrow.cima-direita{top:max(6px,env(safe-area-inset-top));right:12px;transform:rotate(180deg);animation:bup 1s ease-in-out infinite}
+@keyframes bdown{0%,100%{translate:0 0}50%{translate:0 10px}}
+@keyframes bup{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.lbl-step{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.opt:disabled{opacity:.55;cursor:not-allowed}
+.datas-mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.datas-mini span{font-size:12px;font-weight:600;background:#E3F2E8;color:var(--ok);border-radius:999px;padding:2px 8px}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;z-index:60;pointer-events:none}
 .toast.show{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -294,15 +314,20 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
 
       <!-- Etapa 2: local -->
       <div class="wz-step" data-step="2" hidden>
-        <div class="stack" id="bkLocal">
-          <button type="button" class="opt opt-lg" data-local="Consultório" aria-pressed="true">
-            <span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span><b>No consultório</b><small id="lblEnd"></small></span>
-          </button>
-          <button type="button" class="opt opt-lg" data-local="Domicílio" aria-pressed="false">
-            <span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-            <span><b>Na minha casa</b><small>Atendimento domiciliar — taxa de deslocamento combinada pelo WhatsApp</small></span>
-          </button>
+        <p class="lbl-step">Cidade</p>
+        <div class="stack" id="bkCidades"></div>
+        <div id="bkTipoWrap" hidden>
+          <p class="lbl-step" style="margin-top:18px">Tipo de atendimento</p>
+          <div class="stack" id="bkLocal">
+            <button type="button" class="opt opt-lg" data-local="Consultório" aria-pressed="false">
+              <span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span><b>No consultório</b><small id="lblEnd"></small></span>
+            </button>
+            <button type="button" class="opt opt-lg" data-local="Domicílio" id="optDomicilio" aria-pressed="false">
+              <span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+              <span><b>Na minha casa</b><small>Atendimento domiciliar — taxa de deslocamento combinada pelo WhatsApp</small></span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -390,12 +415,12 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
       </div>
       <div class="card stack">
         <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <div><h3>Endereço</h3><p class="muted" id="ctEnd"></p><a id="ctMapa" href="#" target="_blank" rel="noopener">Abrir no mapa</a></div></div>
+          <div style="flex:1"><h3>Onde atendo</h3><div id="ctLocais" class="stack" style="gap:10px;margin-top:6px"></div></div></div>
         <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>
           <div><h3>Atendimento domiciliar</h3><p class="muted" id="ctDom"></p></div></div>
       </div>
       <div class="card">
-        <h3 style="margin-bottom:6px">Horário de atendimento</h3>
+        <h3 style="margin-bottom:6px">Horário de atendimento em <span id="ctCidPrinc"></span></h3>
         <div class="hours" id="ctHoras"></div>
       </div>
       <div class="card">
@@ -428,6 +453,17 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
   <button class="btn btn-primary" type="button" id="bnInstalar">Instalar</button>
   <button class="bn-x" type="button" id="bnFechar" aria-label="Fechar aviso">✕</button>
 </div>
+<div class="coach" id="coach" role="dialog" aria-modal="true" aria-labelledby="coachT" hidden>
+  <div class="coach-arrow" id="coachArrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+  </div>
+  <div class="coach-card" id="coachCard">
+    <h3 id="coachT">Instale em 2 toques</h3>
+    <div class="coach-step"><span class="num">1</span><div id="coachP1"></div></div>
+    <div class="coach-step"><span class="num">2</span><div id="coachP2"></div></div>
+    <button class="btn btn-ghost btn-block" type="button" id="coachClose" style="margin-top:12px">Fechar</button>
+  </div>
+</div>
 <div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="sheet">
     <h3 id="sheetT">Instalar o app no celular</h3>
@@ -450,17 +486,26 @@ const CONFIG = {
   whatsapp: "5588921535990",           // DDI + DDD + número, só dígitos
   telefoneExibicao: "(88) 9 2153-5990",
   instagram: "raylesfelicio",
-  endereco: "[Endereço do consultório], Ipaporanga - CE",
-  domiciliar: "Atendimento em casa em Ipaporanga e região, com agendamento prévio. Taxa de deslocamento combinada pelo WhatsApp.",
+  // Cidades de atendimento. A PRIMEIRA é a principal (agenda fixa da semana, ver "expediente").
+  // As outras só têm horários nas datas abertas em "diasCidades" (ou na aba "Cidades" da planilha).
+  locais: [
+    { cidade: "Ipaporanga - CE", endereco: "[Endereço do consultório], Ipaporanga - CE", domicilio: true },
+    { cidade: "Ararendá - CE",   endereco: "[Endereço], Ararendá - CE",                 domicilio: true },
+    { cidade: "Poranga - CE",    endereco: "[Endereço], Poranga - CE",                  domicilio: true }
+  ],
+  // Datas abertas nas outras cidades: [data, cidade, início, fim]
+  // Exemplo: ["2026-12-10", "Ararendá", "08:00", "22:00"],
+  diasCidades: [],
+  domiciliar: "Atendimento em casa, com agendamento prévio. Taxa de deslocamento combinada pelo WhatsApp.",
   // Expediente por dia da semana (0 = domingo ... 6 = sábado): [abre, fecha]. null = fechado.
   expediente: {
     0: null,
-    1: ["08:00","18:00"],
-    2: ["08:00","18:00"],
-    3: ["08:00","18:00"],
-    4: ["08:00","18:00"],
-    5: ["08:00","18:00"],
-    6: ["08:00","12:00"]
+    1: ["08:00","22:00"],
+    2: ["08:00","22:00"],
+    3: ["08:00","22:00"],
+    4: ["08:00","22:00"],
+    5: ["08:00","22:00"],
+    6: ["08:00","22:00"]
   },
   intervaloMin: 30,          // horários de 30 em 30 minutos
   // Pausas sem atendimento (ex.: almoço). Deixe [] para atender o dia todo.
@@ -551,10 +596,13 @@ function fillStatic(){
   $('#ctIg').textContent = `Instagram @${CONFIG.instagram}`;
   $('#ctTel').href = `tel:+${CONFIG.whatsapp}`;
   $('#ctTel').textContent = `Ligar ${CONFIG.telefoneExibicao}`;
-  $('#ctEnd').textContent = CONFIG.endereco;
-  $('#lblEnd').textContent = CONFIG.endereco;
-  $('#ctMapa').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.endereco)}`;
+  $('#ctLocais').innerHTML = CONFIG.locais.map((l,i)=>{
+    const ds = datasDaCidade(i).slice(0,4).map(x=>`<span>${x.data.slice(8,10)}/${x.data.slice(5,7)}</span>`).join('');
+    return `<div><b>${esc(l.cidade)}</b>${i===0?' <span class="muted" style="font-size:13px">(agenda semanal)</span>':''}<p class="muted" style="font-size:14px">${esc(endVis(l))}</p>
+      ${i>0?(ds?`<div class="datas-mini">${ds}</div>`:'<p class="muted" style="font-size:13px">Próximas datas a definir</p>'):''}
+      <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(/\[/.test(l.endereco)?l.cidade:l.endereco)}" target="_blank" rel="noopener" style="font-size:14px">Abrir no mapa</a></div>`; }).join('');
   $('#ctDom').textContent = CONFIG.domiciliar;
+  $('#ctCidPrinc').textContent = CONFIG.locais[0].cidade.split(' - ')[0];
   $('#ctPag').textContent = CONFIG.pagamentos.join(' · ');
   $('#notaCancel').textContent = CONFIG.cancelamento;
   $('#fPag').innerHTML = CONFIG.pagamentos.map(p=>`<option>${esc(p)}</option>`).join('') + '<option>Ainda não sei</option>';
@@ -575,7 +623,24 @@ function svcHTML(s){ return `<div class="svc"><div class="ic">${svg(s.ic)}</div>
 function addMin(hhmm,m){ const [h,mi]=hhmm.split(':').map(Number); const t=h*60+mi+m; return `${pad(Math.floor(t/60)%24)}:${pad(t%60)}`; }
 
 /* ---------- disponibilidade ---------- */
-const remoto = { ocupados:[], bloqueios:[], ok:false };
+const remoto = { ocupados:[], bloqueios:[], cidades:[], ok:false };
+const semAcento = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function idxCidade(nome){ const n=semAcento(nome); const i=CONFIG.locais.findIndex(l=>semAcento(l.cidade)===n || semAcento(l.cidade).split(' - ')[0]===n.split(' - ')[0]); return i; }
+// Todas as datas abertas nas outras cidades: [{data, cidade(idx), ini, fim}]
+function todasDatasCidades(){
+  const lst=[];
+  CONFIG.diasCidades.forEach(([data,cid,ini,fim])=>{ const i=idxCidade(cid); if(i>0) lst.push({data, i, ini:ini||'08:00', fim:fim||'22:00'}); });
+  remoto.cidades.forEach(c=>{ const i=idxCidade(c.cidade); if(i>0 && c.data) lst.push({data:c.data, i, ini:c.ini||'08:00', fim:c.fim||'22:00'}); });
+  return lst;
+}
+function datasDaCidade(i){ const hoje=iso(new Date()); return todasDatasCidades().filter(x=>x.i===i && x.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)); }
+// Janela de atendimento de um dia para a cidade escolhida: [abre, fecha] ou null
+function janelaDoDia(d, cidadeIdx){
+  const key=iso(d), outras=todasDatasCidades().filter(x=>x.data===key);
+  if(cidadeIdx>0){ const x=outras.find(o=>o.i===cidadeIdx); return x?[x.ini,x.fim]:null; }
+  if(outras.length) return null;          // neste dia ela está em outra cidade
+  return CONFIG.expediente[d.getDay()] || null;
+}
 const minutos = hhmm => { const [h,m]=String(hhmm).split(':').map(Number); return h*60+(m||0); };
 const hhmm = t => `${pad(Math.floor(t/60))}:${pad(t%60)}`;
 // Lista de períodos ocupados de um dia: [{ini, fim}] em minutos
@@ -600,7 +665,7 @@ async function carregarAgenda(){
     const r = await fetch(CONFIG.agendaOnline + (CONFIG.agendaOnline.includes('?')?'&':'?') + 'ids=' + encodeURIComponent(ids) + '&t=' + Date.now());
     const j = await r.json();
     if(!j.ok) throw new Error('resposta');
-    remoto.ocupados = j.ocupados||[]; remoto.bloqueios = j.bloqueios||[]; remoto.ok = true;
+    remoto.ocupados = j.ocupados||[]; remoto.bloqueios = j.bloqueios||[]; remoto.cidades = j.cidades||[]; remoto.ok = true;
     const lista = store.get('agendamentos',[]); let mud=false;
     lista.forEach(a=>{ const st=(j.status||{})[a.id]; if(st && st!==a.statusRemoto){ a.statusRemoto=st; if(/^cancel/i.test(st)) a.status='cancelado'; mud=true; } });
     if(mud) store.set('agendamentos',lista);
@@ -612,7 +677,7 @@ async function carregarAgenda(){
 function slotsDoDia(d){
   const key = iso(d);
   if (CONFIG.diasBloqueados.includes(key) || bloqueadoRemoto(key,'')) return [];
-  const exp = CONFIG.expediente[d.getDay()];
+  const exp = janelaDoDia(d, bk.cidade||0);
   if (!exp) return [];
   const dur = (svAtual() && svAtual().dur) || CONFIG.intervaloMin;   // duração da sessão escolhida
   const abre = minutos(exp[0]), fecha = minutos(exp[1]), passo = CONFIG.intervaloMin || 30;
@@ -638,10 +703,10 @@ function proximoDisponivel(){
 }
 
 /* ---------- agendamento ---------- */
-const bk = { step:1, cat:"fisio", servico:null, local:"Consultório", data:null, hora:null, primeira:"Sim", mes:0 };
+const bk = { step:1, cat:"fisio", servico:null, cidade:null, local:null, data:null, hora:null, primeira:"Sim", mes:0 };
 const PASSOS = {
   1:{t:"Qual atendimento você precisa?", s:"Escolha o tipo e depois o tratamento."},
-  2:{t:"Onde vai ser o atendimento?", s:""},
+  2:{t:"Onde vai ser o atendimento?", s:"Escolha a cidade e depois o tipo de atendimento."},
   3:{t:"Escolha o dia e o horário", s:"Os dias com bolinha verde têm horário livre."},
   4:{t:"Seus dados", s:"Usamos estes dados só para confirmar o seu horário."},
   5:{t:"Confira e confirme", s:"Veja se está tudo certo antes de reservar."}
@@ -661,6 +726,7 @@ function irPasso(n){
   $('#sync').classList.toggle('so-cal', n!==3);
   renderChips();
   if(n===1) renderServicosBk();
+  if(n===2) renderLocais();
   if(n===3) renderDias();
   if(n===5) renderResumo();
   window.scrollTo(0,0);
@@ -668,7 +734,7 @@ function irPasso(n){
 function renderChips(){
   const sv=svAtual(), out=[];
   if(bk.step>1 && sv) out.push(`<span class="chip">${esc(sv.nome)}</span>`);
-  if(bk.step>2) out.push(`<span class="chip">${bk.local==='Domicílio'?'Na minha casa':'No consultório'}</span>`);
+  if(bk.step>2) out.push(`<span class="chip">${esc(nomeCidade())} · ${bk.local==='Domicílio'?'em casa':'consultório'}</span>`);
   if(bk.step>3 && bk.data && bk.hora){ const d=new Date(bk.data+'T00:00:00'); out.push(`<span class="chip">${pad(d.getDate())}/${pad(d.getMonth()+1)} às ${bk.hora}</span>`); }
   $('#wzChips').innerHTML = bk.step===5 ? '' : out.join('');
 }
@@ -731,9 +797,29 @@ function renderResumo(){
   const row=(k,v,step)=>`<div class="cf-row"><div class="grow"><div class="k">${k}</div><div class="v">${v}</div></div><button type="button" class="cf-edit" data-edit="${step}">Alterar</button></div>`;
   $('#resumo').innerHTML =
     row('Atendimento', sv?`${esc(sv.nome)} <span class="muted" style="font-weight:400">· ${CONFIG.categorias[sv.cat]}</span>`:'—',1) +
-    row('Local', bk.local==='Domicílio'?'Na minha casa':'No consultório',2) +
+    row('Local', `${esc(CONFIG.locais[bk.cidade||0].cidade)}<br><span class="muted" style="font-weight:400">${bk.local==='Domicílio'?'Na minha casa':esc(endVis(CONFIG.locais[bk.cidade||0]))}</span>`,2) +
     row('Dia e horário', d?`${fmtData(d)}, às ${bk.hora}`:'—',3) +
     row('Paciente', `${esc($('#fNome').value.trim())}<br><span class="muted" style="font-weight:400">${esc($('#fTel').value.trim())} · ${bk.primeira==='Sim'?'primeira vez':'já é paciente'} · ${esc($('#fPag').value)}</span>`,4);
+}
+function endVis(l){ return /\[/.test(l.endereco) ? `${l.cidade} (endereço a confirmar pelo WhatsApp)` : l.endereco; }
+function nomeCidade(){ return CONFIG.locais[bk.cidade||0].cidade.split(' - ')[0]; }
+function renderLocais(){
+  $('#bkCidades').innerHTML = CONFIG.locais.map((l,i)=>{
+    const ds = i===0 ? [] : datasDaCidade(i);
+    const aberto = i===0 || ds.length>0;
+    const sub = i===0 ? 'Atendimento durante a semana' : (ds.length ? 'Próximas datas:' : 'Sem datas abertas no momento — fale pelo WhatsApp');
+    const mini = ds.slice(0,5).map(x=>`<span>${x.data.slice(8,10)}/${x.data.slice(5,7)}</span>`).join('');
+    return `<button type="button" class="opt opt-lg" data-cidade="${i}" aria-pressed="${bk.cidade===i}" ${aberto?'':'disabled'}>
+      <span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <span style="flex:1"><b>${esc(l.cidade)}</b><small>${sub}</small>${mini?`<span class="datas-mini">${mini}</span>`:''}</span><span class="radio" aria-hidden="true"></span></button>`;
+  }).join('');
+  const sel = bk.cidade!=null ? CONFIG.locais[bk.cidade] : null;
+  $('#bkTipoWrap').hidden = !sel;
+  if(sel){
+    $('#lblEnd').textContent = endVis(sel);
+    $('#optDomicilio').hidden = !sel.domicilio;
+    $$('#bkLocal .opt').forEach(b=>b.setAttribute('aria-pressed', b.dataset.local===bk.local));
+  }
 }
 function avancar(){
   if(bk.step===3){ if(!bk.data||!bk.hora){ $('#erro').textContent='Escolha um dia e um horário para continuar.'; return; } irPasso(4); return; }
@@ -761,7 +847,7 @@ async function enviar(){
     `🩺 *Tratamento:* ${sv.nome} (${CONFIG.categorias[sv.cat]})`,
     `📅 *Dia:* ${fmtData(d)}`,
     `🕒 *Horário:* ${bk.hora}`,
-    `📍 *Local:* ${bk.local==='Domicílio'?'Atendimento em casa':'Consultório'}`,
+    `📍 *Local:* ${bk.local==='Domicílio'?'Atendimento em casa':'Consultório'} – ${CONFIG.locais[bk.cidade||0].cidade}`,
     ``,
     `👤 *Nome:* ${nome}`,
     `📱 *WhatsApp:* ${tel}`,
@@ -772,7 +858,8 @@ async function enviar(){
     `Aguardo a confirmação. Obrigado(a)!`
   ].filter(x=>x!==null).join('\n');
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2,10);
-  const ag = { id, servico:sv.nome, dur:sv.dur, data:bk.data, hora:bk.hora, local:bk.local, nome, tel, status:'aguardando' };
+  const localTxt = `${bk.local==='Domicílio'?'Em casa':'Consultório'} – ${CONFIG.locais[bk.cidade||0].cidade}`;
+  const ag = { id, servico:sv.nome, dur:sv.dur, data:bk.data, hora:bk.hora, local:bk.local, cidade:bk.cidade||0, nome, tel, status:'aguardando' };
   let janela = null;
   if(CONFIG.agendaOnline){
     janela = window.open('', '_blank');
@@ -780,7 +867,7 @@ async function enviar(){
     let res=null;
     try{
       const r = await fetch(CONFIG.agendaOnline, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify({ acao:'reservar', id, data:bk.data, hora:bk.hora, dur:sv.dur, servico:sv.nome, local:bk.local, nome, tel,
+        body: JSON.stringify({ acao:'reservar', id, data:bk.data, hora:bk.hora, dur:sv.dur, servico:sv.nome, local:localTxt, nome, tel,
           primeira:bk.primeira, pagamento:$('#fPag').value, queixa }) });
       res = await r.json();
     }catch(e){ res = { ok:false, motivo:'rede' }; }
@@ -804,7 +891,7 @@ async function enviar(){
   renderMeus(); fillStatic();
 }
 function novoAgendamento(){
-  bk.hora=null; bk.data=null; bk.servico=null; $('#bk-form').hidden=false; $('#bk-ok').hidden=true; irPasso(1);
+  bk.hora=null; bk.data=null; bk.servico=null; bk.cidade=null; bk.local=null; $('#bk-form').hidden=false; $('#bk-ok').hidden=true; irPasso(1);
 }
 
 /* ---------- meus agendamentos ---------- */
@@ -821,7 +908,7 @@ function renderMeus(){
       : `<button class="btn btn-ghost" type="button" data-ics="${a.id}">Calendário</button>
          <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Gostaria de REMARCAR minha sessão de ${a.servico} de ${fmtData(d)} às ${a.hora}. Nome: ${a.nome}.`)}">Remarcar</a>
          <button class="btn btn-ghost" type="button" style="color:var(--danger)" data-cancel="${a.id}">Cancelar</button>`;
-    return `<div class="card appt"><div>${st}</div><div class="row"><div><h3>${esc(a.servico)}</h3><p class="muted">${fmtData(d)} · ${a.hora}</p><p class="muted">${a.local==='Domicílio'?'Atendimento em casa':'Consultório'}</p></div></div><div class="actions">${acoes}</div></div>`;
+    return `<div class="card appt"><div>${st}</div><div class="row"><div><h3>${esc(a.servico)}</h3><p class="muted">${fmtData(d)} · ${a.hora}</p><p class="muted">${a.local==='Domicílio'?'Atendimento em casa':'Consultório'} – ${esc((CONFIG.locais[a.cidade||0]||CONFIG.locais[0]).cidade)}</p></div></div><div class="actions">${acoes}</div></div>`;
   }).join('');
 }
 async function cancelar(id){
@@ -843,7 +930,7 @@ function baixarIcs(a){
   const ini=new Date(y,m-1,d,h,mi), fim=new Date(ini.getTime()+(a.dur||50)*60000);
   const f = dt=>`${dt.getUTCFullYear()}${pad(dt.getUTCMonth()+1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00Z`;
   const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rayles Medeiros//PT-BR','BEGIN:VEVENT',`UID:${a.id}@raylesfisio`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(ini)}`,`DTEND:${f(fim)}`,
-    `SUMMARY:${a.servico} – ${CONFIG.nome}`,`LOCATION:${a.local==='Domicílio'?'Atendimento em casa':CONFIG.endereco}`,
+    `SUMMARY:${a.servico} – ${CONFIG.nome}`,`LOCATION:${a.local==='Domicílio'?'Atendimento em casa':(CONFIG.locais[a.cidade||0]||CONFIG.locais[0]).endereco}`,
     `DESCRIPTION:Sessão com ${CONFIG.nome}. WhatsApp: ${CONFIG.telefoneExibicao}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Lembrete da sessão','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   const l=document.createElement('a'); l.href=url; l.download='sessao-rayles.ics'; document.body.appendChild(l); l.click(); l.remove();
@@ -862,13 +949,14 @@ function go(v){
   try{ history.replaceState(null,'','#'+v) }catch(e){}
 }
 document.addEventListener('click', e=>{
-  const t = e.target.closest('[data-go],[data-agendar],[data-sv],[data-local],[data-d],[data-h],[data-v],[data-cancel],[data-ics],[data-del],[data-cat],[data-edit]');
+  const t = e.target.closest('[data-go],[data-agendar],[data-sv],[data-local],[data-d],[data-h],[data-v],[data-cancel],[data-ics],[data-del],[data-cat],[data-edit],[data-cidade]');
   if(!t) return;
   if(t.dataset.go){ go(t.dataset.go); return; }
   if(t.dataset.agendar){ bk.servico=t.dataset.agendar; bk.cat=svAtual().cat; $('#bk-form').hidden=false; $('#bk-ok').hidden=true; go('agendar'); irPasso(2); return; }
   if(t.dataset.cat){ bk.cat=t.dataset.cat; renderServicosBk(); return; }
   if(t.dataset.edit){ irPasso(Number(t.dataset.edit)); return; }
   if(t.dataset.sv){ if(bk.servico!==t.dataset.sv) bk.hora=null; bk.servico=t.dataset.sv; $$('#bkServicos .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); setTimeout(()=>irPasso(2),180); return; }
+  if(t.dataset.cidade!==undefined){ const i=Number(t.dataset.cidade); if(bk.cidade!==i){ bk.cidade=i; bk.data=null; bk.hora=null; bk.local=null; } renderLocais(); setTimeout(()=>$('#bkTipoWrap').scrollIntoView({behavior:'smooth',block:'center'}),80); return; }
   if(t.dataset.local){ bk.local=t.dataset.local; $$('#bkLocal .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); setTimeout(()=>irPasso(3),180); return; }
   if(t.dataset.d){ bk.data=t.dataset.d; bk.hora=null; $$('#calDias .cd').forEach(b=>b.setAttribute('aria-pressed', b===t)); renderHoras(); $('#erro').textContent=''; return; }
   if(t.dataset.h){ bk.hora=t.dataset.h; $$('#bkHoras .slot').forEach(b=>b.setAttribute('aria-pressed', b===t)); $('#erro').textContent=''; return; }
@@ -958,11 +1046,44 @@ async function instalar(){
     try { const r = await deferred.userChoice; if (r.outcome === 'accepted') toast('App instalado!'); } catch(e) {}
     deferred = null; return;
   }
+  if (mostrarGuia()) return;
   const i = instrucoes();
   $('#sheetT').textContent = i.titulo;
   $('#sheetBody').innerHTML = i.html;
   $('#sheet').classList.add('show');
 }
+const ICO_SHARE_B = '<span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>';
+const ROW_ADD = '<div class="row-ilus"><span class="sq">+</span>Adicionar à Tela de Início</div>';
+// Guia visual com seta apontando para o botão certo (quando o celular não instala sozinho)
+function mostrarGuia(){
+  const p = plataforma(); if (p.inApp) return false;
+  let pos='', arrow='', p1='', p2='';
+  const ipad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (p.ios && p.nav === 'safari') {
+    if (ipad) { pos='cima'; arrow='cima-direita'; p1=`Toque em ${ICO_SHARE_B} <b>Compartilhar</b>, no canto de cima, à direita.`; }
+    else { pos='baixo'; arrow='baixo-centro'; p1=`Toque em ${ICO_SHARE_B} <b>Compartilhar</b>, na barra de baixo.<br><small class="muted">Se não aparecer, toque em <b>···</b> e depois em <b>Compartilhar</b>.</small>`; }
+    p2=`Role a lista e toque em:${ROW_ADD}<small class="muted">Depois toque em <b>Adicionar</b>.</small>`;
+  } else if (p.ios && (p.nav === 'chrome' || p.nav === 'edge')) {
+    pos='cima'; arrow='cima-direita';
+    p1=`Toque em ${ICO_SHARE_B} <b>Compartilhar</b>, ao lado do endereço, no canto de cima.<br><small class="muted">Ou toque em <b>···</b> (embaixo, à direita) e depois em <b>Compartilhar</b>.</small>`;
+    p2=`Toque em:${ROW_ADD}<small class="muted">Depois toque em <b>Adicionar</b>.</small>`;
+  } else if (p.android && (p.nav === 'chrome' || p.nav === 'edge' || p.nav === 'opera')) {
+    pos='cima'; arrow='cima-direita';
+    p1=`Toque nos <b>três pontinhos ⋮</b>, no canto de cima, à direita.`;
+    p2=`Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b> e confirme.`;
+  } else if (p.android && p.nav === 'samsung') {
+    pos='baixo'; arrow='baixo-direita';
+    p1=`Toque no menu <b>≡</b>, na barra de baixo, à direita.`;
+    p2=`Toque em <b>Adicionar página a</b> → <b>Tela de início</b> e confirme.`;
+  } else return false;
+  const c=$('#coach'); c.className='coach pos-'+pos; c.hidden=false;
+  $('#coachArrow').className='coach-arrow '+arrow;
+  $('#coachP1').innerHTML=p1; $('#coachP2').innerHTML=p2;
+  return true;
+}
+$('#coachClose').addEventListener('click', ()=>{ $('#coach').hidden=true; });
+$('#coach').addEventListener('click', e=>{ if(e.target.id==='coach') $('#coach').hidden=true; });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && isStandalone()) $('#coach').hidden=true; });
 function fecharBanner(){ $('#instBanner').classList.remove('show'); bannerFechadoAgora = true; }
 let bannerFechadoAgora = false;
 var bannerPronto = false;

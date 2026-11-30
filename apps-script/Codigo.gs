@@ -6,6 +6,8 @@
 
 const ABA_AGENDA = 'Agendamentos';
 const ABA_BLOQUEIOS = 'Bloqueios';
+const ABA_CIDADES = 'Cidades';
+const CAB_CIDADES = ['Data (ex.: 10/12/2026)', 'Cidade (igual ao app)', 'Início (ex.: 08:00)', 'Fim (ex.: 17:00)'];
 const CABECALHO = ['Criado em', 'Data', 'Hora', 'Tratamento', 'Local', 'Nome', 'WhatsApp',
   'Primeira consulta', 'Pagamento', 'Queixa', 'Status', 'ID', 'Duração (min)'];
 const COL = { data: 1, hora: 2, nome: 5, tel: 6, status: 10, id: 11, dur: 12 }; // índices (base 0)
@@ -16,6 +18,7 @@ const INTERVALO = 30;        // um bloqueio com hora fecha este tanto de minutos
 function configurar() {
   aba_(ABA_AGENDA, CABECALHO);
   aba_(ABA_BLOQUEIOS, ['Data (ex.: 25/12/2026)', 'Hora (opcional, ex.: 14:00)', 'Motivo']);
+  aba_(ABA_CIDADES, CAB_CIDADES);
 }
 
 /** Consulta: devolve só os horários ocupados (sem dados pessoais) e os bloqueios. */
@@ -30,7 +33,10 @@ function doGet(e) {
   const ids = String((e && e.parameter && e.parameter.ids) || '').split(',').filter(String);
   const status = {};
   if (ids.length) linhas.forEach(r => { if (ids.indexOf(r[COL.id]) >= 0) status[r[COL.id]] = r[COL.status]; });
-  return json_({ ok: true, ocupados: ocupados, bloqueios: bloqueios, status: status });
+  const cidades = aba_(ABA_CIDADES, CAB_CIDADES).getDataRange().getDisplayValues().slice(1)
+    .filter(r => r[0] && r[1] && data_(r[0]) >= hoje)
+    .map(r => ({ data: data_(r[0]), cidade: String(r[1]).trim(), ini: r[2] ? hora_(r[2]) : '08:00', fim: r[3] ? hora_(r[3]) : '22:00' }));
+  return json_({ ok: true, ocupados: ocupados, bloqueios: bloqueios, cidades: cidades, status: status });
 }
 
 /** Reserva ou cancelamento. Usa trava para dois pacientes não pegarem o mesmo horário. */
