@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rayles Medeiros · Fisioterapia e Massoterapia</title>
+<meta name="description" content="Fisioterapia e massoterapia com Rayles Medeiros: agende sua sessão, veja os horários disponíveis e fale pelo WhatsApp.">
+<meta name="theme-color" content="#8A6440">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rayles Medeiros">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6ECE3; --card:#FFFFFF; --sand:#EBD5C3; --brown:#8A6440; --brown-d:#5E4329; --ink:#3B2A1C; --muted:#7A6555;
+  --line:#E6D5C6; --ok:#2E7D4F; --wa:#1FA855; --danger:#B3402E; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brown-d)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;background:rgba(246,236,227,.94);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--brown-d)}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.btn-install{border:1.5px solid var(--brown);background:transparent;color:var(--brown-d);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+section.view{display:none;padding:18px}
+section.view.active{display:block}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:22px;color:var(--brown-d);margin-bottom:12px}
+h3{font-size:17px}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid var(--line)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.hero{background:var(--sand);border-radius:24px;padding:22px 18px;display:flex;gap:16px;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#DFC2A9;top:-80px;left:-70px}
+.hero img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;position:relative;flex:none}
+.hero .t{position:relative}
+.hero h1{font-size:25px;color:var(--brown-d);font-weight:700}
+.hero .role{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--brown);font-weight:600;margin-top:2px}
+.hero .reg{font-size:13px;color:var(--muted);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500;color:var(--ok);margin-top:10px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 16px;font-weight:600;font-size:15px;min-height:48px;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--brown);color:#fff}
+.btn-primary:disabled{background:#C9B29C;cursor:not-allowed}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{background:#fff;color:var(--brown-d);border:1.5px solid var(--line)}
+.btn-block{width:100%}
+.svc{display:flex;gap:12px;align-items:flex-start}
+.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--sand);display:flex;align-items:center;justify-content:center;flex:none;color:var(--brown-d)}
+.svc .ic svg{width:24px;height:24px}
+.svc .meta{font-size:13px;color:var(--muted);margin-top:4px}
+.svc p{font-size:14px;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info{display:flex;gap:12px;align-items:flex-start}
+.info svg{width:22px;height:22px;flex:none;color:var(--brown);margin-top:2px}
+.hours div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours div:last-child{border:0}
+.hours .closed{color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:20px;color:var(--brown);line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 12px;color:var(--muted);font-size:15px}
+/* Agendamento */
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--brown)}
+.opt{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;width:100%;text-align:left;min-height:56px}
+.opt[aria-pressed="true"]{border-color:var(--brown);background:#FBF4EE;box-shadow:0 0 0 2px rgba(138,100,64,.15)}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.day{flex:none;width:64px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 0;text-align:center;cursor:pointer;scroll-snap-align:start;min-height:72px}
+.day b{display:block;font-size:20px}
+.day small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase}
+.day[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
+.day[aria-pressed="true"] small{color:#F3E3D3}
+.day:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.month{font-weight:600;color:var(--brown-d);margin:4px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-weight:600;cursor:pointer;min-height:44px}
+.slot[aria-pressed="true"]{background:var(--brown);color:#fff;border-color:var(--brown)}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;min-height:48px}
+.input:focus,.opt:focus-visible,.day:focus-visible,.slot:focus-visible,.btn:focus-visible{outline:3px solid rgba(138,100,64,.35);outline-offset:2px}
+textarea.input{min-height:84px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.summary{background:#FBF4EE;border:1px dashed var(--brown);border-radius:14px;padding:12px 14px;font-size:15px}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.summary span:first-child{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.error{color:var(--danger);font-size:14px;margin-top:6px;min-height:20px}
+.ok-box{text-align:center;padding:20px 10px}
+.ok-box .check{width:64px;height:64px;border-radius:50%;background:#E3F2E8;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.appt{display:flex;flex-direction:column;gap:8px}
+.appt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#FFF2DC;color:#8A5A00;white-space:nowrap}
+.badge.past{background:#EEE;color:#666}
+.badge.ok{background:#E3F2E8;color:var(--ok)}
+.sync{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin:-6px 0 10px}
+.sync i{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block}
+.sync.on i{background:var(--ok)}
+.sync.err i{background:var(--danger)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions .btn{min-height:42px;padding:9px 12px;font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+/* nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{background:none;border:0;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:500;color:var(--muted);cursor:pointer;min-height:60px}
+nav.bottom button svg{width:24px;height:24px}
+nav.bottom button[aria-current="page"]{color:var(--brown-d)}
+nav.bottom button[aria-current="page"] svg{color:var(--brown)}
+.fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:25}
+.fab svg{width:30px;height:30px}
+/* sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(40,25,10,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet-bg.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.sheet ol{padding-left:20px;margin:10px 0 16px}
+.sheet li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;z-index:60;pointer-events:none}
+.toast.show{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><img src="foto.jpg" alt=""><span>Rayles Medeiros</span></div>
+    <button class="btn-install" id="btnInstall" type="button">Instalar app</button>
+  </header>
+
+  <!-- INÍCIO -->
+  <section class="view active" id="v-inicio" aria-label="Início">
+    <div class="hero">
+      <img src="foto.jpg" alt="Foto de Rayles Medeiros">
+      <div class="t">
+        <h1 id="hNome">Rayles Medeiros</h1>
+        <div class="role">Fisioterapeuta · Massoterapeuta</div>
+        <div class="reg" id="hReg"></div>
+        <div class="pill" id="hNext"><i></i><span>Agenda aberta</span></div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-primary" type="button" data-go="agendar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        Agendar
+      </button>
+      <a class="btn btn-wa" id="ctaWa" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <div class="stack" style="margin-top:22px">
+      <h2>Como posso te ajudar</h2>
+      <div class="card stack" id="destaques"></div>
+      <button class="btn btn-ghost btn-block" type="button" data-go="servicos">Ver todos os tratamentos</button>
+    </div>
+
+    <div class="stack" style="margin-top:22px">
+      <h2>Como funciona</h2>
+      <div class="card stack">
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>1. Escolha o dia e o horário</h3><p class="muted">Veja na agenda os horários livres e escolha o melhor para você.</p></div></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><div><h3>2. Envie pelo WhatsApp</h3><p class="muted">Seu pedido chega pronto, com todos os dados. É só tocar em enviar.</p></div></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h3>3. Receba a confirmação</h3><p class="muted">A Rayles responde pelo WhatsApp confirmando o seu horário.</p></div></div>
+      </div>
+    </div>
+
+    <div class="stack" style="margin-top:22px">
+      <h2>Na primeira consulta de fisioterapia</h2>
+      <div class="card">
+        <p>A primeira sessão começa com uma <b>avaliação fisioterapêutica</b>: conversa sobre suas queixas, testes de movimento e força, e a montagem do seu plano de tratamento.</p>
+        <p style="margin-top:10px"><b>Traga, se tiver:</b></p>
+        <ul style="margin:6px 0 0;padding-left:20px;color:var(--muted)">
+          <li>Exames de imagem (raio-x, ressonância, ultrassom) e laudos</li>
+          <li>Pedido ou encaminhamento médico</li>
+          <li>Lista de medicamentos que usa</li>
+          <li>Roupa confortável (bermuda, short ou legging e camiseta)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="view" id="v-servicos" aria-label="Tratamentos">
+    <h2>Tratamentos</h2>
+    <p class="muted" style="margin-bottom:4px">Fisioterapia para tratar dores e lesões e massoterapia para relaxar e cuidar do corpo.</p>
+    <p class="muted" style="margin-bottom:12px">Toque em um tratamento para agendar.</p>
+    <div class="stack" id="listaServicos"></div>
+  </section>
+
+  <!-- AGENDAR -->
+  <section class="view" id="v-agendar" aria-label="Agendar">
+    <h2>Agendar sessão</h2>
+    <div class="sync" id="sync" hidden><i></i><span></span></div>
+    <div class="steps" aria-hidden="true"><span id="st1"></span><span id="st2"></span><span id="st3"></span><span id="st4"></span></div>
+
+    <div id="bk-form">
+      <h3>1. Qual atendimento?</h3>
+      <div class="stack" id="bkServicos" style="margin-top:10px"></div>
+
+      <h3 style="margin-top:20px">2. Onde?</h3>
+      <div class="seg" style="margin-top:10px" id="bkLocal">
+        <button type="button" class="opt" data-local="Consultório" aria-pressed="true"><div><b>Consultório</b><small id="lblEnd"></small></div></button>
+        <button type="button" class="opt" data-local="Domicílio" aria-pressed="false"><div><b>Em casa</b><small>Atendimento domiciliar</small></div></button>
+      </div>
+
+      <h3 style="margin-top:20px">3. Escolha o dia</h3>
+      <div class="month" id="mesAtual"></div>
+      <div class="days" id="bkDias" role="group" aria-label="Dias disponíveis"></div>
+
+      <h3 style="margin-top:14px">Horários livres</h3>
+      <div class="slots" id="bkHoras" role="group" aria-label="Horários" style="margin-top:10px"></div>
+      <p class="note" id="semHorario"></p>
+
+      <h3 style="margin-top:20px">4. Seus dados</h3>
+      <label class="f" for="fNome">Nome completo</label>
+      <input class="input" id="fNome" autocomplete="name" placeholder="Seu nome">
+      <label class="f" for="fTel">WhatsApp</label>
+      <input class="input" id="fTel" inputmode="tel" autocomplete="tel" placeholder="(88) 9 0000-0000">
+      <label class="f" for="fQueixa">O que você está sentindo? <span class="muted" style="font-weight:400">(opcional)</span></label>
+      <textarea class="input" id="fQueixa" placeholder="Ex.: dor na lombar há 2 semanas, pós-operatório de joelho…"></textarea>
+      <label class="f">É a sua primeira consulta?</label>
+      <div class="seg" id="bkPrimeira">
+        <button type="button" class="opt" data-v="Sim" aria-pressed="true"><b>Sim</b></button>
+        <button type="button" class="opt" data-v="Não" aria-pressed="false"><b>Não, já sou paciente</b></button>
+      </div>
+      <label class="f" for="fPag">Forma de pagamento</label>
+      <select class="input" id="fPag"></select>
+
+      <div class="summary" id="resumo" style="margin-top:18px"></div>
+      <div class="error" id="erro" role="alert"></div>
+      <button class="btn btn-wa btn-block" id="btnEnviar" type="button" style="margin-top:4px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+        <span id="btnEnviarTxt">Reservar e enviar pelo WhatsApp</span>
+      </button>
+      <p class="note" id="notaCancel"></p>
+    </div>
+
+    <div id="bk-ok" class="card ok-box" hidden>
+      <div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Horário reservado!</h3>
+      <p class="muted" style="margin-top:6px" id="okTxt"></p>
+      <div class="stack" style="margin-top:16px">
+        <a class="btn btn-wa" id="okWa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
+        <button class="btn btn-primary" type="button" id="okIcs">Adicionar ao meu calendário</button>
+        <button class="btn btn-ghost" type="button" data-go="meus">Ver meus agendamentos</button>
+        <button class="btn btn-ghost" type="button" id="okNovo">Fazer outro agendamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEUS -->
+  <section class="view" id="v-meus" aria-label="Meus agendamentos">
+    <h2>Meus agendamentos</h2>
+    <p class="muted" style="margin-bottom:12px">Ficam salvos só neste celular.</p>
+    <div class="stack" id="listaMeus"></div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="view" id="v-contato" aria-label="Contato">
+    <h2>Contato e informações</h2>
+    <div class="stack">
+      <div class="card stack">
+        <a class="btn btn-wa btn-block" id="ctWa" href="#" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        <a class="btn btn-ghost btn-block" id="ctIg" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-ghost btn-block" id="ctTel" href="#">Ligar</a>
+      </div>
+      <div class="card stack">
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><h3>Endereço</h3><p class="muted" id="ctEnd"></p><a id="ctMapa" href="#" target="_blank" rel="noopener">Abrir no mapa</a></div></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>
+          <div><h3>Atendimento domiciliar</h3><p class="muted" id="ctDom"></p></div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:6px">Horário de atendimento</h3>
+        <div class="hours" id="ctHoras"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:6px">Formas de pagamento</h3>
+        <p class="muted" id="ctPag"></p>
+      </div>
+      <h2 style="margin-top:8px">Perguntas frequentes</h2>
+      <div class="stack" id="faq"></div>
+    </div>
+  </section>
+</div>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+</a>
+
+<nav class="bottom" aria-label="Menu">
+  <div class="in">
+    <button type="button" data-go="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+    <button type="button" data-go="servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11Z"/></svg>Tratamentos</button>
+    <button type="button" data-go="agendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>Agendar</button>
+    <button type="button" data-go="meus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>Meus horários</button>
+    <button type="button" data-go="contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Contato</button>
+  </div>
+</nav>
+
+<div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="sheet">
+    <h3 id="sheetT">Instalar o app no celular</h3>
+    <div id="sheetBody"></div>
+    <button class="btn btn-primary btn-block" type="button" id="sheetClose">Entendi</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — edite aqui os dados da profissional
+   ===================================================================== */
+const CONFIG = {
+  // Endereço da agenda online (planilha Google). Cole aqui o link do "App da Web" do Apps Script.
+  // Enquanto estiver vazio, o app funciona sem bloquear horários para outras pessoas.
+  agendaOnline: "",
+  nome: "Rayles Medeiros",
+  registro: "CREFITO-6 nº [PREENCHER]",
+  whatsapp: "5588921535990",           // DDI + DDD + número, só dígitos
+  telefoneExibicao: "(88) 9 2153-5990",
+  instagram: "raylesfelicio",
+  endereco: "[Endereço do consultório], Ipaporanga - CE",
+  domiciliar: "Atendimento em casa em Ipaporanga e região, com agendamento prévio. Taxa de deslocamento combinada pelo WhatsApp.",
+  // Horários de atendimento por dia da semana (0 = domingo ... 6 = sábado). Lista vazia = fechado.
+  horarios: {
+    0: [],
+    1: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
+    2: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
+    3: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
+    4: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
+    5: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00"],
+    6: ["08:00","09:00","10:00","11:00"]
+  },
+  // Dias sem atendimento (feriados, folgas, férias) no formato AAAA-MM-DD
+  diasBloqueados: ["2026-12-24","2026-12-25","2026-12-31","2027-01-01"],
+  // Horários já ocupados, para não aparecerem para ninguém: "AAAA-MM-DD HH:MM"
+  horariosOcupados: [],
+  diasAFrente: 30,          // até quantos dias à frente se pode agendar
+  antecedenciaHoras: 2,     // antecedência mínima para agendar no mesmo dia
+  cancelamento: "Para remarcar ou cancelar, avise com pelo menos 24 horas de antecedência.",
+  pagamentos: ["Pix", "Cartão de crédito", "Cartão de débito", "Dinheiro"],
+  categorias: { fisio: "Fisioterapia", masso: "Massoterapia" },
+  servicos: [
+    // ---- Fisioterapia ----
+    { id:"aval", cat:"fisio", nome:"Avaliação fisioterapêutica", dur:60, ic:"clip", destaque:true,
+      desc:"Primeira consulta: entrevista, testes de movimento e força e montagem do plano de tratamento." },
+    { id:"orto", cat:"fisio", nome:"Fisioterapia ortopédica", dur:50, ic:"bone", destaque:true,
+      desc:"Dores no ombro, joelho e tornozelo, tendinites, entorses e lesões musculares." },
+    { id:"pos", cat:"fisio", nome:"Reabilitação pós-operatória", dur:50, ic:"plus",
+      desc:"Recuperação de cirurgias ortopédicas: ganho de movimento, força e retorno às atividades." },
+    { id:"col", cat:"fisio", nome:"Tratamento de dor na coluna", dur:50, ic:"spine",
+      desc:"Lombalgia, cervicalgia, hérnia de disco e postura, com exercícios e terapia manual." },
+    // ---- Massoterapia (serviços do cartaz) ----
+    { id:"relax", cat:"masso", nome:"Massagem relaxante", dur:60, ic:"leaf", destaque:true,
+      desc:"Movimentos suaves e ritmados que aliviam o estresse, soltam a musculatura e melhoram o sono." },
+    { id:"pedras", cat:"masso", nome:"Massagem com pedras quentes", dur:60, ic:"stone", destaque:true,
+      desc:"Pedras aquecidas sobre o corpo para um relaxamento profundo e alívio das tensões." },
+    { id:"lib", cat:"masso", nome:"Liberação miofascial", dur:50, ic:"hand", destaque:true,
+      desc:"Técnicas manuais para soltar pontos de tensão muscular, aliviar dor e melhorar a mobilidade." },
+    { id:"dren", cat:"masso", nome:"Drenagem linfática", dur:60, ic:"drop",
+      desc:"Reduz inchaço e retenção de líquidos, inclusive no pós-operatório e na gestação." },
+    { id:"vent", cat:"masso", nome:"Ventosaterapia", dur:40, ic:"cup",
+      desc:"Ventosas para aliviar dor e tensão muscular e estimular a circulação." },
+    { id:"tape", cat:"masso", nome:"Aplicação de tape", dur:30, ic:"tape",
+      desc:"Bandagem elástica (kinesio tape) para dar suporte, reduzir dor e melhorar o movimento." }
+  ],
+  faq: [
+    ["Preciso de pedido médico?", "Não é obrigatório. A fisioterapeuta faz a avaliação e indica o tratamento. Se você tiver pedido ou exames, traga na primeira consulta."],
+    ["Qual a diferença entre fisioterapia e massoterapia?", "A fisioterapia trata dores, lesões e a recuperação de cirurgias, com avaliação e plano de tratamento. A massoterapia usa massagens e técnicas manuais para relaxar, aliviar tensões e melhorar o bem-estar."],
+    ["Quanto tempo dura cada sessão?", "Em geral de 40 a 60 minutos, conforme o tratamento. A avaliação inicial dura cerca de 1 hora."],
+    ["Quantas sessões vou precisar?", "Depende da sua queixa. Depois da avaliação você recebe um plano com a quantidade de sessões indicada."],
+    ["Atende em casa?", "Sim. Escolha \"Em casa\" no agendamento e combine os detalhes pelo WhatsApp."],
+    ["Como remarco ou cancelo?", "Em \"Meus horários\", toque em Remarcar ou Cancelar. A mensagem já vai pronta para o WhatsApp."],
+    ["Meu horário já está garantido quando envio o pedido?", "Assim que você envia o pedido, o horário fica reservado e some da agenda para outras pessoas. A confirmação final chega pelo WhatsApp."]
+  ]
+};
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const ICONS = {
+  clip:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
+  bone:'<path d="M17 3a3 3 0 0 1 2.8 4.1A3 3 0 0 1 17 13l-4 4a3 3 0 0 1-5.9.8A3 3 0 0 1 3 15a3 3 0 0 1 4.2-2.8l4-4A3 3 0 0 1 17 3Z"/>',
+  plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  spine:'<rect x="9" y="2" width="6" height="4" rx="1.5"/><rect x="9" y="8" width="6" height="4" rx="1.5"/><rect x="9" y="14" width="6" height="4" rx="1.5"/><path d="M12 18v4"/>',
+  hand:'<path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V3.5a1.5 1.5 0 0 1 3 0V10M13 10V5a1.5 1.5 0 0 1 3 0v6M16 9a1.5 1.5 0 0 1 3 0v4a8 8 0 0 1-8 8 7 7 0 0 1-6-3.5L3 14a1.5 1.5 0 0 1 2.6-1.5L7 14"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+  cup:'<path d="M6 10a6 6 0 0 1 12 0v2H6z"/><path d="M9 4h6M12 4v2M4 16h16"/>',
+  tape:'<path d="m4 14 10-10 6 6-10 10z"/><path d="m8 10 6 6"/>',
+  leaf:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/>',
+  stone:'<ellipse cx="12" cy="17" rx="8" ry="3"/><ellipse cx="12" cy="11" rx="6" ry="2.5"/><ellipse cx="12" cy="6" rx="4" ry="2"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.plus}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const DIAS_C = ["dom","seg","ter","qua","qui","sex","sáb"];
+const fmtData = d => d.toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'long'});
+const waLink = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* armazenamento local (protegido contra navegadores que bloqueiam) */
+const store = {
+  get(k,def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def }catch(e){ return store._m[k]??def } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){ store._m[k]=v } },
+  _m:{}
+};
+
+/* ---------- preencher conteúdo ---------- */
+function fillStatic(){
+  $('#hReg').textContent = CONFIG.registro;
+  const wa = waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Vim pelo app e gostaria de uma informação.`);
+  ['#ctaWa','#ctWa','#fab'].forEach(s=>$(s).href=wa);
+  $('#ctIg').href = `https://instagram.com/${CONFIG.instagram}`;
+  $('#ctIg').textContent = `Instagram @${CONFIG.instagram}`;
+  $('#ctTel').href = `tel:+${CONFIG.whatsapp}`;
+  $('#ctTel').textContent = `Ligar ${CONFIG.telefoneExibicao}`;
+  $('#ctEnd').textContent = CONFIG.endereco;
+  $('#lblEnd').textContent = CONFIG.endereco.split(',').slice(-1)[0].trim();
+  $('#ctMapa').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.endereco)}`;
+  $('#ctDom').textContent = CONFIG.domiciliar;
+  $('#ctPag').textContent = CONFIG.pagamentos.join(' · ');
+  $('#notaCancel').textContent = CONFIG.cancelamento;
+  $('#fPag').innerHTML = CONFIG.pagamentos.map(p=>`<option>${esc(p)}</option>`).join('') + '<option>Ainda não sei</option>';
+  const hoje = new Date().getDay();
+  $('#ctHoras').innerHTML = [1,2,3,4,5,6,0].map(d=>{
+    const h = CONFIG.horarios[d]||[];
+    const txt = h.length ? `${h[0]} às ${addMin(h[h.length-1],60)}` : 'Fechado';
+    return `<div${d===hoje?' style="font-weight:600"':''}><span>${DIAS[d]}</span><span class="${h.length?'':'closed'}">${txt}</span></div>`;
+  }).join('');
+  $('#destaques').innerHTML = CONFIG.servicos.filter(s=>s.destaque).map(svcHTML).join('');
+  $('#listaServicos').innerHTML = Object.entries(CONFIG.categorias).map(([c,titulo])=>`<h3 style="margin:10px 0 2px;color:var(--brown)">${esc(titulo)}</h3>` + CONFIG.servicos.filter(s=>s.cat===c).map(s=>`<button type="button" class="card svc" style="text-align:left;cursor:pointer;width:100%" data-agendar="${s.id}">
+      <div class="ic">${svg(s.ic)}</div><div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p><div class="meta">⏱ cerca de ${s.dur} min · Agendar →</div></div></button>`).join('')).join('');
+  $('#faq').innerHTML = CONFIG.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  const prox = proximoDisponivel();
+  if(prox) $('#hNext span').textContent = `Próximo horário: ${prox.label}`;
+}
+function svcHTML(s){ return `<div class="svc"><div class="ic">${svg(s.ic)}</div><div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p></div></div>`; }
+function addMin(hhmm,m){ const [h,mi]=hhmm.split(':').map(Number); const t=h*60+mi+m; return `${pad(Math.floor(t/60)%24)}:${pad(t%60)}`; }
+
+/* ---------- disponibilidade ---------- */
+const remoto = { ocupados:[], bloqueios:[], ok:false };
+function ocupados(){
+  const meus = store.get('agendamentos',[]).filter(a=>a.status!=='cancelado').map(a=>`${a.data} ${a.hora}`);
+  return new Set([...CONFIG.horariosOcupados, ...meus, ...remoto.ocupados]);
+}
+function bloqueadoRemoto(key,h){ return remoto.bloqueios.some(b=>b.data===key && (!b.hora || b.hora===h)); }
+function setSync(cls,txt){ const el=$('#sync'); if(!CONFIG.agendaOnline){el.hidden=true;return;} el.hidden=false; el.className='sync '+cls; el.querySelector('span').textContent=txt; }
+async function carregarAgenda(){
+  if(!CONFIG.agendaOnline) return;
+  setSync('', 'Atualizando horários…');
+  try{
+    const ids = store.get('agendamentos',[]).map(a=>a.id).join(',');
+    const r = await fetch(CONFIG.agendaOnline + (CONFIG.agendaOnline.includes('?')?'&':'?') + 'ids=' + encodeURIComponent(ids) + '&t=' + Date.now());
+    const j = await r.json();
+    if(!j.ok) throw new Error('resposta');
+    remoto.ocupados = j.ocupados||[]; remoto.bloqueios = j.bloqueios||[]; remoto.ok = true;
+    const lista = store.get('agendamentos',[]); let mud=false;
+    lista.forEach(a=>{ const st=(j.status||{})[a.id]; if(st && st!==a.statusRemoto){ a.statusRemoto=st; if(/^cancel/i.test(st)) a.status='cancelado'; mud=true; } });
+    if(mud) store.set('agendamentos',lista);
+    const hh = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    setSync('on', `Agenda atualizada às ${hh}`);
+  }catch(e){ setSync('err','Sem conexão com a agenda. Verifique a internet.'); }
+  renderDias(); renderMeus(); fillStatic();
+}
+function slotsDoDia(d){
+  const key = iso(d);
+  if (CONFIG.diasBloqueados.includes(key) || bloqueadoRemoto(key,'')) return [];
+  const base = CONFIG.horarios[d.getDay()] || [];
+  const occ = ocupados();
+  const agora = new Date(); const limite = new Date(agora.getTime()+CONFIG.antecedenciaHoras*3600e3);
+  return base.map(h=>{
+    const [hh,mm]=h.split(':').map(Number); const dt=new Date(d); dt.setHours(hh,mm,0,0);
+    return { h, livre: dt>limite && !occ.has(`${key} ${h}`) && !bloqueadoRemoto(key,h) };
+  });
+}
+function proximoDisponivel(){
+  const d0=new Date(); d0.setHours(0,0,0,0);
+  for(let i=0;i<CONFIG.diasAFrente;i++){
+    const d=new Date(d0); d.setDate(d0.getDate()+i);
+    const s=slotsDoDia(d).find(x=>x.livre);
+    if(s){ const rot = i===0?'hoje':i===1?'amanhã':`${DIAS_C[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`; return {d, h:s.h, label:`${rot}, ${s.h}`}; }
+  }
+  return null;
+}
+
+/* ---------- agendamento ---------- */
+const bk = { servico:null, local:"Consultório", data:null, hora:null, primeira:"Sim" };
+function renderServicosBk(){
+  $('#bkServicos').innerHTML = Object.entries(CONFIG.categorias).map(([c,titulo])=>`<p class="muted" style="font-weight:600;margin:6px 0 0">${esc(titulo)}</p>` + CONFIG.servicos.filter(s=>s.cat===c).map(s=>`<button type="button" class="opt" data-sv="${s.id}" aria-pressed="${bk.servico===s.id}">
+    <div class="ic" style="width:38px;height:38px;border-radius:10px;background:var(--sand);display:flex;align-items:center;justify-content:center;color:var(--brown-d);flex:none">${svg(s.ic)}</div>
+    <div><b>${esc(s.nome)}</b><small>cerca de ${s.dur} min</small></div></button>`).join('')).join('');
+}
+function renderDias(){
+  const d0=new Date(); d0.setHours(0,0,0,0);
+  let html=''; let first=null;
+  for(let i=0;i<CONFIG.diasAFrente;i++){
+    const d=new Date(d0); d.setDate(d0.getDate()+i);
+    const livre = slotsDoDia(d).some(x=>x.livre);
+    const k=iso(d);
+    if(livre && !first) first=k;
+    html += `<button type="button" class="day" data-d="${k}" ${livre?'':'disabled'} aria-pressed="${bk.data===k}" aria-label="${fmtData(d)}${livre?'':' (sem horários)'}"><small>${i===0?'hoje':DIAS_C[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</small></button>`;
+  }
+  $('#bkDias').innerHTML = html;
+  if(!bk.data && first) bk.data = first;
+  $$('#bkDias .day').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d===bk.data));
+  const sel = $(`#bkDias .day[data-d="${bk.data}"]`); if(sel) sel.scrollIntoView({inline:'center',block:'nearest'});
+  renderHoras();
+}
+function renderHoras(){
+  if(!bk.data){ $('#bkHoras').innerHTML=''; $('#semHorario').textContent='Nenhum dia disponível nos próximos dias. Chame no WhatsApp.'; return; }
+  const d = new Date(bk.data+'T00:00:00');
+  $('#mesAtual').textContent = fmtData(d);
+  const s = slotsDoDia(d);
+  if(bk.hora && !s.find(x=>x.h===bk.hora&&x.livre)) bk.hora=null;
+  $('#bkHoras').innerHTML = s.map(x=>`<button type="button" class="slot" data-h="${x.h}" ${x.livre?'':'disabled'} aria-pressed="${bk.hora===x.h}">${x.h}</button>`).join('');
+  $('#semHorario').textContent = s.some(x=>x.livre) ? '' : 'Sem horários livres neste dia.';
+  renderResumo();
+}
+function renderResumo(){
+  const sv = CONFIG.servicos.find(s=>s.id===bk.servico);
+  const d = bk.data ? new Date(bk.data+'T00:00:00') : null;
+  $('#resumo').innerHTML = `
+    <div><span>Tratamento</span><b>${sv?esc(sv.nome):'—'}</b></div>
+    <div><span>Local</span><b>${esc(bk.local)}</b></div>
+    <div><span>Dia</span><b>${d?fmtData(d):'—'}</b></div>
+    <div><span>Horário</span><b>${bk.hora||'—'}</b></div>`;
+  const n=[!!sv, true, !!(bk.data&&bk.hora), $('#fNome').value.trim().length>2];
+  ['#st1','#st2','#st3','#st4'].forEach((s,i)=>$(s).classList.toggle('on',n[i]));
+}
+async function enviar(){
+  const nome=$('#fNome').value.trim(), tel=$('#fTel').value.trim(), queixa=$('#fQueixa').value.trim();
+  const sv = CONFIG.servicos.find(s=>s.id===bk.servico);
+  const faltas=[];
+  if(!sv) faltas.push('o tratamento');
+  if(!bk.data||!bk.hora) faltas.push('o dia e o horário');
+  if(nome.length<3) faltas.push('seu nome');
+  if(tel.replace(/\D/g,'').length<10) faltas.push('seu WhatsApp com DDD');
+  if(faltas.length){ $('#erro').textContent = 'Falta preencher: '+faltas.join(', ')+'.'; return; }
+  $('#erro').textContent='';
+  const d = new Date(bk.data+'T00:00:00');
+  const msg = [
+    `Olá, ${CONFIG.nome.split(' ')[0]}! Gostaria de agendar uma sessão:`,
+    ``,
+    `🩺 *Tratamento:* ${sv.nome} (${CONFIG.categorias[sv.cat]})`,
+    `📅 *Dia:* ${fmtData(d)}`,
+    `🕒 *Horário:* ${bk.hora}`,
+    `📍 *Local:* ${bk.local==='Domicílio'?'Atendimento em casa':'Consultório'}`,
+    ``,
+    `👤 *Nome:* ${nome}`,
+    `📱 *WhatsApp:* ${tel}`,
+    `🆕 *Primeira consulta:* ${bk.primeira}`,
+    `💳 *Pagamento:* ${$('#fPag').value}`,
+    queixa?`📝 *Queixa:* ${queixa}`:null,
+    ``,
+    `Aguardo a confirmação. Obrigado(a)!`
+  ].filter(x=>x!==null).join('\n');
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+  const ag = { id, servico:sv.nome, dur:sv.dur, data:bk.data, hora:bk.hora, local:bk.local, nome, tel, status:'aguardando' };
+  let janela = null;
+  if(CONFIG.agendaOnline){
+    janela = window.open('', '_blank');
+    const btn=$('#btnEnviar'); btn.disabled=true; $('#btnEnviarTxt').textContent='Reservando horário…';
+    let res=null;
+    try{
+      const r = await fetch(CONFIG.agendaOnline, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ acao:'reservar', id, data:bk.data, hora:bk.hora, servico:sv.nome, local:bk.local, nome, tel,
+          primeira:bk.primeira, pagamento:$('#fPag').value, queixa }) });
+      res = await r.json();
+    }catch(e){ res = { ok:false, motivo:'rede' }; }
+    btn.disabled=false; $('#btnEnviarTxt').textContent='Reservar e enviar pelo WhatsApp';
+    if(!res.ok){
+      if(janela) janela.close();
+      $('#erro').textContent = res.motivo==='ocupado'
+        ? 'Esse horário acabou de ser reservado por outra pessoa. Escolha outro horário.'
+        : 'Não foi possível reservar agora. Verifique a internet e tente de novo.';
+      bk.hora=null; await carregarAgenda(); return;
+    }
+    remoto.ocupados.push(`${bk.data} ${bk.hora}`);
+  }
+  const lista = store.get('agendamentos',[]); lista.push(ag); store.set('agendamentos',lista);
+  store.set('paciente',{nome,tel});
+  if(janela && !janela.closed){ janela.location.href = waLink(msg); } else { window.open(waLink(msg),'_blank','noopener'); }
+  $('#okWa').href = waLink(msg);
+  $('#okTxt').textContent = `${sv.nome} — ${fmtData(d)}, às ${bk.hora}. ${CONFIG.agendaOnline?'Este horário já ficou bloqueado para outras pessoas. ':''}Envie a mensagem no WhatsApp para ${CONFIG.nome.split(' ')[0]} confirmar.`;
+  $('#okIcs').onclick = ()=>baixarIcs(ag);
+  $('#bk-form').hidden=true; $('#bk-ok').hidden=false; window.scrollTo(0,0);
+  renderMeus(); fillStatic();
+}
+function novoAgendamento(){
+  bk.hora=null; bk.data=null; $('#bk-form').hidden=false; $('#bk-ok').hidden=true; renderDias();
+}
+
+/* ---------- meus agendamentos ---------- */
+function renderMeus(){
+  const lista = store.get('agendamentos',[]).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+  if(!lista.length){ $('#listaMeus').innerHTML = `<div class="card empty">Você ainda não tem agendamentos.<br><br><button class="btn btn-primary" type="button" data-go="agendar">Agendar agora</button></div>`; return; }
+  const agora = new Date();
+  $('#listaMeus').innerHTML = lista.map(a=>{
+    const dt = new Date(`${a.data}T${a.hora}:00`); const passado = dt<agora;
+    const d = new Date(a.data+'T00:00:00');
+    const conf = /^confirm/i.test(a.statusRemoto||'');
+    const st = a.status==='cancelado' ? '<span class="badge past">Cancelado</span>' : passado ? '<span class="badge past">Realizado</span>' : conf ? '<span class="badge ok">Confirmado</span>' : '<span class="badge">Aguardando confirmação</span>';
+    const acoes = (a.status==='cancelado'||passado) ? `<button class="btn btn-ghost" type="button" data-del="${a.id}">Remover</button>`
+      : `<button class="btn btn-ghost" type="button" data-ics="${a.id}">Calendário</button>
+         <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Gostaria de REMARCAR minha sessão de ${a.servico} de ${fmtData(d)} às ${a.hora}. Nome: ${a.nome}.`)}">Remarcar</a>
+         <button class="btn btn-ghost" type="button" style="color:var(--danger)" data-cancel="${a.id}">Cancelar</button>`;
+    return `<div class="card appt"><div>${st}</div><div class="row"><div><h3>${esc(a.servico)}</h3><p class="muted">${fmtData(d)} · ${a.hora}</p><p class="muted">${a.local==='Domicílio'?'Atendimento em casa':'Consultório'}</p></div></div><div class="actions">${acoes}</div></div>`;
+  }).join('');
+}
+async function cancelar(id){
+  const lista = store.get('agendamentos',[]); const a = lista.find(x=>x.id==id); if(!a) return;
+  if(!confirm('Cancelar esta sessão? O horário será liberado e vamos abrir o WhatsApp para avisar.')) return;
+  const janela = window.open('', '_blank');
+  if(CONFIG.agendaOnline){
+    try{ await fetch(CONFIG.agendaOnline,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'cancelar',id:a.id,tel:a.tel})}); }catch(e){}
+    remoto.ocupados = remoto.ocupados.filter(x=>x!==`${a.data} ${a.hora}`);
+  }
+  a.status='cancelado'; store.set('agendamentos',lista);
+  const d=new Date(a.data+'T00:00:00');
+  const url = waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Preciso CANCELAR minha sessão de ${a.servico} de ${fmtData(d)} às ${a.hora}. Nome: ${a.nome}.`);
+  if(janela && !janela.closed) janela.location.href=url; else window.open(url,'_blank','noopener');
+  renderMeus(); renderDias(); fillStatic();
+}
+function baixarIcs(a){
+  const [y,m,d]=a.data.split('-').map(Number); const [h,mi]=a.hora.split(':').map(Number);
+  const ini=new Date(y,m-1,d,h,mi), fim=new Date(ini.getTime()+(a.dur||50)*60000);
+  const f = dt=>`${dt.getUTCFullYear()}${pad(dt.getUTCMonth()+1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00Z`;
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rayles Medeiros//PT-BR','BEGIN:VEVENT',`UID:${a.id}@raylesfisio`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(ini)}`,`DTEND:${f(fim)}`,
+    `SUMMARY:${a.servico} – ${CONFIG.nome}`,`LOCATION:${a.local==='Domicílio'?'Atendimento em casa':CONFIG.endereco}`,
+    `DESCRIPTION:Sessão com ${CONFIG.nome}. WhatsApp: ${CONFIG.telefoneExibicao}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Lembrete da sessão','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const url = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  const l=document.createElement('a'); l.href=url; l.download='sessao-rayles.ics'; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+/* ---------- navegação ---------- */
+function go(v){
+  $$('section.view').forEach(s=>s.classList.toggle('active', s.id==='v-'+v));
+  $$('nav.bottom button').forEach(b=>{ if(b.dataset.go!==v) b.removeAttribute('aria-current'); else b.setAttribute('aria-current','page'); });
+  if(v==='meus'){ renderMeus(); carregarAgenda(); }
+  if(v==='agendar'){ renderDias(); carregarAgenda(); }
+  window.scrollTo(0,0);
+  try{ history.replaceState(null,'','#'+v) }catch(e){}
+}
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-go],[data-agendar],[data-sv],[data-local],[data-d],[data-h],[data-v],[data-cancel],[data-ics],[data-del]');
+  if(!t) return;
+  if(t.dataset.go){ go(t.dataset.go); return; }
+  if(t.dataset.agendar){ bk.servico=t.dataset.agendar; renderServicosBk(); go('agendar'); return; }
+  if(t.dataset.sv){ bk.servico=t.dataset.sv; $$('#bkServicos .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); renderResumo(); return; }
+  if(t.dataset.local){ bk.local=t.dataset.local; $$('#bkLocal .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); renderResumo(); return; }
+  if(t.dataset.d){ bk.data=t.dataset.d; bk.hora=null; $$('#bkDias .day').forEach(b=>b.setAttribute('aria-pressed', b===t)); renderHoras(); return; }
+  if(t.dataset.h){ bk.hora=t.dataset.h; $$('#bkHoras .slot').forEach(b=>b.setAttribute('aria-pressed', b===t)); renderResumo(); return; }
+  if(t.dataset.v){ bk.primeira=t.dataset.v; $$('#bkPrimeira .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); return; }
+  if(t.dataset.cancel){ cancelar(t.dataset.cancel); return; }
+  if(t.dataset.ics){ const a=store.get('agendamentos',[]).find(x=>x.id==t.dataset.ics); if(a) baixarIcs(a); return; }
+  if(t.dataset.del){ store.set('agendamentos', store.get('agendamentos',[]).filter(x=>x.id!=t.dataset.del)); renderMeus(); return; }
+});
+$('#btnEnviar').addEventListener('click', enviar);
+$('#okNovo').addEventListener('click', novoAgendamento);
+$('#fNome').addEventListener('input', renderResumo);
+$('#fTel').addEventListener('input', e=>{
+  let v=e.target.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>6) v = v.length>10 ? `(${v.slice(0,2)}) ${v.slice(2,3)} ${v.slice(3,7)}-${v.slice(7)}` : `(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;
+  else if(v.length>2) v=`(${v.slice(0,2)}) ${v.slice(2)}`;
+  e.target.value=v;
+});
+
+/* ---------- instalar app ---------- */
+let deferred=null;
+const isStandalone = ()=> window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; });
+$('#btnInstall').addEventListener('click', async ()=>{
+  if(deferred){ deferred.prompt(); const r=await deferred.userChoice; deferred=null; if(r.outcome==='accepted') toast('App instalado!'); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $('#sheetBody').innerHTML = ios
+    ? `<ol><li>Abra este link no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li></ol>`
+    : `<ol><li>Abra este link no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b> no canto superior.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>`;
+  $('#sheet').classList.add('show');
+});
+$('#sheetClose').addEventListener('click', ()=>$('#sheet').classList.remove('show'));
+$('#sheet').addEventListener('click', e=>{ if(e.target.id==='sheet') $('#sheet').classList.remove('show'); });
+if(isStandalone()) $('#btnInstall').hidden=true;
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+/* ---------- iniciar ---------- */
+const pac = store.get('paciente',null); if(pac){ $('#fNome').value=pac.nome; $('#fTel').value=pac.tel; }
+fillStatic(); renderServicosBk(); renderDias(); renderMeus(); carregarAgenda();
+setInterval(()=>{ if(!document.hidden && $('#v-agendar').classList.contains('active')) carregarAgenda(); }, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) carregarAgenda(); });
+const h = location.hash.replace('#',''); if(['inicio','servicos','agendar','meus','contato'].includes(h)) go(h);
+</script>
+</body>
+</html>

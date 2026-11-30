@@ -1,0 +1,68 @@
+APP RAYLES MEDEIROS – FISIOTERAPIA E MASSOTERAPIA
+==================================================
+
+O QUE TEM NESTA PASTA
+- index.html ........ o aplicativo (todas as telas)
+- manifest.json, sw.js, icons/ ... arquivos que permitem instalar o app na tela do celular
+- foto.jpg .......... foto da Rayles
+- apps-script/Codigo.gs ... código da agenda online (planilha Google)
+
+
+PASSO 1 – CRIAR A AGENDA ONLINE (bloqueio de horários para todos)
+----------------------------------------------------------------
+Faça isso logado na conta Google da Rayles.
+
+1. Abra sheets.google.com e crie uma planilha nova. Dê o nome "Agenda Rayles".
+2. No menu, clique em Extensões > Apps Script.
+3. Apague o texto que aparece, cole TODO o conteúdo do arquivo apps-script/Codigo.gs e clique no disquete (Salvar).
+4. No alto, escolha a função "configurar" e clique em Executar.
+   - O Google vai pedir autorização: clique em Revisar permissões, escolha a conta,
+     clique em "Avançado" > "Acessar Agenda Rayles (não seguro)" > Permitir.
+     (O aviso aparece porque o código foi criado por você, não pelo Google.)
+   - Na planilha vão aparecer duas abas: "Agendamentos" e "Bloqueios".
+5. Clique em Implantar > Nova implantação.
+   - Em "Selecionar tipo" (engrenagem), escolha "App da Web".
+   - Executar como: Eu
+   - Quem pode acessar: Qualquer pessoa
+   - Clique em Implantar e copie o link do "App da Web" (termina em /exec).
+6. Abra o arquivo index.html num editor de texto (Bloco de Notas serve).
+   Procure a linha:   agendaOnline: "",
+   e cole o link entre as aspas, assim:
+   agendaOnline: "https://script.google.com/macros/s/XXXXXXXX/exec",
+   Salve o arquivo.
+
+Se você mudar o código do Apps Script depois, use Implantar > Gerenciar implantações >
+editar (lápis) > Versão: Nova versão > Implantar. Assim o link continua o mesmo.
+
+
+PASSO 2 – PREENCHER OS DADOS DA RAYLES
+--------------------------------------
+No começo do script do index.html, na parte "CONFIGURAÇÃO", confira:
+- registro: número do CREFITO
+- endereco: endereço do consultório
+- horarios: dias e horários de atendimento
+- diasBloqueados, pagamentos, cancelamento, servicos (nome, duração, descrição)
+
+
+PASSO 3 – COLOCAR NA INTERNET
+-----------------------------
+1. Acesse app.netlify.com/drop (é grátis; crie uma conta para o link não expirar).
+2. Arraste a pasta inteira do app para a página.
+3. O Netlify gera um link com cadeado (https). Esse é o link do app para divulgar.
+   (Para mudar o nome do link: Site configuration > Change site name.)
+
+
+COMO A RAYLES USA A AGENDA NO DIA A DIA
+--------------------------------------
+Na planilha "Agenda Rayles", aba "Agendamentos":
+- Cada reserva aparece numa linha, com status "Aguardando".
+- Escreva "Confirmado" na coluna Status: o paciente vê "Confirmado" no app.
+- Escreva "Cancelado": o horário volta a ficar livre para outras pessoas.
+
+Aba "Bloqueios" (para folgas, feriados, compromissos):
+- Para bloquear o DIA INTEIRO: escreva só a data na coluna A (ex.: 24/12/2026).
+- Para bloquear UM HORÁRIO: data na coluna A e hora na coluna B (ex.: 15:00).
+- Apague a linha para desbloquear.
+
+O paciente vê a agenda atualizada sempre que abre a tela de agendamento
+(e a cada 1 minuto enquanto ela estiver aberta).
