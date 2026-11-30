@@ -7,8 +7,10 @@
 const ABA_AGENDA = 'Agendamentos';
 const ABA_BLOQUEIOS = 'Bloqueios';
 const CABECALHO = ['Criado em', 'Data', 'Hora', 'Tratamento', 'Local', 'Nome', 'WhatsApp',
-  'Primeira consulta', 'Pagamento', 'Queixa', 'Status', 'ID'];
-const COL = { data: 1, hora: 2, nome: 5, tel: 6, status: 10, id: 11 }; // índices (base 0)
+  'Primeira consulta', 'Pagamento', 'Queixa', 'Status', 'ID', 'Duração (min)'];
+const COL = { data: 1, hora: 2, nome: 5, tel: 6, status: 10, id: 11, dur: 12 }; // índices (base 0)
+const DURACAO_PADRAO = 60;   // usada em reservas antigas sem duração
+const INTERVALO = 30;        // um bloqueio com hora fecha este tanto de minutos
 
 /** Rode esta função uma vez para criar as abas. */
 function configurar() {
@@ -23,7 +25,7 @@ function doGet(e) {
   const linhas = aba_(ABA_AGENDA, CABECALHO).getDataRange().getDisplayValues().slice(1);
   const ocupados = linhas
     .filter(r => r[COL.id] && !cancelado_(r[COL.status]) && data_(r[COL.data]) >= hoje)
-    .map(r => data_(r[COL.data]) + ' ' + hora_(r[COL.hora]));
+    .map(r => data_(r[COL.data]) + ' ' + hora_(r[COL.hora]) + '|' + (Number(r[COL.dur]) || DURACAO_PADRAO));
   const bloqueios = lerBloqueios_();
   const ids = String((e && e.parameter && e.parameter.ids) || '').split(',').filter(String);
   const status = {};
@@ -50,17 +52,22 @@ function doPost(e) {
       return json_({ ok: false, motivo: 'nao_encontrado' });
     }
 
-    const data = data_(d.data), hora = hora_(d.hora);
+    const data = data_(d.data), hora = hora_(d.hora), dur = Math.max(15, Math.min(240, Number(d.dur) || DURACAO_PADRAO));
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || !/^\d{2}:\d{2}$/.test(hora) || !d.id) {
       return json_({ ok: false, motivo: 'invalido' });
     }
-    const ocupado = linhas.slice(1).some(r =>
-      r[COL.id] && !cancelado_(r[COL.status]) && data_(r[COL.data]) === data && hora_(r[COL.hora]) === hora);
-    const bloqueado = lerBloqueios_().some(b => b.data === data && (!b.hora || b.hora === hora));
+    const ini = min_(hora), fim = ini + dur;
+    const ocupado = linhas.slice(1).some(r => {
+      if (!r[COL.id] || cancelado_(r[COL.status]) || data_(r[COL.data]) !== data) return false;
+      const oi = min_(hora_(r[COL.hora])), of = oi + (Number(r[COL.dur]) || DURACAO_PADRAO);
+      return ini < of && fim > oi;   // os horários se sobrepõem
+    });
+    const bloqueado = lerBloqueios_().some(b => b.data === data &&
+      (!b.hora || (ini < min_(b.hora) + INTERVALO && fim > min_(b.hora))));
     if (ocupado || bloqueado) return json_({ ok: false, motivo: 'ocupado' });
 
     aba.appendRow([new Date(), "'" + data, "'" + hora, txt_(d.servico), txt_(d.local), txt_(d.nome),
-      txt_(d.tel), txt_(d.primeira), txt_(d.pagamento), txt_(d.queixa), 'Aguardando', txt_(d.id)]);
+      txt_(d.tel), txt_(d.primeira), txt_(d.pagamento), txt_(d.queixa), 'Aguardando', txt_(d.id), dur]);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, motivo: 'erro', detalhe: String(err) });
@@ -89,6 +96,7 @@ function data_(v) {
   return v;
 }
 function hora_(v) { const m = String(v).match(/(\d{1,2}):(\d{2})/); return m ? pad_(m[1]) + ':' + m[2] : String(v).trim(); }
+function min_(h) { const p = String(h).split(':'); return Number(p[0]) * 60 + Number(p[1] || 0); }
 function pad_(n) { return ('0' + n).slice(-2); }
 function cancelado_(s) { return String(s).trim().toLowerCase().indexOf('cancel') === 0; }
 function digitos_(s) { return String(s || '').replace(/\D/g, ''); }

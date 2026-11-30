@@ -28,6 +28,8 @@ a{color:var(--brown-d)}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;background:rgba(246,236,227,.94);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--brown-d)}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.brand img.assin{width:auto;height:30px;border-radius:0;object-fit:contain}
+.hero img.assin-hero{display:block;width:100%;max-width:210px;height:auto;border:0;border-radius:0;object-fit:contain;flex:initial;margin:2px 0 4px}
 .btn-install{border:1.5px solid var(--brown);background:transparent;color:var(--brown-d);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
 section.view{display:none;padding:18px}
 section.view.active{display:block}
@@ -201,7 +203,7 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><img src="foto.jpg" alt=""><span>Rayles Medeiros</span></div>
+    <div class="brand"><img src="icons/icon-192.png" alt=""><img class="assin" src="nome.png" alt="Rayles Medeiros"></div>
     <button class="btn-install" id="btnInstall" type="button">Instalar app</button>
   </header>
 
@@ -210,7 +212,7 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
     <div class="hero">
       <img src="foto.jpg" alt="Foto de Rayles Medeiros">
       <div class="t">
-        <h1 id="hNome">Rayles Medeiros</h1>
+        <h1 id="hNome"><img class="assin-hero" src="nome.png" alt="Rayles Medeiros"></h1>
         <div class="role">Fisioterapeuta · Massoterapeuta</div>
         <div class="reg" id="hReg"></div>
         <div class="pill" id="hNext"><i></i><span>Agenda aberta</span></div>
@@ -450,19 +452,23 @@ const CONFIG = {
   instagram: "raylesfelicio",
   endereco: "[Endereço do consultório], Ipaporanga - CE",
   domiciliar: "Atendimento em casa em Ipaporanga e região, com agendamento prévio. Taxa de deslocamento combinada pelo WhatsApp.",
-  // Horários de atendimento por dia da semana (0 = domingo ... 6 = sábado). Lista vazia = fechado.
-  horarios: {
-    0: [],
-    1: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
-    2: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
-    3: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
-    4: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"],
-    5: ["08:00","09:00","10:00","11:00","14:00","15:00","16:00"],
-    6: ["08:00","09:00","10:00","11:00"]
+  // Expediente por dia da semana (0 = domingo ... 6 = sábado): [abre, fecha]. null = fechado.
+  expediente: {
+    0: null,
+    1: ["08:00","18:00"],
+    2: ["08:00","18:00"],
+    3: ["08:00","18:00"],
+    4: ["08:00","18:00"],
+    5: ["08:00","18:00"],
+    6: ["08:00","12:00"]
   },
+  intervaloMin: 30,          // horários de 30 em 30 minutos
+  // Pausas sem atendimento (ex.: almoço). Deixe [] para atender o dia todo.
+  // Exemplo: pausas: [["12:00","13:00"]],
+  pausas: [],
   // Dias sem atendimento (feriados, folgas, férias) no formato AAAA-MM-DD
   diasBloqueados: ["2026-12-24","2026-12-25","2026-12-31","2027-01-01"],
-  // Horários já ocupados, para não aparecerem para ninguém: "AAAA-MM-DD HH:MM"
+  // Horários já ocupados, para não aparecerem para ninguém: "AAAA-MM-DD HH:MM" (opcional: "|duração em minutos")
   horariosOcupados: [],
   diasAFrente: 30,          // até quantos dias à frente se pode agendar
   antecedenciaHoras: 2,     // antecedência mínima para agendar no mesmo dia
@@ -554,9 +560,9 @@ function fillStatic(){
   $('#fPag').innerHTML = CONFIG.pagamentos.map(p=>`<option>${esc(p)}</option>`).join('') + '<option>Ainda não sei</option>';
   const hoje = new Date().getDay();
   $('#ctHoras').innerHTML = [1,2,3,4,5,6,0].map(d=>{
-    const h = CONFIG.horarios[d]||[];
-    const txt = h.length ? `${h[0]} às ${addMin(h[h.length-1],60)}` : 'Fechado';
-    return `<div${d===hoje?' style="font-weight:600"':''}><span>${DIAS[d]}</span><span class="${h.length?'':'closed'}">${txt}</span></div>`;
+    const e = CONFIG.expediente[d];
+    const txt = e ? `${e[0]} às ${e[1]}` : 'Fechado';
+    return `<div${d===hoje?' style="font-weight:600"':''}><span>${DIAS[d]}</span><span class="${e?'':'closed'}">${txt}</span></div>`;
   }).join('');
   $('#destaques').innerHTML = CONFIG.servicos.filter(s=>s.destaque).map(svcHTML).join('');
   $('#listaServicos').innerHTML = Object.entries(CONFIG.categorias).map(([c,titulo])=>`<h3 style="margin:10px 0 2px;color:var(--brown)">${esc(titulo)}</h3>` + CONFIG.servicos.filter(s=>s.cat===c).map(s=>`<button type="button" class="card svc" style="text-align:left;cursor:pointer;width:100%" data-agendar="${s.id}">
@@ -570,9 +576,19 @@ function addMin(hhmm,m){ const [h,mi]=hhmm.split(':').map(Number); const t=h*60+
 
 /* ---------- disponibilidade ---------- */
 const remoto = { ocupados:[], bloqueios:[], ok:false };
-function ocupados(){
-  const meus = store.get('agendamentos',[]).filter(a=>a.status!=='cancelado').map(a=>`${a.data} ${a.hora}`);
-  return new Set([...CONFIG.horariosOcupados, ...meus, ...remoto.ocupados]);
+const minutos = hhmm => { const [h,m]=String(hhmm).split(':').map(Number); return h*60+(m||0); };
+const hhmm = t => `${pad(Math.floor(t/60))}:${pad(t%60)}`;
+// Lista de períodos ocupados de um dia: [{ini, fim}] em minutos
+function ocupadosDoDia(key){
+  const out=[];
+  const add=(str,durPadrao)=>{ const [dh,du]=String(str).split('|'); const [dt,h]=dh.trim().split(' ');
+    if(dt!==key||!h) return; const ini=minutos(h); out.push({ini, fim: ini+(Number(du)||durPadrao)}); };
+  CONFIG.horariosOcupados.forEach(x=>add(x,60));
+  remoto.ocupados.forEach(x=>add(x,60));
+  store.get('agendamentos',[]).filter(a=>a.status!=='cancelado' && a.data===key).forEach(a=>{ const ini=minutos(a.hora); out.push({ini, fim: ini+(a.dur||60)}); });
+  remoto.bloqueios.filter(b=>b.data===key && b.hora).forEach(b=>{ const ini=minutos(b.hora); out.push({ini, fim: ini+CONFIG.intervaloMin}); });
+  (CONFIG.pausas||[]).forEach(([a,b])=>out.push({ini:minutos(a), fim:minutos(b)}));
+  return out;
 }
 function bloqueadoRemoto(key,h){ return remoto.bloqueios.some(b=>b.data===key && (!b.hora || b.hora===h)); }
 function setSync(cls,txt){ const el=$('#sync'); if(!CONFIG.agendaOnline){el.hidden=true;return;} el.hidden=false; el.className='sync '+cls; el.classList.toggle('so-cal', bk.step!==3); el.querySelector('span').textContent=txt; }
@@ -596,13 +612,20 @@ async function carregarAgenda(){
 function slotsDoDia(d){
   const key = iso(d);
   if (CONFIG.diasBloqueados.includes(key) || bloqueadoRemoto(key,'')) return [];
-  const base = CONFIG.horarios[d.getDay()] || [];
-  const occ = ocupados();
+  const exp = CONFIG.expediente[d.getDay()];
+  if (!exp) return [];
+  const dur = (svAtual() && svAtual().dur) || CONFIG.intervaloMin;   // duração da sessão escolhida
+  const abre = minutos(exp[0]), fecha = minutos(exp[1]), passo = CONFIG.intervaloMin || 30;
+  const occ = ocupadosDoDia(key);
   const agora = new Date(); const limite = new Date(agora.getTime()+CONFIG.antecedenciaHoras*3600e3);
-  return base.map(h=>{
-    const [hh,mm]=h.split(':').map(Number); const dt=new Date(d); dt.setHours(hh,mm,0,0);
-    return { h, livre: dt>limite && !occ.has(`${key} ${h}`) && !bloqueadoRemoto(key,h) };
-  });
+  const lista=[];
+  for(let t=abre; t+Math.min(dur,passo)<=fecha; t+=passo){
+    const dt=new Date(d); dt.setHours(Math.floor(t/60), t%60, 0, 0);
+    const cabe = t+dur<=fecha;
+    const conflito = occ.some(o=> t < o.fim && t+dur > o.ini);
+    lista.push({ h: hhmm(t), livre: dt>limite && cabe && !conflito });
+  }
+  return lista;
 }
 function proximoDisponivel(){
   const d0=new Date(); d0.setHours(0,0,0,0);
@@ -757,7 +780,7 @@ async function enviar(){
     let res=null;
     try{
       const r = await fetch(CONFIG.agendaOnline, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify({ acao:'reservar', id, data:bk.data, hora:bk.hora, servico:sv.nome, local:bk.local, nome, tel,
+        body: JSON.stringify({ acao:'reservar', id, data:bk.data, hora:bk.hora, dur:sv.dur, servico:sv.nome, local:bk.local, nome, tel,
           primeira:bk.primeira, pagamento:$('#fPag').value, queixa }) });
       res = await r.json();
     }catch(e){ res = { ok:false, motivo:'rede' }; }
@@ -769,7 +792,7 @@ async function enviar(){
         : 'Não foi possível reservar agora. Verifique a internet e tente de novo.';
       bk.hora=null; await carregarAgenda(); irPasso(3); $('#erro').textContent='Esse horário acabou de ser reservado por outra pessoa. Escolha outro horário.'; return;
     }
-    remoto.ocupados.push(`${bk.data} ${bk.hora}`);
+    remoto.ocupados.push(`${bk.data} ${bk.hora}|${sv.dur}`);
   }
   const lista = store.get('agendamentos',[]); lista.push(ag); store.set('agendamentos',lista);
   store.set('paciente',{nome,tel});
@@ -807,7 +830,7 @@ async function cancelar(id){
   const janela = window.open('', '_blank');
   if(CONFIG.agendaOnline){
     try{ await fetch(CONFIG.agendaOnline,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'cancelar',id:a.id,tel:a.tel})}); }catch(e){}
-    remoto.ocupados = remoto.ocupados.filter(x=>x!==`${a.data} ${a.hora}`);
+    remoto.ocupados = remoto.ocupados.filter(x=>!x.startsWith(`${a.data} ${a.hora}`));
   }
   a.status='cancelado'; store.set('agendamentos',lista);
   const d=new Date(a.data+'T00:00:00');
@@ -845,7 +868,7 @@ document.addEventListener('click', e=>{
   if(t.dataset.agendar){ bk.servico=t.dataset.agendar; bk.cat=svAtual().cat; $('#bk-form').hidden=false; $('#bk-ok').hidden=true; go('agendar'); irPasso(2); return; }
   if(t.dataset.cat){ bk.cat=t.dataset.cat; renderServicosBk(); return; }
   if(t.dataset.edit){ irPasso(Number(t.dataset.edit)); return; }
-  if(t.dataset.sv){ bk.servico=t.dataset.sv; $$('#bkServicos .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); setTimeout(()=>irPasso(2),180); return; }
+  if(t.dataset.sv){ if(bk.servico!==t.dataset.sv) bk.hora=null; bk.servico=t.dataset.sv; $$('#bkServicos .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); setTimeout(()=>irPasso(2),180); return; }
   if(t.dataset.local){ bk.local=t.dataset.local; $$('#bkLocal .opt').forEach(b=>b.setAttribute('aria-pressed', b===t)); setTimeout(()=>irPasso(3),180); return; }
   if(t.dataset.d){ bk.data=t.dataset.d; bk.hora=null; $$('#calDias .cd').forEach(b=>b.setAttribute('aria-pressed', b===t)); renderHoras(); $('#erro').textContent=''; return; }
   if(t.dataset.h){ bk.hora=t.dataset.h; $$('#bkHoras .slot').forEach(b=>b.setAttribute('aria-pressed', b===t)); $('#erro').textContent=''; return; }
