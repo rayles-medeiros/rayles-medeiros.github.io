@@ -759,7 +759,7 @@ function instrucoes(){
     <button class="btn btn-ghost btn-block" type="button" data-copiar="${url}" style="margin-top:12px">Copiar link</button>` };
 }
 async function instalar(){
-  fecharBanner(true);
+  fecharBanner();
   if (deferred) {
     deferred.prompt();
     try { const r = await deferred.userChoice; if (r.outcome === 'accepted') toast('App instalado!'); } catch(e) {}
@@ -770,12 +770,12 @@ async function instalar(){
   $('#sheetBody').innerHTML = i.html;
   $('#sheet').classList.add('show');
 }
-function fecharBanner(lembrar){ $('#instBanner').classList.remove('show'); if (lembrar) store.set('bannerFechado', Date.now()); }
+function fecharBanner(){ $('#instBanner').classList.remove('show'); }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
-window.addEventListener('appinstalled', () => { deferred = null; $('#btnInstall').hidden = true; fecharBanner(true); toast('App instalado! Procure o ícone RM.'); });
+window.addEventListener('appinstalled', () => { deferred = null; store.set('appInstalado', true); $('#btnInstall').hidden = true; fecharBanner(); toast('App instalado! Procure o ícone RM.'); });
 $('#btnInstall').addEventListener('click', instalar);
 $('#bnInstalar').addEventListener('click', instalar);
-$('#bnFechar').addEventListener('click', () => fecharBanner(true));
+$('#bnFechar').addEventListener('click', () => fecharBanner());
 $('#sheetClose').addEventListener('click', () => $('#sheet').classList.remove('show'));
 $('#sheet').addEventListener('click', e => {
   if (e.target.id === 'sheet') $('#sheet').classList.remove('show');
@@ -785,10 +785,10 @@ $('#sheet').addEventListener('click', e => {
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Link copiado!')).catch(() => { prompt('Copie o link:', t); });
   }
 });
-if (isStandalone()) { $('#btnInstall').hidden = true; }
-else {
-  const ult = store.get('bannerFechado', 0);
-  if (Date.now() - ult > 7 * 864e5) setTimeout(() => { if (!isStandalone()) $('#instBanner').classList.add('show'); }, 3500);
+// O aviso aparece toda vez que o site é aberto no navegador, até a pessoa instalar o app.
+if (isStandalone()) { store.set('appInstalado', true); $('#btnInstall').hidden = true; }
+else if (!store.get('appInstalado', false)) {
+  setTimeout(() => { if (!isStandalone()) $('#instBanner').classList.add('show'); }, 3000);
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
