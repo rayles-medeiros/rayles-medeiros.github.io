@@ -5,7 +5,8 @@ O QUE TEM NESTA PASTA
 - index.html ........ o aplicativo (todas as telas)
 - manifest.json, sw.js, icons/ ... arquivos que permitem instalar o app na tela do celular
 - foto.jpg .......... foto da Rayles
-- apps-script/Codigo.gs ... código da agenda online (planilha Google)
+- apps-script/Codigo.gs ... código da agenda online e do painel (planilha Google)
+- painel.html, manifest-painel.json ... PAINEL DA RAYLES (área restrita com senha)
 
 
 PASSO 1 – CRIAR A AGENDA ONLINE (bloqueio de horários para todos)
@@ -64,5 +65,58 @@ Aba "Bloqueios" (para folgas, feriados, compromissos):
 - Para bloquear UM HORÁRIO: data na coluna A e hora na coluna B (ex.: 15:00).
 - Apague a linha para desbloquear.
 
+Aba "Cidades" (para abrir datas nas outras cidades):
+- A primeira cidade da lista (Ipaporanga) tem a agenda fixa da semana.
+- As outras cidades só aparecem para agendar nas datas que você colocar aqui.
+- Em cada linha: Data (ex.: 10/12/2026) | Cidade (escrita igual ao app) | Início (08:00) | Fim (17:00)
+- Só o horário da outra cidade fica fechado em Ipaporanga (mais 1 hora de viagem antes e depois).
+  O resto do dia continua livre para Ipaporanga.
+- Duas cidades no mesmo dia: coloque duas linhas com a mesma data, cada uma com seu horário.
+  Ex.: 10/12/2026 | Ararendá | 08:00 | 12:00
+       10/12/2026 | Poranga  | 14:00 | 18:00
+- O tempo de viagem pode ser mudado no index.html, na linha deslocamentoMin (em minutos).
+- Apague a linha para tirar a data.
+
 O paciente vê a agenda atualizada sempre que abre a tela de agendamento
 (e a cada 1 minuto enquanto ela estiver aberta).
+
+
+PAINEL DA RAYLES (ÁREA RESTRITA)
+================================
+Endereço: https://rayles-medeiros.github.io/painel.html
+(não aparece no site dos pacientes; só entra quem tem a senha)
+
+O que tem no painel:
+- Agenda: agendamentos do site, mudar situação (Confirmado, Concluído, Faltou, Cancelado),
+  WhatsApp com mensagem pronta, criar ficha e registrar sessão a partir do agendamento.
+- Retornos para lembrar e aniversariantes do mês (com mensagem pronta no WhatsApp).
+- Pacientes: busca, ficha de anamnese completa (igual ao papel) + queixa, escala de dor,
+  regiões de dor e assinatura do paciente com o dedo. Imprime no modelo do papel (A4).
+- Evolução: cada sessão com dor antes/depois, manobras, regiões, orientações, valor,
+  pagamento e próximo retorno. Gráfico da dor ao longo das sessões.
+- Financeiro: recebido, a receber, sessões do mês, por forma de pagamento e cobranças.
+- Ajustes: bloquear dia/horário e abrir dias nas outras cidades direto pelo celular.
+
+Onde ficam os dados: SOMENTE na planilha Google da Rayles (abas "Pacientes" e "Sessões").
+O site no GitHub não guarda nenhuma ficha.
+
+COMO LIGAR O PAINEL (uma vez só)
+1. No Apps Script da planilha, cole o Codigo.gs NOVO inteiro e salve.
+2. Rode a função "configurar" (cria as abas Pacientes e Sessões).
+3. Na linha  const SENHA_NOVA = '';  escreva a senha entre as aspas (mínimo 6 caracteres),
+   salve, escolha a função "definirSenha" e clique em Executar.
+4. Volte a linha para  const SENHA_NOVA = '';  (apague a senha) e salve.
+5. Publique: Implantar > Nova implantação > App da Web (Executar como: Eu;
+   Quem pode acessar: Qualquer pessoa). Se já estava publicado: Gerenciar implantações >
+   lápis > Versão: Nova versão > Implantar.
+6. Cole o link /exec em DOIS lugares: agendaOnline no index.html e api no painel.html.
+7. Abra o painel no celular e instale (Ajustes > Instalar o painel no celular).
+
+Segurança:
+- A senha fica guardada só como código embaralhado (hash) dentro do script.
+- 8 senhas erradas seguidas trancam o painel por 15 minutos.
+- O acesso no celular vale 30 dias. Para tirar o acesso de todos os aparelhos,
+  rode a função "sairDeTodosOsAparelhos" no Apps Script.
+- Esqueceu a senha? Repita os passos 3 e 4 com uma senha nova.
+- Fichas têm dados de saúde (LGPD): não compartilhe a planilha e use senha forte na
+  conta Google (de preferência com verificação em duas etapas).

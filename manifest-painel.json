@@ -1,0 +1,18 @@
+{
+  "id": "/painel",
+  "name": "Painel · Rayles Medeiros",
+  "short_name": "Painel RM",
+  "description": "Área restrita: fichas de anamnese, sessões, agenda e financeiro.",
+  "lang": "pt-BR",
+  "start_url": "./painel.html",
+  "scope": "./painel",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6ECE3",
+  "theme_color": "#5E4329",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

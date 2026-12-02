@@ -1,8 +1,13 @@
 /**
- * AGENDA ONLINE – Rayles Medeiros Fisioterapia
+ * AGENDA ONLINE + PAINEL – Rayles Medeiros Fisioterapia
  * Cole este código em: Planilha Google > Extensões > Apps Script.
- * Depois rode a função "configurar" uma vez e publique como "App da Web".
+ * 1) Rode a função "configurar" uma vez.
+ * 2) Escreva sua senha do painel em SENHA_NOVA (logo abaixo), rode "definirSenha",
+ *    depois APAGUE a senha (deixe só '') e salve.
+ * 3) Publique como "App da Web" (Executar como: Eu · Quem pode acessar: Qualquer pessoa).
  */
+
+const SENHA_NOVA = '';   // <- escreva a senha aqui só na hora de rodar "definirSenha"; depois apague
 
 const ABA_AGENDA = 'Agendamentos';
 const ABA_BLOQUEIOS = 'Bloqueios';
@@ -19,6 +24,8 @@ function configurar() {
   aba_(ABA_AGENDA, CABECALHO);
   aba_(ABA_BLOQUEIOS, ['Data (ex.: 25/12/2026)', 'Hora (opcional, ex.: 14:00)', 'Motivo']);
   aba_(ABA_CIDADES, CAB_CIDADES);
+  aba_(ABA_PAC, CAB_PAC);
+  aba_(ABA_SES, CAB_SES);
 }
 
 /** Consulta: devolve só os horários ocupados (sem dados pessoais) e os bloqueios. */
@@ -45,6 +52,7 @@ function doPost(e) {
   trava.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (String(d.acao || '').indexOf('adm_') === 0) return admin_(d);
     const aba = aba_(ABA_AGENDA, CABECALHO);
     const linhas = aba.getDataRange().getDisplayValues();
 
@@ -80,6 +88,196 @@ function doPost(e) {
   } finally {
     trava.releaseLock();
   }
+}
+
+/* ================= PAINEL (área restrita da Rayles) ================= */
+const ABA_PAC = 'Pacientes', ABA_SES = 'Sessões';
+const CAB_PAC = ['ID', 'Criado em', 'Atualizado em', 'Nome', 'Telefone'];
+const CAB_SES = ['ID', 'Paciente ID', 'Paciente', 'Data', 'Hora', 'Atendimento'];
+const TABELAS = { pacientes: [ABA_PAC, CAB_PAC], sessoes: [ABA_SES, CAB_SES] };
+const VALIDADE_DIAS = 30;      // o login no celular vale por 30 dias
+const MAX_TENTATIVAS = 8;      // senha errada 8 vezes = painel trancado por 15 minutos
+
+/** Grava a senha do painel (guardada só como "hash" nas propriedades do script). */
+function definirSenha() {
+  const s = String(SENHA_NOVA || '');
+  if (s.length < 6) throw new Error('Escreva uma senha de pelo menos 6 caracteres entre as aspas de SENHA_NOVA e rode de novo.');
+  const p = PropertiesService.getScriptProperties();
+  const sal = Utilities.getUuid();
+  p.setProperty('senha_sal', sal);
+  p.setProperty('senha_hash', hash_(sal + s));
+  sairTodos_();
+  Logger.log('Senha definida! Agora APAGUE a senha de SENHA_NOVA (deixe só as aspas) e salve.');
+}
+
+/** Desconecta todos os aparelhos que entraram no painel. */
+function sairDeTodosOsAparelhos() { sairTodos_(); Logger.log('Todos os aparelhos foram desconectados.'); }
+
+function admin_(d) {
+  const p = PropertiesService.getScriptProperties();
+  const tz = SpreadsheetApp.getActive().getSpreadsheetTimeZone();
+
+  if (d.acao === 'adm_login') {
+    const cache = CacheService.getScriptCache();
+    const falhas = Number(cache.get('falhas') || 0);
+    if (falhas >= MAX_TENTATIVAS) return json_({ ok: false, motivo: 'bloqueado' });
+    const sal = p.getProperty('senha_sal');
+    if (!sal) return json_({ ok: false, motivo: 'sem_senha' });
+    if (hash_(sal + String(d.senha || '')) !== p.getProperty('senha_hash')) {
+      cache.put('falhas', String(falhas + 1), 900);
+      Utilities.sleep(700);
+      return json_({ ok: false, motivo: 'senha' });
+    }
+    cache.remove('falhas');
+    const agora = Date.now(), props = p.getProperties();
+    Object.keys(props).forEach(k => { if (k.indexOf('tk_') === 0 && Number(props[k]) < agora) p.deleteProperty(k); });
+    const tk = Utilities.getUuid() + Utilities.getUuid();
+    p.setProperty('tk_' + hash_(tk), String(agora + VALIDADE_DIAS * 864e5));
+    return json_({ ok: true, token: tk });
+  }
+
+  const chave = 'tk_' + hash_(String(d.token || ''));
+  if (!d.token || Number(p.getProperty(chave) || 0) < Date.now()) return json_({ ok: false, motivo: 'sessao' });
+
+  switch (d.acao) {
+    case 'adm_sair':
+      p.deleteProperty(chave);
+      return json_({ ok: true });
+
+    case 'adm_senha': {
+      const sal = p.getProperty('senha_sal');
+      if (hash_(sal + String(d.atual || '')) !== p.getProperty('senha_hash')) return json_({ ok: false, motivo: 'senha' });
+      if (String(d.nova || '').length < 6) return json_({ ok: false, motivo: 'curta' });
+      const novoSal = Utilities.getUuid();
+      p.setProperty('senha_sal', novoSal);
+      p.setProperty('senha_hash', hash_(novoSal + String(d.nova)));
+      sairTodos_();
+      return json_({ ok: true });
+    }
+
+    case 'adm_dados': {
+      const hoje = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+      const desde = Utilities.formatDate(new Date(Date.now() - 120 * 864e5), tz, 'yyyy-MM-dd');
+      const agenda = aba_(ABA_AGENDA, CABECALHO).getDataRange().getDisplayValues().slice(1)
+        .filter(r => r[COL.id] && data_(r[COL.data]) >= desde)
+        .map(r => ({ criado: r[0], data: data_(r[1]), hora: hora_(r[2]), servico: r[3], local: r[4], nome: r[5], tel: r[6],
+          primeira: r[7], pagamento: r[8], queixa: r[9], status: r[10], id: r[11], dur: Number(r[12]) || DURACAO_PADRAO }));
+      const bloqueios = aba_(ABA_BLOQUEIOS, ['Data', 'Hora', 'Motivo']).getDataRange().getDisplayValues().slice(1)
+        .filter(r => r[0] && data_(r[0]) >= hoje).map(r => ({ data: data_(r[0]), hora: r[1] ? hora_(r[1]) : '', motivo: r[2] || '' }));
+      const cidades = aba_(ABA_CIDADES, CAB_CIDADES).getDataRange().getDisplayValues().slice(1)
+        .filter(r => r[0] && r[1] && data_(r[0]) >= hoje)
+        .map(r => ({ data: data_(r[0]), cidade: String(r[1]).trim(), ini: r[2] ? hora_(r[2]) : '08:00', fim: r[3] ? hora_(r[3]) : '22:00' }));
+      return json_({ ok: true, hoje: hoje, pacientes: objetos_(ABA_PAC, CAB_PAC), sessoes: objetos_(ABA_SES, CAB_SES),
+        agenda: agenda, bloqueios: bloqueios, cidades: cidades });
+    }
+
+    case 'adm_salvar': {
+      const t = TABELAS[d.tabela];
+      if (!t || !d.registro || typeof d.registro !== 'object') return json_({ ok: false, motivo: 'invalido' });
+      return json_({ ok: true, registro: salvar_(t[0], t[1], d.registro, tz) });
+    }
+
+    case 'adm_excluir': {
+      const t = TABELAS[d.tabela];
+      if (!t || !d.id) return json_({ ok: false, motivo: 'invalido' });
+      excluirOnde_(t[0], t[1], 'ID', d.id);
+      if (d.tabela === 'pacientes') excluirOnde_(ABA_SES, CAB_SES, 'Paciente ID', d.id);
+      return json_({ ok: true });
+    }
+
+    case 'adm_status': {
+      const aba = aba_(ABA_AGENDA, CABECALHO), v = aba.getDataRange().getDisplayValues();
+      for (let i = 1; i < v.length; i++) if (v[i][COL.id] === d.id) {
+        aba.getRange(i + 1, COL.status + 1).setValue(txt_(d.status));
+        return json_({ ok: true });
+      }
+      return json_({ ok: false, motivo: 'nao_encontrado' });
+    }
+
+    case 'adm_bloqueio_add': {
+      const data = data_(d.data), hora = d.hora ? hora_(d.hora) : '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return json_({ ok: false, motivo: 'invalido' });
+      aba_(ABA_BLOQUEIOS, ['Data', 'Hora', 'Motivo']).appendRow(["'" + br_(data), hora ? "'" + hora : '', txt_(d.motivo)]);
+      return json_({ ok: true });
+    }
+    case 'adm_bloqueio_del': {
+      const aba = aba_(ABA_BLOQUEIOS, ['Data', 'Hora', 'Motivo']), v = aba.getDataRange().getDisplayValues();
+      for (let i = v.length - 1; i >= 1; i--)
+        if (data_(v[i][0]) === d.data && (v[i][1] ? hora_(v[i][1]) : '') === (d.hora || '')) { aba.deleteRow(i + 1); return json_({ ok: true }); }
+      return json_({ ok: false, motivo: 'nao_encontrado' });
+    }
+
+    case 'adm_cidade_add': {
+      const data = data_(d.data);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || !d.cidade) return json_({ ok: false, motivo: 'invalido' });
+      aba_(ABA_CIDADES, CAB_CIDADES).appendRow(["'" + br_(data), txt_(d.cidade), "'" + hora_(d.ini || '08:00'), "'" + hora_(d.fim || '22:00')]);
+      return json_({ ok: true });
+    }
+    case 'adm_cidade_del': {
+      const aba = aba_(ABA_CIDADES, CAB_CIDADES), v = aba.getDataRange().getDisplayValues();
+      for (let i = v.length - 1; i >= 1; i--)
+        if (data_(v[i][0]) === d.data && String(v[i][1]).trim() === d.cidade && hora_(v[i][2] || '08:00') === hora_(d.ini || '08:00')) {
+          aba.deleteRow(i + 1); return json_({ ok: true });
+        }
+      return json_({ ok: false, motivo: 'nao_encontrado' });
+    }
+  }
+  return json_({ ok: false, motivo: 'acao' });
+}
+
+/** Lê uma aba inteira como lista de objetos { cabeçalho: valor }. */
+function objetos_(nome, cab) {
+  const v = aba_(nome, cab).getDataRange().getDisplayValues();
+  const h = v[0];
+  return v.slice(1).filter(r => r[0]).map(r => { const o = {}; h.forEach((c, i) => { if (c) o[c] = r[i]; }); return o; });
+}
+
+/** Cria ou atualiza uma linha pelo ID. Colunas novas são criadas sozinhas. */
+function salvar_(nome, cab, reg, tz) {
+  const s = aba_(nome, cab);
+  let h = s.getRange(1, 1, 1, s.getLastColumn()).getDisplayValues()[0];
+  const novas = Object.keys(reg).filter(k => k && k.length <= 80 && h.indexOf(k) < 0);
+  if (novas.length) {
+    s.getRange(1, h.length + 1, 1, novas.length).setValues([novas]).setFontWeight('bold');
+    h = h.concat(novas);
+  }
+  const ultima = s.getLastRow();
+  const ids = ultima > 1 ? s.getRange(2, 1, ultima - 1, 1).getDisplayValues().map(r => r[0]) : [];
+  if (!reg.ID) reg.ID = Utilities.getUuid().slice(0, 8);
+  const i = ids.indexOf(String(reg.ID));
+  const antes = i < 0 ? null : s.getRange(i + 2, 1, 1, h.length).getDisplayValues()[0];
+  const agora = Utilities.formatDate(new Date(), tz, 'dd/MM/yyyy HH:mm');
+  reg['Atualizado em'] = agora;
+  if (!antes) reg['Criado em'] = agora;
+  const linha = h.map((c, j) => {
+    if (c in reg) return cel_(reg[c]);
+    return antes ? cel_(antes[j]) : '';
+  });
+  if (antes) s.getRange(i + 2, 1, 1, h.length).setValues([linha]);
+  else s.appendRow(linha);
+  const o = {};
+  h.forEach((c, j) => { if (c) o[c] = String(linha[j]).replace(/^'/, ''); });
+  return o;
+}
+
+function excluirOnde_(nome, cab, coluna, valor) {
+  const s = aba_(nome, cab), v = s.getDataRange().getDisplayValues();
+  const j = v[0].indexOf(coluna);
+  if (j < 0) return;
+  for (let i = v.length - 1; i >= 1; i--) if (v[i][j] === String(valor)) s.deleteRow(i + 1);
+}
+
+function cel_(v) {
+  const s = String(v == null ? '' : v).slice(0, 45000);
+  return s ? "'" + s : '';   // o apóstrofo guarda como texto (datas e telefones não mudam de formato)
+}
+function br_(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function hash_(t) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t, Utilities.Charset.UTF_8));
+}
+function sairTodos_() {
+  const p = PropertiesService.getScriptProperties(), props = p.getProperties();
+  Object.keys(props).forEach(k => { if (k.indexOf('tk_') === 0) p.deleteProperty(k); });
 }
 
 /* ---------- auxiliares ---------- */

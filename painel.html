@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5E4329">
+<title>Painel · Rayles Medeiros</title>
+<link rel="manifest" href="manifest-painel.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Painel RM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6ECE3;--card:#fff;--sand:#EBD5C3;--brown:#8A6440;--brown-d:#5E4329;--ink:#3B2A1C;--muted:#6B5646;--line:#E6D5C6;--ok:#2E7D4F;--wa:#1B8443;--danger:#A93A28;--r:16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brown-d)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 120px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;max-width:720px;margin:0 auto}
+.top .tt{flex:1;min-width:0}
+.top b{display:block;font-size:19px;color:var(--brown-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{color:var(--muted);font-size:12.5px}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--brown-d)}
+.ib svg{width:22px;height:22px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;max-width:150px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);padding:6px 0;min-height:52px;cursor:pointer}
+.nav button.on{color:var(--brown-d);font-weight:600}
+.nav svg{width:24px;height:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.card h3{margin:0 0 10px;font-size:15.5px;color:var(--brown-d)}
+.card h3 small{font-weight:400;color:var(--muted)}
+.muted{color:var(--muted)}.sm{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 15px;border-radius:12px;border:1px solid #D9C5B4;background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);font-size:14px}
+.btn.pri{background:var(--brown-d);border-color:var(--brown-d);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.dan{color:var(--danger);border-color:#E7BEB4}
+.btn.full{width:100%}.btn.sm{min-height:38px;padding:0 11px;font-size:13px}
+.btn svg{width:18px;height:18px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:430px){.g2{grid-template-columns:1fr}}
+label.f{display:block;margin:0 0 11px;font-size:13px;font-weight:500;color:var(--muted)}
+label.f input:not([type=checkbox]):not([type=radio]),label.f select,label.f textarea{display:block;width:100%;margin-top:4px;min-height:44px;border:1px solid #D2BBA8;border-radius:10px;padding:9px 11px;background:#fff;font-size:15px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--brown-d)}
+.q{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #F0E4D9}
+.q>span{flex:1;font-size:14.5px}
+.qs{margin:0 0 6px}
+.qs input{background:#FBF6F1!important;min-height:40px!important}
+.yn{display:flex;border:1px solid #D2BBA8;border-radius:10px;overflow:hidden;flex:none;background:#fff}
+.yn label{position:relative;display:block}
+.yn input,.chip input,.sc input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.yn span{display:block;min-width:54px;text-align:center;padding:10px 6px;font-size:13px;font-weight:600;cursor:pointer}
+.yn label+label span{border-left:1px solid #D2BBA8}
+.yn input:checked+span{background:var(--brown-d);color:#fff}
+.yn input:focus-visible+span,.chip input:focus-visible+span,.sc input:focus-visible+span{outline:2px solid var(--brown);outline-offset:-2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block}
+.chip span{display:flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid #D2BBA8;border-radius:999px;font-size:13.5px;cursor:pointer;background:#fff}
+.chip input:checked+span{background:var(--sand);border-color:var(--brown);color:var(--brown-d);font-weight:600}
+.sc{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.sc label{position:relative;display:block}
+.sc span{display:grid;place-items:center;height:40px;border-radius:8px;border:1px solid #D2BBA8;font-size:13px;font-weight:600;cursor:pointer;background:#fff}
+.sc input:checked+span{background:var(--brown-d);border-color:var(--brown-d);color:#fff}
+.sc-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:3px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#F1E6DC;color:var(--brown-d)}
+.tag.al{background:#FBE3DC;color:#86301F}.tag.ok{background:#DFF0E5;color:#1D5A35}.tag.w{background:#FFEFD3;color:#6E4100}.tag.x{background:#ECECEC;color:#4D4D4D}
+.it{display:flex;gap:12px;align-items:center;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:8px 0;cursor:pointer;width:100%;text-align:left;color:inherit;text-decoration:none}
+.it .tx{flex:1;min-width:0}
+.it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--brown-d);display:grid;place-items:center;font-weight:700;flex:none}
+.grp{margin:18px 2px 2px;font-size:13px;font-weight:600;color:var(--muted)}
+.ag{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.ag .hd{display:flex;gap:10px;align-items:baseline}
+.ag .hr{font-weight:700;color:var(--brown-d);font-size:17px}
+.ag .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.ag select{min-height:38px;border:1px solid #D2BBA8;border-radius:10px;padding:0 8px;background:#fff;font-size:13px}
+.ag.cx{opacity:.6}
+.seg{display:flex;background:#EADBCD;border-radius:12px;padding:4px;gap:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:40px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--brown-d)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:21px;color:var(--brown-d)}.stat small{color:var(--muted);font-size:12.5px}
+.bar{position:sticky;bottom:0;background:linear-gradient(rgba(246,236,227,0),var(--bg) 35%);padding:16px 0 calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:4}
+.fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 18px rgba(60,40,20,.28);border-radius:999px;padding:0 20px;min-height:50px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;z-index:40;font-size:14px;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.err{background:var(--danger)}
+.prog{position:fixed;top:0;left:0;height:3px;z-index:50;background:var(--brown);width:40%;animation:pg 1s ease-in-out infinite}
+@keyframes pg{0%{left:-40%}100%{left:100%}}
+.login{max-width:390px;margin:0 auto;padding:calc(50px + env(safe-area-inset-top)) 22px 40px;text-align:center}
+.login img{width:92px;height:92px;border-radius:24px;box-shadow:0 8px 24px rgba(94,67,41,.25)}
+.login h1{font-size:22px;color:var(--brown-d);margin:16px 0 2px}
+.login form{text-align:left;margin-top:22px}
+.aviso{background:#FFF3DD;border:1px solid #E8C78C;color:#5E3B00;border-radius:12px;padding:12px;font-size:13.5px;text-align:left;margin:12px 0}
+.demo{background:#FFF3DD;color:#5E3B00;text-align:center;font-size:12.5px;padding:6px;font-weight:500}
+.linkbtn{background:none;border:0;color:var(--brown-d);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+canvas.ass{width:100%;height:150px;border:1px dashed #B99A80;border-radius:12px;background:#FFFDFB;touch-action:none;display:block}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--brown-d);min-height:44px;display:flex;align-items:center}
+details[open]{padding-bottom:12px}
+.kv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px 12px;font-size:13.5px}
+.kv>div:nth-child(odd){color:var(--muted)}
+.ses{border-left:3px solid var(--sand);padding:2px 0 2px 12px;margin:14px 0}
+.ses .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ses p{margin:6px 0 0;font-size:14px;white-space:pre-wrap}
+.hdr{display:flex;gap:12px;align-items:center}
+.hdr .av{width:56px;height:56px;font-size:20px}
+.hdr h2{margin:0;font-size:19px;color:var(--brown-d)}
+.acoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.acoes .btn{flex-direction:column;min-height:66px;font-size:12.5px;gap:4px;padding:6px}
+.acoes .btn svg{width:22px;height:22px}
+.vazio{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.busca{display:block;width:100%;min-height:46px;border:1px solid #D2BBA8;border-radius:12px;padding:0 14px;background:#fff;font-size:15px;margin:8px 0}
+.dec{background:#FBF6F1;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:8px}
+.chart{width:100%;height:auto;display:block}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:4px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#imp{display:none}
+@media print{
+  html,body{background:#fff!important}
+  body>*:not(#imp){display:none!important}
+  #imp{display:block;font-family:Poppins,Arial,sans-serif;font-size:10.4pt;color:#222}
+  @page{size:A4;margin:10mm 12mm}
+}
+#imp .ph{display:flex;align-items:center;justify-content:space-between;border-bottom:7px solid #C3D9B8;padding-bottom:8px;margin-bottom:6px}
+#imp .ph .t1{font-family:"Great Vibes",cursive;font-size:38pt;line-height:1}
+#imp .ph .t2{font-weight:600;letter-spacing:4px;font-size:11pt;text-align:center}
+#imp .pr{display:flex;gap:12px}
+#imp .pl{display:flex;gap:5px;align-items:flex-end;flex:1;min-height:22px}
+#imp .pl b{font-weight:500;white-space:nowrap}
+#imp .pl span{flex:1;border-bottom:1px solid #333;min-height:15px;padding:0 3px}
+#imp .pg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:8px}
+#imp .pq{display:flex;justify-content:space-between;align-items:center;min-height:19px}
+#imp .pb{display:inline-block;width:11px;height:11px;border:1px solid #6E9A62;background:#E3EEDD;vertical-align:-2px;text-align:center;line-height:10px;font-size:9px;font-weight:700;margin:0 4px 0 2px}
+#imp .ps{background:#D5E5CC;color:#2F5227;font-size:8.6pt;padding:1px 6px;margin-bottom:2px;min-height:15px}
+#imp .pbox{border:1.3px solid #333;border-radius:10px;padding:8px 12px;margin-top:10px}
+#imp .pv{color:#2F5227;font-weight:700;margin-top:4px}
+#imp .ass{height:46px;vertical-align:bottom}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="imp" aria-hidden="true"></div>
+<script>
+/* =====================================================================
+   PAINEL DA RAYLES — área restrita (fichas, sessões, agenda e ajustes)
+   Os dados ficam SOMENTE na planilha Google da Rayles. Este arquivo não
+   guarda nenhuma ficha. O acesso é por senha, conferida pela planilha.
+   ===================================================================== */
+const CONFIG = {
+  api: "",   // <- cole aqui o MESMO link /exec usado em agendaOnline no index.html
+  profissional: "Rayles Medeiros",
+  cidades: ["Ipaporanga - CE", "Ararendá - CE", "Poranga - CE"],
+  atendimentos: ["Avaliação fisioterapêutica", "Fisioterapia ortopédica", "Reabilitação pós-operatória",
+    "Tratamento de dor na coluna", "Massagem relaxante", "Massagem com pedras quentes", "Liberação miofascial",
+    "Drenagem linfática", "Ventosaterapia", "Aplicação de tape", "Outro"],
+  pagamentos: ["Pix", "Cartão de crédito", "Cartão de débito", "Dinheiro"],
+  statusAgenda: ["Aguardando", "Confirmado", "Concluído", "Faltou", "Cancelado"]
+};
+
+/* Perguntas da ficha, na mesma ordem do papel. [pergunta, campo extra, ponto de atenção?] */
+const PERGUNTAS = [
+  ["É fumante?"], ["Distúrbio circulatório?", null, 1], ["Pratica atividade física?"], ["Ciclo menstrual regular?"],
+  ["Intestino regular?"], ["Diabetes?", "Tipo", 1], ["Está em tratamento médico?", "Especifique", 1],
+  ["Fez cirurgia recentemente?", "Especifique", 1], ["Problemas de pele?", "Especifique", 1], ["Prótese corporal/facial?", "Especifique", 1],
+  ["Alterações cardíacas?", null, 1], ["Distúrbio hormonal?"], ["Hipo/Hipertensão arterial?", null, 1], ["Varizes ou lesões?", null, 1],
+  ["Gestante?", "Semanas", 1], ["Alguma alergia?", "Especifique", 1], ["Tumor ou lesão pré-cancerosa?", "Especifique", 1],
+  ["Problemas ortopédicos?", "Especifique", 1], ["Possui inflamação aguda?", "Especifique", 1]
+];
+const MODALIDADES = ["Terapêutica", "Relaxante", "Drenagem Linfática", "Desportiva", "Estética"];
+const MANOBRAS = ["Deslizamento superficial", "Deslizamento Profundo", "Amassamento", "Fricção", "Percussão", "Drenagem"];
+const REGIOES = ["Cabeça", "Face", "Pescoço/cervical", "Ombros", "Braços", "Mãos/punhos", "Costas (torácica)", "Lombar",
+  "Abdômen", "Quadril", "Glúteos", "Coxas", "Joelhos", "Pernas/panturrilhas", "Pés"];
+const OUTRO = "Algum outro problema que seja necessário nos informar antes do procedimento?";
+const DECLARACAO = "Declaro que as informações acima são verdadeiras, não cabendo ao profissional quaisquer responsabilidades por informações omitidas nessa avaliação";
+const xh = q => q[0] + " – " + q[1];
+
+/* ---------- utilidades ---------- */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dig = s => String(s || "").replace(/\D/g, "");
+const pad = n => ("0" + n).slice(-2);
+const isoDe = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const hoje = () => isoDe(new Date());
+const addDias = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoDe(d); };
+const okIso = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""));
+const fmtD = iso => okIso(iso) ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : esc(iso || "");
+const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+function fmtDia(iso) {
+  if (!okIso(iso)) return esc(iso);
+  const d = new Date(iso + "T12:00:00"), h = hoje();
+  const pre = iso === h ? "Hoje · " : iso === addDias(h, 1) ? "Amanhã · " : iso === addDias(h, -1) ? "Ontem · " : "";
+  return pre + SEM[d.getDay()] + ", " + iso.slice(8, 10) + "/" + iso.slice(5, 7);
+}
+function idade(nasc) {
+  if (!okIso(nasc)) return "";
+  const n = new Date(nasc + "T12:00:00"), h = new Date();
+  let a = h.getFullYear() - n.getFullYear();
+  if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--;
+  return a >= 0 && a < 130 ? String(a) : "";
+}
+const num = v => { const n = parseFloat(String(v || "").replace(/[^\d,.-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
+const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const iniciais = n => String(n || "?").trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join("") || "?";
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const primeiro = n => String(n || "").trim().split(/\s+/)[0] || "";
+function waLink(tel, msg) {
+  let d = dig(tel);
+  if (!d) return "";
+  if (d.length <= 11) d = "55" + d;
+  return "https://wa.me/" + d + (msg ? "?text=" + encodeURIComponent(msg) : "");
+}
+function mascTel(v) {
+  const d = dig(v).slice(0, 11);
+  if (d.length <= 2) return d;
+  if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+  if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+  return "(" + d.slice(0, 2) + ") " + d.slice(2, 3) + " " + d.slice(3, 7) + "-" + d.slice(7);
+}
+const lista = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean);
+const okAss = s => /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(String(s || ""));
+
+const ICON = {
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M6 6l9-3 1 3"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  sync: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  chat: '<path d="M4 20l1.4-4.1A8 8 0 1 1 8.4 19z"/>',
+  phone: '<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  print: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  note: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+  alert: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  file: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>',
+  gift: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'
+};
+const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* ---------- estado ---------- */
+const S = {
+  token: store.get("rm_painel_tk") || "",
+  demo: false, db: null, tab: "agenda", pilha: [], agModo: "prox", busca: "", mes: hoje().slice(0, 7),
+  carregadoEm: 0, sujo: false, ocupado: 0, instalar: null
+};
+
+/* ---------- comunicação com a planilha ---------- */
+async function api(acao, dados) {
+  if (S.demo) return demoApi(acao, dados || {});
+  if (!CONFIG.api) throw new Error("sem_api");
+  const corpo = Object.assign({ acao: acao, token: S.token }, dados || {});
+  const r = await fetch(CONFIG.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corpo), cache: "no-store" });
+  const j = await r.json();
+  if (!j.ok && j.motivo === "sessao") {
+    sairLocal();
+    toast("Seu acesso expirou. Entre de novo com a senha.", 1);
+    throw new Error("sessao");
+  }
+  return j;
+}
+async function tarefa(fn, msgErro) {
+  S.ocupado++; prog();
+  try { return await fn(); }
+  catch (e) {
+    if (e && e.message !== "sessao" && msgErro !== " ") toast(msgErro || (navigator.onLine ? "Não deu certo. Tente de novo." : "Sem internet. Tente de novo quando conectar."), 1);
+    return null;
+  } finally { S.ocupado--; prog(); }
+}
+function prog() {
+  let p = $(".prog");
+  if (S.ocupado > 0 && !p) { p = document.createElement("div"); p.className = "prog"; document.body.appendChild(p); }
+  if (S.ocupado <= 0 && p) p.remove();
+  document.querySelectorAll("[data-trava]").forEach(b => b.disabled = S.ocupado > 0);
+}
+let tmToast;
+function toast(msg, erro) {
+  let t = $(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.className = "toast" + (erro ? " err" : ""); t.textContent = msg;
+  clearTimeout(tmToast); tmToast = setTimeout(() => t.remove(), 3200);
+}
+
+async function carregar(silencioso) {
+  const j = await tarefa(() => api("adm_dados"), silencioso ? " " : null);
+  if (j && j.ok) {
+    S.db = { pacientes: j.pacientes || [], sessoes: j.sessoes || [], agenda: j.agenda || [], bloqueios: j.bloqueios || [], cidades: j.cidades || [] };
+    S.carregadoEm = Date.now();
+    if (!S.pilha.length) render();
+  } else if (!S.db && S.token) {
+    S.db = { pacientes: [], sessoes: [], agenda: [], bloqueios: [], cidades: [] };
+    render();
+  }
+}
+async function salvarReg(tabela, reg) {
+  const j = await tarefa(() => api("adm_salvar", { tabela: tabela, registro: reg }));
+  if (!j || !j.ok) { if (j) toast("Não foi possível salvar.", 1); return null; }
+  const l = S.db[tabela], i = l.findIndex(x => x.ID === j.registro.ID);
+  if (i >= 0) l[i] = j.registro; else l.push(j.registro);
+  return j.registro;
+}
+async function excluirReg(tabela, id) {
+  const j = await tarefa(() => api("adm_excluir", { tabela: tabela, id: id }));
+  if (!j || !j.ok) return false;
+  S.db[tabela] = S.db[tabela].filter(x => x.ID !== id);
+  if (tabela === "pacientes") S.db.sessoes = S.db.sessoes.filter(x => x["Paciente ID"] !== id);
+  return true;
+}
+
+/* ---------- consultas ---------- */
+const pac = id => S.db.pacientes.find(p => p.ID === id);
+function pacPorTel(tel) {
+  const t = dig(tel).slice(-8);
+  if (t.length < 8) return null;
+  return S.db.pacientes.find(p => dig(p.Telefone).slice(-8) === t) || null;
+}
+const sessDe = id => S.db.sessoes.filter(s => s["Paciente ID"] === id).sort((a, b) => ((b.Data || "") + (b.Hora || "")).localeCompare((a.Data || "") + (a.Hora || "")));
+const alertas = p => PERGUNTAS.filter(q => q[2] && p[q[0]] === "SIM").map(q => q[0].replace(/\?$/, "").replace("Está em ", "Em ").replace("Fez cirurgia recentemente", "Cirurgia recente").replace("Possui inflamação aguda", "Inflamação aguda").replace("Alguma alergia", "Alergia"));
+const cidadeDoLocal = loc => CONFIG.cidades.find(c => norm(loc).includes(norm(c.split(" -")[0]))) || "";
+const cancelado = s => norm(s).indexOf("cancel") === 0;
+
+function retornos() {
+  const h = hoje(), lim = addDias(h, 7), out = [];
+  S.db.pacientes.forEach(p => {
+    const s = sessDe(p.ID)[0];
+    if (!s || !okIso(s["Próximo retorno"]) || s["Próximo retorno"] > lim) return;
+    const t = dig(p.Telefone).slice(-8);
+    const temAg = t.length >= 8 && S.db.agenda.some(a => a.data >= h && !cancelado(a.status) && dig(a.tel).slice(-8) === t);
+    if (!temAg) out.push({ p: p, data: s["Próximo retorno"] });
+  });
+  return out.sort((a, b) => a.data.localeCompare(b.data));
+}
+function aniversariantes() {
+  const m = hoje().slice(5, 7);
+  return S.db.pacientes.filter(p => okIso(p["Data de nascimento"]) && p["Data de nascimento"].slice(5, 7) === m)
+    .sort((a, b) => a["Data de nascimento"].slice(8).localeCompare(b["Data de nascimento"].slice(8)));
+}
+
+/* ---------- navegação ---------- */
+function abrir(pg) { S.pilha.push(pg); S.sujo = false; history.pushState({ n: S.pilha.length }, ""); render(); window.scrollTo(0, 0); }
+function trocar(pg) { S.pilha[S.pilha.length - 1] = pg; S.sujo = false; render(); window.scrollTo(0, 0); }
+function voltar() { history.back(); }
+window.addEventListener("popstate", () => {
+  if (!S.pilha.length) return;
+  if (S.sujo && !confirm("Sair sem salvar o que foi preenchido?")) { history.pushState({ n: S.pilha.length }, ""); return; }
+  S.pilha.pop(); S.sujo = false; render();
+});
+function fecharPaginas() { const n = S.pilha.length; S.pilha = []; S.sujo = false; if (n) history.go(-n); render(); }
+
+/* ---------- telas ---------- */
+function render() {
+  if (!S.token && !S.demo) { app.innerHTML = telaLogin(); return; }
+  if (!S.db) { app.innerHTML = `<div class="login"><img src="icons/icon-192.png" alt=""><h1>Carregando…</h1><p class="muted">Buscando fichas e agenda na sua planilha.</p></div>`; return; }
+  const pg = S.pilha[S.pilha.length - 1];
+  app.innerHTML = pg ? PAG[pg.nome](pg) : telaAbas();
+  if (pg && PAG_DEPOIS[pg.nome]) PAG_DEPOIS[pg.nome](pg);
+  prog();
+}
+
+function telaLogin() {
+  return `<div class="login">
+    <img src="icons/icon-192.png" alt="RM">
+    <h1>Painel da Rayles</h1>
+    <p class="muted" style="margin:0">Área restrita · fichas, sessões e agenda</p>
+    ${CONFIG.api ? "" : `<div class="aviso"><b>O painel ainda não está ligado à planilha.</b> Depois de publicar a planilha (App da Web), cole o link /exec em <code>CONFIG.api</code> neste arquivo. Enquanto isso, veja como funciona na demonstração.</div>`}
+    <form data-sub="login" ${CONFIG.api ? "" : "hidden"}>
+      <label class="f">Senha do painel<input type="password" name="senha" autocomplete="current-password" required minlength="6"></label>
+      <button class="btn pri full" data-trava>${ic("lock")} Entrar</button>
+    </form>
+    <button class="linkbtn" data-act="demo" style="margin-top:14px">Ver demonstração com dados de exemplo</button>
+    <p class="muted sm" style="margin-top:22px">As fichas ficam só na sua planilha Google. Este aparelho guarda apenas o acesso.</p>
+  </div>`;
+}
+
+function telaAbas() {
+  const titulos = { agenda: "Agenda", pacientes: "Pacientes", fin: "Financeiro", mais: "Ajustes" };
+  const h = new Date().getHours();
+  const saud = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  const nav = [["agenda", "cal", "Agenda"], ["pacientes", "users", "Pacientes"], ["fin", "wallet", "Financeiro"], ["mais", "more", "Ajustes"]]
+    .map(([k, i, t]) => `<button class="${S.tab === k ? "on" : ""}" data-act="aba" data-k="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${ic(i)}${t}</button>`).join("");
+  return `${S.demo ? '<div class="demo">Demonstração · nada é salvo na planilha</div>' : ""}
+  <header class="top"><div class="tt"><small>${saud}, ${esc(primeiro(CONFIG.profissional))}</small><b>${titulos[S.tab]}</b></div>
+    <button class="ib" data-act="atualizar" aria-label="Atualizar dados">${ic("sync")}</button></header>
+  <div class="wrap">${ABAS[S.tab]()}</div>
+  ${S.tab === "pacientes" ? `<button class="btn pri fab" data-act="novaFicha">${ic("plus")} Nova ficha</button>` : ""}
+  <nav class="nav" aria-label="Seções">${nav}</nav>`;
+}
+
+const ABAS = {};
+
+ABAS.agenda = function () {
+  const h = hoje();
+  const ret = retornos(), ani = aniversariantes();
+  const hojeAg = S.db.agenda.filter(a => a.data === h && !cancelado(a.status));
+  let ag = S.agModo === "prox"
+    ? S.db.agenda.filter(a => a.data >= h).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora))
+    : S.db.agenda.filter(a => a.data < h).sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora)).slice(0, 80);
+  let html = `<div class="stats">
+    <div class="stat"><b>${hojeAg.length}</b><small>atendimento${hojeAg.length === 1 ? "" : "s"} hoje</small></div>
+    <div class="stat"><b>${S.db.agenda.filter(a => a.data > h && a.data <= addDias(h, 7) && !cancelado(a.status)).length}</b><small>nos próximos 7 dias</small></div></div>`;
+  if (ret.length) html += `<div class="card"><h3>${ic("bell").replace("<svg", '<svg style="width:18px;height:18px;vertical-align:-3px"')} Retornos para lembrar</h3>${ret.map(r => {
+    const atras = r.data < h;
+    const msg = `Olá, ${primeiro(r.p.Nome)}! Aqui é a ${primeiro(CONFIG.profissional)}. Passando para lembrar do seu retorno${atras ? "" : " previsto para " + fmtD(r.data)}. Quer agendar um horário?`;
+    return `<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid #F0E4D9">
+      <button class="linkbtn" style="text-align:left;padding:0" data-act="verPac" data-id="${esc(r.p.ID)}">${esc(r.p.Nome)}</button>
+      <span class="tag ${atras ? "al" : "w"}">${atras ? "atrasado · " : ""}${fmtD(r.data)}</span>
+      ${waLink(r.p.Telefone) ? `<a class="btn wa sm" href="${esc(waLink(r.p.Telefone, msg))}" target="_blank" rel="noopener">${ic("chat")} Lembrar</a>` : ""}</div>`;
+  }).join("")}</div>`;
+  if (ani.length) html += `<div class="card"><h3>Aniversariantes de ${MESES[new Date().getMonth()]}</h3>${ani.map(p => {
+    const dia = p["Data de nascimento"].slice(8), ehHoje = dia === h.slice(8);
+    const msg = `Feliz aniversário, ${primeiro(p.Nome)}! Desejo muita saúde e bem-estar. Um abraço, ${primeiro(CONFIG.profissional)}.`;
+    return `<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid #F0E4D9">
+      <button class="linkbtn" style="text-align:left;padding:0" data-act="verPac" data-id="${esc(p.ID)}">${esc(p.Nome)}</button>
+      <span class="tag ${ehHoje ? "ok" : ""}">${ehHoje ? "hoje!" : "dia " + dia}</span>
+      ${waLink(p.Telefone) ? `<a class="btn wa sm" href="${esc(waLink(p.Telefone, msg))}" target="_blank" rel="noopener">${ic("chat")} Parabéns</a>` : ""}</div>`;
+  }).join("")}</div>`;
+  html += `<div class="seg" role="tablist"><button class="${S.agModo === "prox" ? "on" : ""}" data-act="agModo" data-k="prox">Próximos</button><button class="${S.agModo === "ant" ? "on" : ""}" data-act="agModo" data-k="ant">Anteriores</button></div>`;
+  if (!ag.length) return html + `<div class="vazio">${S.agModo === "prox" ? "Nenhum agendamento pelo site daqui para frente." : "Nenhum atendimento anterior."}</div>`;
+  let dia = "";
+  ag.forEach(a => {
+    if (a.data !== dia) { dia = a.data; html += `<div class="grp">${fmtDia(dia)}</div>`; }
+    const p = pacPorTel(a.tel);
+    const msg = `Olá, ${primeiro(a.nome)}! Aqui é a ${primeiro(CONFIG.profissional)}. Confirmando seu horário de ${a.servico} em ${fmtD(a.data)} às ${a.hora}. Tudo certo?`;
+    const cls = { "Confirmado": "ok", "Concluído": "ok", "Faltou": "al", "Cancelado": "x" }[a.status] || "w";
+    html += `<div class="ag ${cancelado(a.status) ? "cx" : ""}">
+      <div class="hd"><span class="hr">${esc(a.hora)}</span><b style="flex:1">${esc(a.nome)}</b><span class="tag ${cls}">${esc(a.status || "Aguardando")}</span></div>
+      <div class="sm muted">${esc(a.servico)} · ${esc(a.dur)} min<br>${esc(a.local)}${a.primeira ? " · 1ª consulta: " + esc(a.primeira) : ""}${a.pagamento ? " · " + esc(a.pagamento) : ""}</div>
+      ${a.queixa ? `<div class="sm" style="margin-top:4px">“${esc(a.queixa)}”</div>` : ""}
+      <div class="acts">
+        ${waLink(a.tel) ? `<a class="btn wa sm" href="${esc(waLink(a.tel, msg))}" target="_blank" rel="noopener">${ic("chat")} WhatsApp</a>` : ""}
+        <button class="btn sm" data-act="agFicha" data-id="${esc(a.id)}">${ic("file")} ${p ? "Ficha" : "Criar ficha"}</button>
+        <button class="btn sm" data-act="agSessao" data-id="${esc(a.id)}">${ic("note")} Sessão</button>
+        <select data-chg="status" data-id="${esc(a.id)}" aria-label="Situação do agendamento de ${esc(a.nome)}">${CONFIG.statusAgenda.map(s => `<option ${s === (a.status || "Aguardando") ? "selected" : ""}>${s}</option>`).join("")}</select>
+      </div></div>`;
+  });
+  return html;
+};
+
+function itemPac(p) {
+  const s = sessDe(p.ID)[0], al = alertas(p);
+  return `<button class="it" data-act="verPac" data-id="${esc(p.ID)}"><span class="av" aria-hidden="true">${esc(iniciais(p.Nome))}</span>
+    <span class="tx"><b>${esc(p.Nome)}</b><span class="sm muted">${[p.Idade ? esc(p.Idade) + " anos" : "", esc((p.Cidade || "").replace(" - CE", "")), s ? "última sessão " + fmtD(s.Data) : "sem sessões"].filter(Boolean).join(" · ")}</span></span>
+    ${al.length ? `<span class="tag al" title="Pontos de atenção">${ic("alert").replace("<svg", '<svg style="width:14px;height:14px"')} ${al.length}</span>` : ""}</button>`;
+}
+function listaPac() {
+  const b = norm(S.busca).trim();
+  const l = S.db.pacientes.filter(p => !b || norm(p.Nome).includes(b) || dig(p.Telefone).includes(dig(b) || "#") || norm(p.Cidade).includes(b))
+    .sort((a, b) => norm(a.Nome).localeCompare(norm(b.Nome)));
+  if (!S.db.pacientes.length) return `<div class="vazio">Nenhuma ficha ainda.<br>Toque em <b>Nova ficha</b> para começar.</div>`;
+  if (!l.length) return `<div class="vazio">Nenhum paciente encontrado.</div>`;
+  return `<p class="sm muted" style="margin:4px 2px">${l.length} paciente${l.length === 1 ? "" : "s"}</p>` + l.map(itemPac).join("");
+}
+ABAS.pacientes = function () {
+  return `<label class="sm muted" for="busca" style="display:block;margin-top:4px">Buscar por nome, telefone ou cidade</label>
+    <input id="busca" class="busca" type="search" value="${esc(S.busca)}" placeholder="Ex.: Maria" autocomplete="off">
+    <div id="listaPac">${listaPac()}</div>`;
+};
+
+ABAS.fin = function () {
+  const m = S.mes, [ano, mm] = m.split("-").map(Number);
+  const ses = S.db.sessoes.filter(s => String(s.Data || "").slice(0, 7) === m);
+  let rec = 0, pend = 0; const formas = {}, tipos = {};
+  ses.forEach(s => {
+    const v = num(s["Valor (R$)"]);
+    if (s.Pago === "Sim") { rec += v; const f = s.Pagamento || "Não informado"; formas[f] = (formas[f] || 0) + v; }
+    else if (v > 0) pend += v;
+    const t = s.Atendimento || "Outro"; tipos[t] = (tipos[t] || 0) + 1;
+  });
+  const devendo = S.db.sessoes.filter(s => s.Pago !== "Sim" && num(s["Valor (R$)"]) > 0).sort((a, b) => (a.Data || "").localeCompare(b.Data || ""));
+  const novos = S.db.pacientes.filter(p => String(p["Data da ficha"] || "").slice(0, 7) === m).length;
+  const pagos = ses.filter(s => s.Pago === "Sim" && num(s["Valor (R$)"]) > 0).length;
+  return `<div class="row" style="justify-content:space-between;margin-top:4px">
+      <button class="ib" data-act="mes" data-k="-1" aria-label="Mês anterior">${ic("back")}</button>
+      <b style="font-size:17px;color:var(--brown-d)">${MESES[mm - 1][0].toUpperCase() + MESES[mm - 1].slice(1)} de ${ano}</b>
+      <button class="ib" data-act="mes" data-k="1" aria-label="Próximo mês" style="transform:scaleX(-1)">${ic("back")}</button></div>
+    <div class="stats">
+      <div class="stat"><b>${brl(rec)}</b><small>recebido</small></div>
+      <div class="stat"><b>${brl(pend)}</b><small>a receber neste mês</small></div>
+      <div class="stat"><b>${ses.length}</b><small>sessões registradas</small></div>
+      <div class="stat"><b>${pagos ? brl(rec / pagos) : "—"}</b><small>valor médio por sessão paga</small></div>
+      <div class="stat"><b>${novos}</b><small>fichas novas</small></div>
+      <div class="stat"><b>${S.db.agenda.filter(a => a.data.slice(0, 7) === m && a.status === "Faltou").length}</b><small>faltas na agenda</small></div>
+    </div>
+    ${Object.keys(formas).length ? `<div class="card"><h3>Recebido por forma de pagamento</h3><div class="kv">${Object.keys(formas).sort((a, b) => formas[b] - formas[a]).map(f => `<div>${esc(f)}</div><div style="text-align:right">${brl(formas[f])}</div>`).join("")}</div></div>` : ""}
+    ${Object.keys(tipos).length ? `<div class="card"><h3>Sessões por atendimento</h3><div class="kv">${Object.keys(tipos).sort((a, b) => tipos[b] - tipos[a]).map(t => `<div>${esc(t)}</div><div style="text-align:right">${tipos[t]}</div>`).join("")}</div></div>` : ""}
+    <div class="card"><h3>Pagamentos pendentes <small>(todos os meses)</small></h3>
+    ${devendo.length ? devendo.map(s => {
+      const p = pac(s["Paciente ID"]) || {};
+      const msg = `Olá, ${primeiro(s.Paciente)}! Aqui é a ${primeiro(CONFIG.profissional)}. Passando para lembrar do valor de ${brl(num(s["Valor (R$)"]))} da sessão de ${fmtD(s.Data)}. Pode ser por Pix. Obrigada!`;
+      return `<div style="padding:8px 0;border-top:1px solid #F0E4D9"><div class="row" style="justify-content:space-between"><b>${esc(s.Paciente)}</b><b>${brl(num(s["Valor (R$)"]))}</b></div>
+        <div class="sm muted">${fmtD(s.Data)} · ${esc(s.Atendimento)}</div>
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="marcarPago" data-id="${esc(s.ID)}" data-trava>Marcar como pago</button>
+        ${waLink(p.Telefone) ? `<a class="btn wa sm" href="${esc(waLink(p.Telefone, msg))}" target="_blank" rel="noopener">${ic("chat")} Lembrar</a>` : ""}</div></div>`;
+    }).join("") : `<p class="muted sm" style="margin:0">Nenhum pagamento pendente.</p>`}</div>
+    <p class="sm muted">Os valores vêm das sessões que você registra em cada paciente.</p>`;
+};
+
+ABAS.mais = function () {
+  const h = hoje();
+  const horas = [""]; for (let m = 7 * 60; m < 22 * 60; m += 30) horas.push(pad(Math.floor(m / 60)) + ":" + pad(m % 60));
+  const bl = S.db.bloqueios.slice().sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+  const cd = S.db.cidades.slice().sort((a, b) => (a.data + a.ini).localeCompare(b.data + b.ini));
+  return `<div class="card"><h3>Bloquear dia ou horário</h3>
+    <p class="sm muted" style="margin:-4px 0 10px">Some da agenda do site na hora. Sem horário = o dia inteiro.</p>
+    <form data-sub="bloqueio"><div class="g2">
+      <label class="f">Data<input type="date" name="data" min="${h}" required></label>
+      <label class="f">Horário<select name="hora">${horas.map(x => `<option value="${x}">${x || "Dia inteiro"}</option>`).join("")}</select></label></div>
+      <label class="f">Motivo (só você vê)<input name="motivo" maxlength="120" placeholder="Ex.: viagem, consulta médica"></label>
+      <button class="btn pri" data-trava>Bloquear</button></form>
+    ${bl.length ? `<div style="margin-top:12px">${bl.map(b => `<div class="row" style="justify-content:space-between;padding:7px 0;border-top:1px solid #F0E4D9">
+      <span><b>${fmtDia(b.data)}</b> · ${b.hora ? esc(b.hora) : "dia inteiro"}${b.motivo ? `<br><span class="sm muted">${esc(b.motivo)}</span>` : ""}</span>
+      <button class="btn dan sm" data-act="delBloq" data-data="${esc(b.data)}" data-hora="${esc(b.hora)}" data-trava>Liberar</button></div>`).join("")}</div>` : ""}
+  </div>
+  <div class="card"><h3>Dias em outra cidade</h3>
+    <p class="sm muted" style="margin:-4px 0 10px">No horário marcado o site oferece só essa cidade. O resto do dia continua livre para Ipaporanga.</p>
+    <form data-sub="cidade">
+      <div class="g2"><label class="f">Data<input type="date" name="data" min="${h}" required></label>
+      <label class="f">Cidade<select name="cidade">${CONFIG.cidades.slice(1).concat(CONFIG.cidades[0]).map(c => `<option>${esc(c)}</option>`).join("")}</select></label></div>
+      <div class="g2"><label class="f">Das<input type="time" name="ini" value="08:00" step="1800" required></label>
+      <label class="f">Até<input type="time" name="fim" value="12:00" step="1800" required></label></div>
+      <button class="btn pri" data-trava>Abrir dia</button></form>
+    ${cd.length ? `<div style="margin-top:12px">${cd.map(c => `<div class="row" style="justify-content:space-between;padding:7px 0;border-top:1px solid #F0E4D9">
+      <span><b>${fmtDia(c.data)}</b> · ${esc(c.cidade.replace(" - CE", ""))}<br><span class="sm muted">${esc(c.ini)} às ${esc(c.fim)}</span></span>
+      <button class="btn dan sm" data-act="delCidade" data-data="${esc(c.data)}" data-cidade="${esc(c.cidade)}" data-ini="${esc(c.ini)}" data-trava>Remover</button></div>`).join("")}</div>` : ""}
+  </div>
+  <div class="card"><h3>Instalar o painel no celular</h3>
+    ${S.instalar ? `<button class="btn pri" data-act="instalar">Instalar agora</button>` :
+      `<p class="sm" style="margin:0">No <b>iPhone</b> (Safari): toque em <b>Compartilhar</b> e depois <b>Adicionar à Tela de Início</b>.<br>No <b>Android</b> (Chrome): menu <b>⋮</b> e depois <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>`}
+    <p class="sm muted" style="margin:8px 0 0">Endereço do painel: <b>${esc(location.host + location.pathname)}</b>. Ele não aparece no site dos pacientes.</p>
+  </div>
+  <div class="card"><h3>Trocar senha</h3>
+    <form data-sub="senha">
+      <label class="f">Senha atual<input type="password" name="atual" autocomplete="current-password" required></label>
+      <div class="g2"><label class="f">Nova senha<input type="password" name="nova" autocomplete="new-password" minlength="6" required></label>
+      <label class="f">Repita a nova senha<input type="password" name="nova2" autocomplete="new-password" minlength="6" required></label></div>
+      <button class="btn" data-trava>Trocar senha</button>
+      <p class="sm muted" style="margin:8px 0 0">Ao trocar, todos os aparelhos saem e precisam da senha nova.</p></form>
+  </div>
+  <div class="card"><h3>Privacidade</h3>
+    <p class="sm" style="margin:0">As fichas e sessões ficam <b>somente na sua planilha Google</b>, na sua conta. O site não guarda dados de pacientes. Este aparelho guarda apenas o acesso (por 30 dias) e um rascunho enquanto você preenche uma ficha. Use <b>Sair</b> em aparelhos que não são seus.</p>
+  </div>
+  <button class="btn dan full" data-act="sair">${ic("lock")} Sair do painel</button>`;
+};
+
+/* ---------- páginas (por cima das abas) ---------- */
+const PAG = {}, PAG_DEPOIS = {};
+const topo = (titulo, extra) => `${S.demo ? '<div class="demo">Demonstração · nada é salvo na planilha</div>' : ""}<header class="top"><button class="ib" data-act="voltar" aria-label="Voltar">${ic("back")}</button><div class="tt"><b>${esc(titulo)}</b></div>${extra || ""}</header>`;
+
+PAG.paciente = function (pg) {
+  const p = pac(pg.id);
+  if (!p) return topo("Paciente") + `<div class="wrap"><div class="vazio">Paciente não encontrado.</div></div>`;
+  const ses = sessDe(p.ID), al = alertas(p);
+  const wa = waLink(p.Telefone, `Olá, ${primeiro(p.Nome)}! Aqui é a ${primeiro(CONFIG.profissional)}.`);
+  const resumo = [["Queixa principal", p["Queixa principal"]], ["Dor na avaliação (0–10)", p["Dor (0–10)"]], ["Regiões de dor", p["Regiões de dor"]],
+    ["Objetivo principal", p["Objetivo principal"]], ["Modalidade", p["Modalidade da massagem"]], ["Observações", p["Observações"]]].filter(x => x[1]);
+  return topo(p.Nome, `<button class="ib" data-act="editFicha" data-id="${esc(p.ID)}" aria-label="Editar ficha">${ic("edit")}</button>`) + `<div class="wrap">
+    <div class="card"><div class="hdr"><span class="av" aria-hidden="true">${esc(iniciais(p.Nome))}</span><div style="min-width:0">
+      <h2>${esc(p.Nome)}</h2><div class="sm muted">${[p.Idade ? esc(p.Idade) + " anos" : "", esc(p.Cidade), p.Profissão ? esc(p.Profissão) : ""].filter(Boolean).join(" · ")}</div>
+      <div class="sm">${esc(p.Telefone)}${p["É WhatsApp?"] === "Sim" ? " · WhatsApp" : ""}</div></div></div>
+      <div class="row" style="margin-top:12px">
+        ${wa ? `<a class="btn wa sm" href="${esc(wa)}" target="_blank" rel="noopener">${ic("chat")} WhatsApp</a>` : ""}
+        ${dig(p.Telefone) ? `<a class="btn sm" href="tel:${esc(dig(p.Telefone))}">${ic("phone")} Ligar</a>` : ""}
+        ${p["Contato de emergência"] ? `<span class="sm muted">Emergência: ${esc(p["Contato de emergência"])}</span>` : ""}
+      </div></div>
+    <div class="card" style="${al.length ? "border-color:#E7BEB4;background:#FFF8F6" : ""}"><h3>Pontos de atenção</h3>
+      ${al.length ? `<div class="chips">${al.map(a => `<span class="tag al">${esc(a)}</span>`).join("")}</div>
+      ${PERGUNTAS.filter(q => q[1] && q[2] && p[q[0]] === "SIM" && p[xh(q)]).map(q => `<div class="sm" style="margin-top:6px"><b>${esc(q[0].replace("?", ""))}:</b> ${esc(p[xh(q)])}</div>`).join("")}
+      ${p[OUTRO] ? `<div class="sm" style="margin-top:6px"><b>Outro:</b> ${esc(p[OUTRO])}</div>` : ""}`
+      : `<p class="sm muted" style="margin:0">Nenhum item marcado como SIM na anamnese.${p[OUTRO] ? "<br><b>Outro:</b> " + esc(p[OUTRO]) : ""}</p>`}</div>
+    <div class="acoes">
+      <button class="btn pri" data-act="novaSessao" data-id="${esc(p.ID)}">${ic("plus")}Nova sessão</button>
+      <button class="btn" data-act="editFicha" data-id="${esc(p.ID)}">${ic("file")}Ver/editar ficha</button>
+      <button class="btn" data-act="imprimir" data-id="${esc(p.ID)}">${ic("print")}Imprimir ficha</button>
+    </div>
+    ${resumo.length ? `<div class="card"><h3>Resumo da avaliação</h3><div class="kv">${resumo.map(r => `<div>${r[0]}</div><div>${esc(r[1])}</div>`).join("")}</div></div>` : ""}
+    ${graficoDor(ses)}
+    <div class="card"><h3>Evolução <small>· ${ses.length} sessão${ses.length === 1 ? "" : "es"}</small></h3>
+      ${ses.length ? ses.map(s => `<div class="ses"><div class="t"><b>${fmtD(s.Data)}${s.Hora ? " · " + esc(s.Hora) : ""}</b><span class="sm muted">${esc(s.Atendimento)}</span>
+        ${s["Dor antes"] !== undefined && s["Dor antes"] !== "" ? `<span class="tag">dor ${esc(s["Dor antes"])} → ${esc(s["Dor depois"] || "?")}</span>` : ""}
+        ${num(s["Valor (R$)"]) > 0 ? `<span class="tag ${s.Pago === "Sim" ? "ok" : "w"}">${brl(num(s["Valor (R$)"]))} · ${s.Pago === "Sim" ? "pago" : "a receber"}</span>` : ""}</div>
+        ${s["Regiões tratadas"] ? `<div class="sm muted">Regiões: ${esc(s["Regiões tratadas"])}</div>` : ""}
+        ${s.Evolução ? `<p>${esc(s.Evolução)}</p>` : ""}
+        ${s.Orientações ? `<p class="sm"><b>Orientações:</b> ${esc(s.Orientações)}</p>` : ""}
+        ${s["Próximo retorno"] ? `<div class="sm" style="margin-top:4px">Próximo retorno: <b>${fmtD(s["Próximo retorno"])}</b></div>` : ""}
+        <button class="btn sm" style="margin-top:6px" data-act="editSessao" data-id="${esc(s.ID)}">${ic("edit")} Editar</button></div>`).join("")
+      : `<p class="muted sm" style="margin:0">Nenhuma sessão registrada. Use <b>Nova sessão</b> após cada atendimento.</p>`}</div>
+    <details><summary>Ficha completa</summary>${fichaKV(p)}</details>
+    <button class="btn dan full" style="margin-top:18px" data-act="excluirPac" data-id="${esc(p.ID)}" data-trava>${ic("trash")} Excluir paciente e sessões</button>
+  </div>`;
+};
+
+function fichaKV(p) {
+  const linhas = [["Data de nascimento", fmtD(p["Data de nascimento"])], ["Idade", p.Idade], ["Telefone", p.Telefone], ["E-mail", p["E-mail"]], ["RG", p.RG], ["CPF", p.CPF],
+    ["Endereço", p.Endereço], ["Cidade", p.Cidade]];
+  PERGUNTAS.forEach(q => { linhas.push([q[0], p[q[0]] || "—"]); if (q[1] && p[xh(q)]) linhas.push(["↳ " + q[1], p[xh(q)]]); });
+  linhas.push(["Outro problema", p[OUTRO]], ["Manobras", p["Manobra(s) utilizada(s)"]], ["Profissional", p.Profissional], ["Data da ficha", fmtD(p["Data da ficha"])],
+    ["Declaração aceita", p["Declaração aceita"]]);
+  return `<div class="kv">${linhas.filter(l => l[1]).map(l => `<div>${esc(l[0])}</div><div>${l[0].startsWith("Data") ? l[1] : esc(l[1])}</div>`).join("")}</div>
+    ${okAss(p.Assinatura) ? `<p class="sm muted" style="margin:10px 0 4px">Assinatura</p><img src="${p.Assinatura}" alt="Assinatura do paciente" style="max-width:260px;width:100%;border:1px solid var(--line);border-radius:8px">` : ""}`;
+}
+
+function graficoDor(ses) {
+  const pts = ses.slice().reverse().filter(s => s["Dor antes"] !== "" && s["Dor antes"] != null);
+  if (pts.length < 2) return "";
+  const W = 320, H = 130, L = 22, R = 8, T = 10, B = 24, n = pts.length;
+  const x = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)), y = v => T + (10 - num(v)) * (H - T - B) / 10;
+  const linha = k => pts.map((s, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(s[k]).toFixed(1)).join(" ");
+  const temDepois = pts.some(s => s["Dor depois"] !== "" && s["Dor depois"] != null);
+  return `<div class="card"><h3>Dor ao longo das sessões</h3>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dor antes da sessão: ${pts.map(s => num(s["Dor antes"])).join(", ")}">
+      ${[0, 5, 10].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#EADBCD"/><text x="${L - 6}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#6B5646">${v}</text>`).join("")}
+      <path d="${linha("Dor antes")}" fill="none" stroke="#A93A28" stroke-width="2.2"/>
+      ${temDepois ? `<path d="${linha("Dor depois")}" fill="none" stroke="#2E7D4F" stroke-width="2.2" stroke-dasharray="5 4"/>` : ""}
+      ${pts.map((s, i) => `<circle cx="${x(i)}" cy="${y(s["Dor antes"])}" r="3.5" fill="#A93A28"/>${i === 0 || i === n - 1 ? `<text x="${x(i)}" y="${H - 6}" font-size="10" text-anchor="${i === 0 ? "start" : "end"}" fill="#6B5646">${fmtD(s.Data).slice(0, 5)}</text>` : ""}`).join("")}
+    </svg>
+    <div class="lg"><span><i style="background:#A93A28"></i>Antes da sessão</span>${temDepois ? '<span><i style="background:#2E7D4F"></i>Depois (tracejado)</span>' : ""}</div></div>`;
+}
+
+/* ---- formulário: blocos ---- */
+const inp = (h, v, attrs) => `<label class="f">${esc(h)}<input data-h="${esc(h)}" value="${esc(v)}" ${attrs || ""}></label>`;
+const sel = (h, v, ops, vazio) => `<label class="f">${esc(h)}<select data-h="${esc(h)}">${vazio ? `<option value="">${vazio}</option>` : ""}${ops.map(o => `<option ${o === v ? "selected" : ""}>${esc(o)}</option>`).join("")}${v && ops.indexOf(v) < 0 ? `<option selected>${esc(v)}</option>` : ""}</select></label>`;
+const txa = (h, v, ph) => `<label class="f">${esc(h)}<textarea data-h="${esc(h)}" placeholder="${esc(ph || "")}">${esc(v)}</textarea></label>`;
+let uid = 0;
+function simNao(h, v, ops) {
+  const n = "r" + (uid++);
+  return `<div class="yn" role="radiogroup" aria-label="${esc(h)}">${(ops || ["SIM", "NÃO"]).map(o => `<label><input type="radio" name="${n}" data-h="${esc(h)}" value="${o}" ${v === o ? "checked" : ""}><span>${o}</span></label>`).join("")}</div>`;
+}
+function chips(h, v, ops) {
+  const sel = lista(v);
+  const extra = sel.filter(s => ops.indexOf(s) < 0);
+  return `<div class="chips" role="group" aria-label="${esc(h)}">${ops.concat(extra).map(o => `<label class="chip"><input type="checkbox" data-h="${esc(h)}" data-multi value="${esc(o)}" ${sel.indexOf(o) >= 0 ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+}
+function escala(h, v) {
+  const n = "e" + (uid++);
+  return `<div class="sc" role="radiogroup" aria-label="${esc(h)}">${Array.from({ length: 11 }, (_, i) => `<label><input type="radio" name="${n}" data-h="${esc(h)}" value="${i}" ${String(v) === String(i) ? "checked" : ""}><span>${i}</span></label>`).join("")}</div><div class="sc-l"><span>sem dor</span><span>dor máxima</span></div>`;
+}
+
+PAG.ficha = function (pg) {
+  const p = pg.id ? Object.assign({}, pac(pg.id)) : Object.assign({ Profissional: CONFIG.profissional, "Data da ficha": hoje(), "É WhatsApp?": "Sim", Cidade: CONFIG.cidades[0] }, pg.pre || {});
+  const rasc = !pg.id && !pg.ignorarRasc && store.get("rm_painel_rasc");
+  let r = p, temRasc = false;
+  if (rasc) { try { r = Object.assign({}, p, JSON.parse(rasc)); temRasc = true; } catch (e) {} }
+  const v = h => r[h] == null ? "" : r[h];
+  const perg = (q) => `<div class="q"><span>${esc(q[0])}</span>${simNao(q[0], v(q[0]))}</div>${q[1] ? `<label class="f qs">${q[1]}<input data-h="${esc(xh(q))}" value="${esc(v(xh(q)))}"></label>` : ""}`;
+  const mod = lista(v("Modalidade da massagem"));
+  return topo(pg.id ? "Ficha de " + primeiro(p.Nome) : "Nova ficha de anamnese") + `<div class="wrap">
+  ${temRasc ? `<div class="aviso">Rascunho recuperado do que você estava preenchendo. <button class="linkbtn" style="min-height:0" data-act="descartarRasc">Descartar rascunho</button></div>` : ""}
+  <form data-sub="ficha" data-id="${esc(pg.id || "")}" id="fForm" novalidate>
+    <div class="card"><h3>Dados pessoais</h3>
+      ${inp("Nome", v("Nome"), 'required autocomplete="off" maxlength="120"')}
+      <div class="g2">${inp("Data de nascimento", v("Data de nascimento"), 'type="date" id="nasc"')}${inp("Idade", v("Idade"), 'inputmode="numeric" id="idade" maxlength="3"')}</div>
+      <div class="g2">${inp("Telefone", v("Telefone"), 'type="tel" inputmode="tel" data-masc="tel" autocomplete="off"')}
+        <label class="ck" style="margin-top:14px"><input type="checkbox" data-h="É WhatsApp?" ${v("É WhatsApp?") === "Sim" ? "checked" : ""}> É WhatsApp?</label></div>
+      ${inp("E-mail", v("E-mail"), 'type="email" autocomplete="off"')}
+      <div class="g2">${inp("RG", v("RG"), 'autocomplete="off"')}${inp("CPF", v("CPF"), 'inputmode="numeric" autocomplete="off"')}</div>
+      ${inp("Endereço", v("Endereço"), 'autocomplete="off"')}
+      <div class="g2">${sel("Cidade", v("Cidade"), CONFIG.cidades.concat("Outra"))}${inp("Profissão", v("Profissão"), 'autocomplete="off"')}</div>
+      ${inp("Contato de emergência", v("Contato de emergência"), 'placeholder="Nome e telefone" autocomplete="off"')}
+    </div>
+    <div class="card"><h3>Anamnese</h3>
+      ${PERGUNTAS.map(perg).join("")}
+      <div style="border-top:1px solid #F0E4D9;padding-top:10px">${txa(OUTRO, v(OUTRO), "Especifique")}</div>
+    </div>
+    <div class="card"><h3>Queixa e dor <small>(complemento)</small></h3>
+      ${txa("Queixa principal", v("Queixa principal"), "O que trouxe o paciente hoje?")}
+      <p class="f" style="margin-bottom:6px">Intensidade da dor (0–10)</p>${escala("Dor (0–10)", v("Dor (0–10)"))}
+      <p class="f" style="margin:14px 0 6px">Regiões de dor</p>${chips("Regiões de dor", v("Regiões de dor"), REGIOES)}
+    </div>
+    <div class="card"><h3>Declaração</h3>
+      <div class="dec">${DECLARACAO}</div>
+      <label class="ck"><input type="checkbox" data-h="Declaração aceita" ${v("Declaração aceita") === "Sim" ? "checked" : ""}> O paciente leu e concorda</label>
+      <p class="f" style="margin:8px 0 4px">Assinatura do paciente (com o dedo)</p>
+      <canvas class="ass" id="ass" width="640" height="180" aria-label="Área para assinatura"></canvas>
+      <input type="hidden" data-h="Assinatura" id="assV" value="${esc(okAss(v("Assinatura")) ? v("Assinatura") : "")}">
+      <button type="button" class="btn sm" style="margin-top:6px" data-act="limparAss">Limpar assinatura</button>
+    </div>
+    <div class="card"><h3>Atendimento <small>(preenchido pela profissional)</small></h3>
+      <p class="f" style="margin-bottom:6px">Modalidade da massagem</p>${chips("Modalidade da massagem", mod.filter(m => MODALIDADES.indexOf(m) >= 0).join(", "), MODALIDADES)}
+      <label class="f" style="margin-top:10px">Outra modalidade<input data-h="Modalidade – outra" value="${esc(v("Modalidade – outra"))}"></label>
+      <p class="f" style="margin-bottom:6px">Manobra(s) utilizada(s)</p>${chips("Manobra(s) utilizada(s)", v("Manobra(s) utilizada(s)"), MANOBRAS)}
+      <div style="margin-top:12px">${txa("Objetivo principal", v("Objetivo principal"))}${txa("Observações", v("Observações"))}</div>
+      <div class="g2">${inp("Profissional", v("Profissional"))}${inp("Data da ficha", v("Data da ficha"), 'type="date"')}</div>
+    </div>
+    <div class="bar"><button class="btn pri full" data-trava>Salvar ficha</button></div>
+  </form></div>`;
+};
+PAG_DEPOIS.ficha = function () { iniciarAssinatura(); };
+
+PAG.sessao = function (pg) {
+  const p = pac(pg.pid) || {};
+  const s = pg.id ? Object.assign({}, S.db.sessoes.find(x => x.ID === pg.id)) : Object.assign({
+    Data: hoje(), Hora: "", Atendimento: "", Pago: "Sim", Pressão: "",
+    "Modalidade": p["Modalidade da massagem"] || "", "Manobras": p["Manobra(s) utilizada(s)"] || "", "Regiões tratadas": p["Regiões de dor"] || ""
+  }, pg.pre || {});
+  const v = h => s[h] == null ? "" : s[h];
+  return topo((pg.id ? "Editar sessão · " : "Sessão · ") + primeiro(p.Nome)) + `<div class="wrap">
+  <form data-sub="sessao" data-id="${esc(pg.id || "")}" data-pid="${esc(pg.pid)}" id="fForm">
+    <input type="hidden" data-h="Paciente ID" value="${esc(pg.pid)}"><input type="hidden" data-h="Paciente" value="${esc(p.Nome)}">
+    <input type="hidden" data-h="Agendamento ID" value="${esc(v("Agendamento ID"))}">
+    <div class="card"><h3>Atendimento</h3>
+      <div class="g3">${inp("Data", v("Data"), 'type="date" required')}${inp("Hora", v("Hora"), 'type="time"')}${inp("Duração (min)", v("Duração (min)"), 'inputmode="numeric" maxlength="3"')}</div>
+      ${sel("Atendimento", v("Atendimento"), CONFIG.atendimentos, "Escolha…")}
+      <p class="f" style="margin-bottom:6px">Modalidade</p>${chips("Modalidade", v("Modalidade"), MODALIDADES)}
+      <p class="f" style="margin:12px 0 6px">Manobras</p>${chips("Manobras", v("Manobras"), MANOBRAS)}
+      <p class="f" style="margin:12px 0 6px">Regiões tratadas</p>${chips("Regiões tratadas", v("Regiões tratadas"), REGIOES)}
+      <p class="f" style="margin:12px 0 6px">Pressão</p>${simNao("Pressão", v("Pressão"), ["Leve", "Moderada", "Forte"])}
+    </div>
+    <div class="card"><h3>Dor</h3>
+      <p class="f" style="margin-bottom:6px">Antes da sessão</p>${escala("Dor antes", v("Dor antes"))}
+      <p class="f" style="margin:14px 0 6px">Depois da sessão</p>${escala("Dor depois", v("Dor depois"))}
+    </div>
+    <div class="card"><h3>Evolução</h3>
+      ${txa("Evolução", v("Evolução"), "O que foi feito, como o paciente respondeu, o que mudou desde a última sessão")}
+      ${txa("Orientações", v("Orientações"), "Exercícios, alongamentos, cuidados em casa")}
+      ${inp("Próximo retorno", v("Próximo retorno"), 'type="date"')}
+    </div>
+    <div class="card"><h3>Pagamento</h3>
+      <div class="g2">${inp("Valor (R$)", v("Valor (R$)"), 'inputmode="decimal" placeholder="0,00"')}${sel("Pagamento", v("Pagamento"), CONFIG.pagamentos, "—")}</div>
+      <p class="f" style="margin-bottom:6px">Já foi pago?</p>${simNao("Pago", v("Pago"), ["Sim", "Não"])}
+    </div>
+    <div class="bar"><button class="btn pri full" data-trava>Salvar sessão</button>${pg.id ? `<button type="button" class="btn dan" data-act="excluirSessao" data-id="${esc(pg.id)}" data-trava aria-label="Excluir sessão">${ic("trash")}</button>` : ""}</div>
+  </form></div>`;
+};
+
+/* ---- leitura do formulário ---- */
+function lerForm(f) {
+  const o = {};
+  f.querySelectorAll("[data-h]").forEach(el => {
+    const h = el.dataset.h;
+    if (el.type === "radio") { if (!(h in o)) o[h] = ""; if (el.checked) o[h] = el.value; }
+    else if (el.type === "checkbox" && el.hasAttribute("data-multi")) { if (!(h in o)) o[h] = []; if (el.checked) o[h].push(el.value); }
+    else if (el.type === "checkbox") o[h] = el.checked ? "Sim" : "Não";
+    else o[h] = el.value.trim();
+  });
+  Object.keys(o).forEach(k => { if (Array.isArray(o[k])) o[k] = o[k].join(", "); });
+  return o;
+}
+
+/* ---- assinatura ---- */
+function iniciarAssinatura() {
+  const c = $("#ass"); if (!c) return;
+  const x = c.getContext("2d"), hid = $("#assV");
+  x.lineWidth = 3; x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = "#1F1A16";
+  if (okAss(hid.value)) { const im = new Image(); im.onload = () => x.drawImage(im, 0, 0, c.width, c.height); im.src = hid.value; }
+  let des = false, ult = null;
+  const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.addEventListener("pointerdown", e => { des = true; ult = pt(e); c.setPointerCapture(e.pointerId); x.beginPath(); x.arc(ult[0], ult[1], 1.4, 0, 7); x.fill(); });
+  c.addEventListener("pointermove", e => { if (!des) return; const p = pt(e); x.beginPath(); x.moveTo(ult[0], ult[1]); x.lineTo(p[0], p[1]); x.stroke(); ult = p; });
+  const fim = () => { if (!des) return; des = false; hid.value = c.toDataURL("image/png"); S.sujo = true; salvarRascunho(); };
+  c.addEventListener("pointerup", fim); c.addEventListener("pointercancel", fim);
+}
+let tmRasc;
+function salvarRascunho() {
+  const f = $("#fForm");
+  if (!f || f.dataset.sub !== "ficha" || f.dataset.id) return;
+  clearTimeout(tmRasc);
+  tmRasc = setTimeout(() => store.set("rm_painel_rasc", JSON.stringify(lerForm(f))), 600);
+}
+
+/* ---- impressão da ficha no modelo do papel ---- */
+function imprimir(p) {
+  const bx = on => `<span class="pb">${on ? "✓" : ""}</span>`;
+  const yn = h => `<span style="white-space:nowrap">SIM${bx(p[h] === "SIM")} NÃO${bx(p[h] === "NÃO")}</span>`;
+  const L = (lab, val, fl) => `<div class="pl" style="flex:${fl || 1}"><b>${lab}</b><span>${esc(val || "")}</span></div>`;
+  const col = qs => qs.map(q => `<div class="pq"><span>${esc(q[0])}</span>${yn(q[0])}</div>${q[1] ? `<div class="ps">${q[1]}: ${esc(p[xh(q)] || "")}</div>` : ""}`).join("");
+  const mod = lista(p["Modalidade da massagem"]), man = lista(p["Manobra(s) utilizada(s)"]);
+  const dFicha = okIso(p["Data da ficha"]) ? fmtD(p["Data da ficha"]) : "";
+  const comp = [["Data de nascimento", fmtD(p["Data de nascimento"])], ["Profissão", p.Profissão], ["Contato de emergência", p["Contato de emergência"]],
+    ["Queixa principal", p["Queixa principal"]], ["Dor (0–10)", p["Dor (0–10)"]], ["Regiões de dor", p["Regiões de dor"]]].filter(x => x[1]);
+  $("#imp").innerHTML = `
+    <div class="ph"><div style="width:200px"><img src="icons/icon-192.png" alt="" style="width:64px;height:64px;border-radius:14px"></div>
+      <div style="flex:1;text-align:center"><div class="t1">Massoterapia</div><div class="t2">FICHA DE ANAMNESE</div></div></div>
+    <div class="pr">${L("Nome:", p.Nome, 3)}${L("Idade:", p.Idade, 1)}</div>
+    <div class="pr">${L("Endereço:", p.Endereço)}</div>
+    <div class="pr">${L("Telefone:", p.Telefone, 2)}<div class="pl" style="flex:0 0 auto;font-size:8pt">É WhatsApp?${bx(p["É WhatsApp?"] === "Sim")}</div>${L("E-mail:", p["E-mail"], 2)}</div>
+    <div class="pr">${L("RG:", p.RG)}${L("CPF:", p.CPF)}</div>
+    <div class="pg"><div>${col(PERGUNTAS.slice(0, 10))}</div><div>${col(PERGUNTAS.slice(10))}</div></div>
+    <div class="pq" style="margin-top:4px"><span>${OUTRO}</span></div><div class="ps" style="min-height:26px">Especifique: ${esc(p[OUTRO] || "")}</div>
+    ${comp.length ? `<div style="margin-top:6px;font-size:8.6pt"><b>Informações complementares:</b> ${comp.map(c => `${c[0]}: ${c[0].startsWith("Data") ? c[1] : esc(c[1])}`).join(" · ")}</div>` : ""}
+    <p style="margin:8px 0 4px">${DECLARACAO}${p["Declaração aceita"] === "Sim" ? " ✓" : ""}</p>
+    <div class="pr" style="align-items:flex-end">${L("Data:", dFicha, 1)}<div class="pl" style="flex:2"><b>Assinatura:</b><span>${okAss(p.Assinatura) ? `<img class="ass" src="${p.Assinatura}" alt="">` : ""}</span></div></div>
+    <div class="pbox">
+      <div class="pv">Modalidade da massagem:</div>
+      <div>${MODALIDADES.map(m => bx(mod.indexOf(m) >= 0) + m).join("&nbsp;&nbsp; ")}&nbsp;&nbsp; ${bx(!!p["Modalidade – outra"])}${esc(p["Modalidade – outra"] || "________")}</div>
+      <div class="pv">Manobra(s) utilizada(s):</div>
+      <div>${MANOBRAS.map(m => bx(man.indexOf(m) >= 0) + m).join("&nbsp;&nbsp; ")}</div>
+      <div style="display:flex;gap:12px;margin-top:8px"><div style="flex:1">
+        <div style="border:1px solid #333;border-radius:8px;padding:4px 8px;margin-bottom:6px">Objetivo principal: ${esc(p["Objetivo principal"] || "")}</div>
+        <div style="border:1px solid #333;border-radius:8px;padding:4px 8px;min-height:110px;white-space:pre-wrap">Observações: ${esc(p.Observações || "")}</div></div>
+        <div style="width:170px;border-left:1px solid #333;padding-left:10px">Profissional:<div style="border-bottom:1px solid #333;min-height:18px">${esc(p.Profissional || "")}</div><div style="margin-top:22px">Data: ${dFicha}</div></div></div>
+    </div>`;
+  const imgs = Array.from(document.querySelectorAll("#imp img"));
+  Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(() => window.print(), 150));
+}
+
+/* ---------- ações ---------- */
+const ACT = {
+  demo() { S.demo = true; S.db = demoDB(); render(); },
+  aba(d) { S.tab = d.k; render(); window.scrollTo(0, 0); },
+  agModo(d) { S.agModo = d.k; render(); },
+  atualizar() { if (S.demo) { toast("Demonstração: dados de exemplo."); return; } carregar().then(() => toast("Dados atualizados.")); },
+  voltar() { voltar(); },
+  mes(d) { const [a, m] = S.mes.split("-").map(Number); const dt = new Date(a, m - 1 + Number(d.k), 1); S.mes = dt.getFullYear() + "-" + pad(dt.getMonth() + 1); render(); },
+  verPac(d) { abrir({ nome: "paciente", id: d.id }); },
+  novaFicha() { abrir({ nome: "ficha" }); },
+  editFicha(d) { abrir({ nome: "ficha", id: d.id }); },
+  novaSessao(d) { abrir({ nome: "sessao", pid: d.id }); },
+  editSessao(d) { const s = S.db.sessoes.find(x => x.ID === d.id); if (s) abrir({ nome: "sessao", pid: s["Paciente ID"], id: s.ID }); },
+  imprimir(d) { const p = pac(d.id); if (p) imprimir(p); },
+  descartarRasc() { store.del("rm_painel_rasc"); const pg = S.pilha[S.pilha.length - 1]; pg.ignorarRasc = true; trocar(pg); },
+  limparAss() { const c = $("#ass"); c.getContext("2d").clearRect(0, 0, c.width, c.height); $("#assV").value = ""; S.sujo = true; },
+  agFicha(d) {
+    const a = S.db.agenda.find(x => x.id === d.id); if (!a) return;
+    const p = pacPorTel(a.tel);
+    if (p) abrir({ nome: "paciente", id: p.ID });
+    else abrir({ nome: "ficha", ignorarRasc: true, pre: { Nome: a.nome, Telefone: mascTel(a.tel), Cidade: cidadeDoLocal(a.local) || CONFIG.cidades[0], "Queixa principal": a.queixa || "" } });
+  },
+  agSessao(d) {
+    const a = S.db.agenda.find(x => x.id === d.id); if (!a) return;
+    const pre = { Data: a.data, Hora: a.hora, Atendimento: a.servico, "Duração (min)": String(a.dur || ""), "Agendamento ID": a.id, Pagamento: CONFIG.pagamentos.indexOf(a.pagamento) >= 0 ? a.pagamento : "" };
+    const p = pacPorTel(a.tel);
+    if (p) abrir({ nome: "sessao", pid: p.ID, pre: pre });
+    else { toast("Primeiro crie a ficha. Depois a sessão abre sozinha."); abrir({ nome: "ficha", ignorarRasc: true, depois: pre, pre: { Nome: a.nome, Telefone: mascTel(a.tel), Cidade: cidadeDoLocal(a.local) || CONFIG.cidades[0], "Queixa principal": a.queixa || "" } }); }
+  },
+  async excluirPac(d) {
+    const p = pac(d.id); if (!p) return;
+    if (!confirm(`Excluir a ficha de ${p.Nome} e todas as sessões? Isso apaga da planilha e não dá para desfazer.`)) return;
+    if (await excluirReg("pacientes", d.id)) { toast("Paciente excluído."); fecharPaginas(); }
+  },
+  async excluirSessao(d) {
+    if (!confirm("Excluir esta sessão? Não dá para desfazer.")) return;
+    if (await excluirReg("sessoes", d.id)) { S.sujo = false; toast("Sessão excluída."); voltar(); }
+  },
+  async marcarPago(d) {
+    const s = S.db.sessoes.find(x => x.ID === d.id); if (!s) return;
+    if (await salvarReg("sessoes", Object.assign({}, s, { Pago: "Sim" }))) { toast("Marcado como pago."); render(); }
+  },
+  async delBloq(d) {
+    const j = await tarefa(() => api("adm_bloqueio_del", { data: d.data, hora: d.hora }));
+    if (j && j.ok) { S.db.bloqueios = S.db.bloqueios.filter(b => !(b.data === d.data && b.hora === d.hora)); toast("Horário liberado no site."); render(); }
+  },
+  async delCidade(d) {
+    const j = await tarefa(() => api("adm_cidade_del", { data: d.data, cidade: d.cidade, ini: d.ini }));
+    if (j && j.ok) { S.db.cidades = S.db.cidades.filter(c => !(c.data === d.data && c.cidade === d.cidade && c.ini === d.ini)); toast("Dia removido."); render(); }
+  },
+  instalar() { if (S.instalar) { S.instalar.prompt(); S.instalar = null; render(); } },
+  async sair() {
+    if (!confirm("Sair do painel neste aparelho?")) return;
+    if (!S.demo) await tarefa(() => api("adm_sair"), " ");
+    sairLocal();
+  }
+};
+function sairLocal() { S.token = ""; S.demo = false; S.db = null; S.pilha = []; store.del("rm_painel_tk"); store.del("rm_painel_rasc"); render(); }
+
+const SUB = {
+  async login(f) {
+    const j = await tarefa(() => api("adm_login", { senha: f.senha.value }), "Não foi possível conectar à planilha.");
+    if (!j) return;
+    if (!j.ok) {
+      toast({ senha: "Senha incorreta.", bloqueado: "Muitas tentativas. Espere 15 minutos.", sem_senha: "A senha ainda não foi criada na planilha (função definirSenha)." }[j.motivo] || "Não foi possível entrar.", 1);
+      f.senha.value = ""; f.senha.focus(); return;
+    }
+    S.token = j.token; store.set("rm_painel_tk", j.token); render(); carregar();
+  },
+  async ficha(f) {
+    const o = lerForm(f);
+    if (!o.Nome) { toast("Preencha o nome do paciente.", 1); f.querySelector('[data-h="Nome"]').focus(); return; }
+    const id = f.dataset.id;
+    const reg = id ? Object.assign({}, pac(id), o) : o;
+    if (id) reg.ID = id;
+    const r = await salvarReg("pacientes", reg);
+    if (!r) return;
+    store.del("rm_painel_rasc"); S.sujo = false;
+    const pg = S.pilha[S.pilha.length - 1];
+    toast("Ficha salva.");
+    if (id) voltar();
+    else if (pg.depois) trocar({ nome: "sessao", pid: r.ID, pre: pg.depois });
+    else trocar({ nome: "paciente", id: r.ID });
+  },
+  async sessao(f) {
+    const o = lerForm(f), id = f.dataset.id;
+    if (!okIso(o.Data)) { toast("Informe a data da sessão.", 1); return; }
+    const reg = id ? Object.assign({}, S.db.sessoes.find(x => x.ID === id), o) : o;
+    if (id) reg.ID = id;
+    const r = await salvarReg("sessoes", reg);
+    if (!r) return;
+    S.sujo = false;
+    const ag = o["Agendamento ID"] && S.db.agenda.find(a => a.id === o["Agendamento ID"]);
+    if (ag && ag.status !== "Concluído") {
+      const j = await tarefa(() => api("adm_status", { id: ag.id, status: "Concluído" }), " ");
+      if (j && j.ok) ag.status = "Concluído";
+    }
+    toast("Sessão salva.");
+    const ant = S.pilha[S.pilha.length - 2];
+    if (id || (ant && ant.nome === "paciente" && ant.id === f.dataset.pid)) voltar();
+    else trocar({ nome: "paciente", id: f.dataset.pid });
+  },
+  async bloqueio(f) {
+    const d = { data: f.data.value, hora: f.hora.value, motivo: f.motivo.value.trim() };
+    const j = await tarefa(() => api("adm_bloqueio_add", d));
+    if (j && j.ok) { S.db.bloqueios.push(d); toast(d.hora ? "Horário bloqueado no site." : "Dia bloqueado no site."); render(); }
+  },
+  async cidade(f) {
+    const d = { data: f.data.value, cidade: f.cidade.value, ini: f.ini.value, fim: f.fim.value };
+    if (d.fim <= d.ini) { toast("O horário final precisa ser depois do inicial.", 1); return; }
+    const j = await tarefa(() => api("adm_cidade_add", d));
+    if (j && j.ok) { S.db.cidades.push(d); toast("Dia aberto para " + d.cidade.replace(" - CE", "") + "."); render(); }
+  },
+  async senha(f) {
+    if (f.nova.value !== f.nova2.value) { toast("As senhas novas não são iguais.", 1); return; }
+    if (S.demo) { toast("Na demonstração a senha não muda."); return; }
+    const j = await tarefa(() => api("adm_senha", { atual: f.atual.value, nova: f.nova.value }));
+    if (!j) return;
+    if (!j.ok) { toast(j.motivo === "senha" ? "Senha atual incorreta." : "A nova senha precisa de pelo menos 6 caracteres.", 1); return; }
+    toast("Senha trocada. Entre com a nova senha."); sairLocal();
+  }
+};
+
+const CHG = {
+  async status(el) {
+    const a = S.db.agenda.find(x => x.id === el.dataset.id); if (!a) return;
+    const antes = a.status;
+    const j = await tarefa(() => api("adm_status", { id: a.id, status: el.value }));
+    if (j && j.ok) { a.status = el.value; toast("Situação: " + el.value + (cancelado(el.value) ? ". O horário voltou a ficar livre no site." : ".")); render(); }
+    else el.value = antes || "Aguardando";
+  }
+};
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const fn = ACT[b.dataset.act];
+  if (fn) { e.preventDefault(); fn(b.dataset, b); }
+});
+document.addEventListener("submit", e => {
+  const f = e.target;
+  if (!f.dataset.sub) return;
+  e.preventDefault();
+  if (S.ocupado > 0) return;
+  if (f.dataset.sub !== "ficha" && !f.checkValidity()) { f.reportValidity(); return; }
+  SUB[f.dataset.sub](f);
+});
+document.addEventListener("change", e => { const el = e.target; if (el.dataset && el.dataset.chg) CHG[el.dataset.chg](el); });
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "busca") { S.busca = el.value; $("#listaPac").innerHTML = listaPac(); return; }
+  if (el.dataset && el.dataset.masc === "tel") el.value = mascTel(el.value);
+  if (el.id === "nasc") { const i = idade(el.value); if (i) $("#idade").value = i; }
+  if (el.closest("#fForm")) { S.sujo = true; salvarRascunho(); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && S.token && !S.demo && !S.pilha.length && Date.now() - S.carregadoEm > 120000) carregar(true);
+});
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); S.instalar = e; if (S.tab === "mais" && !S.pilha.length && S.db) render(); });
+window.addEventListener("beforeunload", e => { if (S.sujo) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- demonstração (dados fictícios, só na memória) ---------- */
+function demoDB() {
+  const h = hoje(), d = n => addDias(h, n), mes = h.slice(5, 7);
+  const pacientes = [
+    { ID: "d1", Nome: "Maria das Graças Lima", "Data de nascimento": "1978-" + mes + "-" + pad(Math.min(28, new Date().getDate() + 3)), Idade: idade("1978-" + mes + "-" + pad(Math.min(28, new Date().getDate() + 3))),
+      Telefone: "(88) 9 9999-1111", "É WhatsApp?": "Sim", Cidade: "Ipaporanga - CE", Profissão: "Professora", "É fumante?": "NÃO", "Pratica atividade física?": "NÃO",
+      "Hipo/Hipertensão arterial?": "SIM", "Varizes ou lesões?": "SIM", "Gestante?": "NÃO", "Queixa principal": "Dor e tensão na lombar e nos ombros depois do trabalho",
+      "Dor (0–10)": "7", "Regiões de dor": "Ombros, Lombar", "Modalidade da massagem": "Terapêutica, Relaxante", "Manobra(s) utilizada(s)": "Deslizamento Profundo, Amassamento",
+      "Objetivo principal": "Aliviar a dor lombar e reduzir a tensão", Profissional: CONFIG.profissional, "Data da ficha": d(-40), "Declaração aceita": "Sim" },
+    { ID: "d2", Nome: "José Antônio Rodrigues", "Data de nascimento": "1965-03-11", Idade: idade("1965-03-11"), Telefone: "(88) 9 9888-2222", "É WhatsApp?": "Sim",
+      Cidade: "Ararendá - CE", "Fez cirurgia recentemente?": "SIM", "Fez cirurgia recentemente? – Especifique": "Artroscopia no joelho direito há 2 meses",
+      "Problemas ortopédicos?": "SIM", "Problemas ortopédicos? – Especifique": "Joelho direito", "Diabetes?": "SIM", "Diabetes? – Tipo": "Tipo 2",
+      "Queixa principal": "Rigidez e dor ao subir escadas", "Dor (0–10)": "6", "Regiões de dor": "Joelhos", "Objetivo principal": "Recuperar a mobilidade do joelho",
+      Profissional: CONFIG.profissional, "Data da ficha": d(-20), "Declaração aceita": "Sim" },
+    { ID: "d3", Nome: "Ana Beatriz Sousa", Idade: "29", Telefone: "(88) 9 9777-3333", "É WhatsApp?": "Sim", Cidade: "Poranga - CE", "Gestante?": "SIM", "Gestante? – Semanas": "24",
+      "Queixa principal": "Inchaço nas pernas", "Dor (0–10)": "3", "Regiões de dor": "Pernas/panturrilhas, Pés", "Modalidade da massagem": "Drenagem Linfática",
+      Profissional: CONFIG.profissional, "Data da ficha": d(-5), "Declaração aceita": "Sim" }
+  ];
+  const sessoes = [
+    { ID: "s1", "Paciente ID": "d1", Paciente: "Maria das Graças Lima", Data: d(-40), Hora: "09:00", Atendimento: "Massagem relaxante", "Dor antes": "7", "Dor depois": "4", "Regiões tratadas": "Ombros, Lombar", Evolução: "Muita tensão em trapézio. Boa resposta ao deslizamento profundo.", "Valor (R$)": "80", Pagamento: "Pix", Pago: "Sim" },
+    { ID: "s2", "Paciente ID": "d1", Paciente: "Maria das Graças Lima", Data: d(-26), Hora: "09:00", Atendimento: "Liberação miofascial", "Dor antes": "5", "Dor depois": "3", "Regiões tratadas": "Lombar", Evolução: "Relata melhora no sono.", Orientações: "Alongamento lombar 2x ao dia", "Valor (R$)": "90", Pagamento: "Pix", Pago: "Sim" },
+    { ID: "s3", "Paciente ID": "d1", Paciente: "Maria das Graças Lima", Data: d(-12), Hora: "10:00", Atendimento: "Liberação miofascial", "Dor antes": "4", "Dor depois": "2", Evolução: "Evolução boa, menos pontos de tensão.", "Valor (R$)": "90", Pagamento: "Dinheiro", Pago: "Não", "Próximo retorno": d(2) },
+    { ID: "s4", "Paciente ID": "d2", Paciente: "José Antônio Rodrigues", Data: d(-18), Hora: "14:00", Atendimento: "Reabilitação pós-operatória", "Dor antes": "6", "Dor depois": "5", Evolução: "Flexão do joelho limitada. Exercícios de mobilidade.", "Valor (R$)": "100", Pagamento: "Cartão de débito", Pago: "Sim" },
+    { ID: "s5", "Paciente ID": "d2", Paciente: "José Antônio Rodrigues", Data: d(-8), Hora: "14:00", Atendimento: "Reabilitação pós-operatória", "Dor antes": "4", "Dor depois": "3", Evolução: "Ganho de amplitude.", "Valor (R$)": "100", Pagamento: "Pix", Pago: "Sim", "Próximo retorno": d(-1) }
+  ];
+  const agenda = [
+    { id: "a1", data: h, hora: "08:30", servico: "Drenagem linfática", local: "Consultório – Ipaporanga - CE", nome: "Ana Beatriz Sousa", tel: "88997773333", status: "Confirmado", dur: 60, primeira: "Não", pagamento: "Pix", queixa: "" },
+    { id: "a2", data: h, hora: "16:00", servico: "Massagem relaxante", local: "Consultório – Ipaporanga - CE", nome: "Francisca Helena", tel: "88996664444", status: "Aguardando", dur: 60, primeira: "Sim", pagamento: "Dinheiro", queixa: "Muita tensão no pescoço" },
+    { id: "a3", data: d(1), hora: "09:00", servico: "Fisioterapia ortopédica", local: "Domicílio – Ararendá - CE", nome: "José Antônio Rodrigues", tel: "88998882222", status: "Aguardando", dur: 50, primeira: "Não", pagamento: "Pix", queixa: "" },
+    { id: "a4", data: d(-12), hora: "10:00", servico: "Liberação miofascial", local: "Consultório – Ipaporanga - CE", nome: "Maria das Graças Lima", tel: "88999991111", status: "Concluído", dur: 50, primeira: "Não", pagamento: "Dinheiro", queixa: "" }
+  ];
+  return { pacientes: pacientes, sessoes: sessoes, agenda: agenda, bloqueios: [{ data: d(9), hora: "", motivo: "Viagem" }], cidades: [{ data: d(5), cidade: "Ararendá - CE", ini: "08:00", fim: "12:00" }] };
+}
+let demoN = 100;
+async function demoApi(acao, d) {
+  await new Promise(r => setTimeout(r, 150));
+  if (acao === "adm_salvar") { const r = Object.assign({}, d.registro); if (!r.ID) r.ID = "n" + (demoN++); return { ok: true, registro: r }; }
+  return { ok: true };
+}
+
+render();
+if (S.token) carregar();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
