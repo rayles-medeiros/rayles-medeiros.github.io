@@ -127,27 +127,41 @@ details[open]{padding-bottom:12px}
 .chart{width:100%;height:auto;display:block}
 .lg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:4px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-#imp{display:none}
+#imp{display:none;font-family:Poppins,Arial,sans-serif;font-size:9.4pt;color:#1E1E1E;background:#fff;line-height:1.3;width:680px}
 @media print{
-  html,body{background:#fff!important}
+  html,body{background:#fff!important;margin:0!important}
   body>*:not(#imp){display:none!important}
-  #imp{display:block;font-family:Poppins,Arial,sans-serif;font-size:10.4pt;color:#222}
-  @page{size:A4;margin:10mm 12mm}
+  #imp{display:block}
+  @page{size:A4;margin:10mm}
 }
-#imp .ph{display:flex;align-items:center;justify-content:space-between;border-bottom:7px solid #C3D9B8;padding-bottom:8px;margin-bottom:6px}
-#imp .ph .t1{font-family:"Great Vibes",cursive;font-size:38pt;line-height:1}
-#imp .ph .t2{font-weight:600;letter-spacing:4px;font-size:11pt;text-align:center}
-#imp .pr{display:flex;gap:12px}
-#imp .pl{display:flex;gap:5px;align-items:flex-end;flex:1;min-height:22px}
-#imp .pl b{font-weight:500;white-space:nowrap}
-#imp .pl span{flex:1;border-bottom:1px solid #333;min-height:15px;padding:0 3px}
-#imp .pg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:8px}
-#imp .pq{display:flex;justify-content:space-between;align-items:center;min-height:19px}
-#imp .pb{display:inline-block;width:11px;height:11px;border:1px solid #6E9A62;background:#E3EEDD;vertical-align:-2px;text-align:center;line-height:10px;font-size:9px;font-weight:700;margin:0 4px 0 2px}
-#imp .ps{background:#D5E5CC;color:#2F5227;font-size:8.6pt;padding:1px 6px;margin-bottom:2px;min-height:15px}
+#imp,#imp *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+#imp .ph{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;padding-bottom:6px;border-bottom:6px solid #BFD6B3;margin-bottom:8px}
+#imp .ph img{width:56px;height:56px;border-radius:12px}
+#imp .t1{font-family:"Great Vibes",cursive;font-size:34pt;line-height:1;text-align:center}
+#imp .t2{font-weight:600;letter-spacing:4px;font-size:10.5pt;text-align:center}
+#imp .pr{display:flex;gap:14px;margin-bottom:5px}
+#imp .pl{display:flex;gap:5px;align-items:flex-end;flex:1;min-height:20px}
+#imp .pl b{font-weight:600;white-space:nowrap}
+#imp .pl span{flex:1;border-bottom:1px solid #333;min-height:16px;padding:0 3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#imp .sec{font-weight:700;color:#2F5227;font-size:9.6pt;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.6px}
+#imp .pg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+#imp .pq{display:grid;grid-template-columns:1fr 40px 44px;align-items:center;min-height:21px;border-bottom:1px solid #E3ECDD}
+#imp .pq .o{white-space:nowrap;font-size:8.6pt;text-align:right}
+#imp .pb{display:inline-block;width:11px;height:11px;border:1px solid #5E8F52;background:#E6F0E1;vertical-align:-2px;text-align:center;line-height:9px;font-size:9px;font-weight:700;margin-left:3px}
+#imp .ps{display:flex;gap:4px;background:#DCEAD4;border-bottom:1px solid #A9C79C;color:#2F5227;font-size:8.4pt;padding:1px 6px;min-height:17px;margin-bottom:2px}
+#imp .ps i{font-style:normal;color:#1E1E1E}
+#imp .comp{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;border:1px solid #C9D9C0;border-radius:6px;padding:5px 8px;font-size:8.6pt}
+#imp .comp b{font-weight:600}
+#imp .pdec{margin:10px 0 6px}
+#imp .ass{height:40px;vertical-align:bottom}
 #imp .pbox{border:1.3px solid #333;border-radius:10px;padding:8px 12px;margin-top:10px}
-#imp .pv{color:#2F5227;font-weight:700;margin-top:4px}
-#imp .ass{height:46px;vertical-align:bottom}
+#imp .pv{color:#2F5227;font-weight:700;margin:2px 0 3px}
+#imp .ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 8px;margin-bottom:5px}
+#imp .ops span{white-space:nowrap}
+#imp .ops .pb{margin:0 5px 0 0}
+#imp .pf{display:grid;grid-template-columns:1fr 180px;gap:12px;margin-top:6px}
+#imp .bx2{border:1px solid #333;border-radius:8px;padding:4px 8px;margin-bottom:6px;white-space:pre-wrap}
+#imp .pbox,#imp .pg,#imp .pr{break-inside:avoid;page-break-inside:avoid}
 </style>
 </head>
 <body>
@@ -783,38 +797,52 @@ function salvarRascunho() {
 /* ---- impressão da ficha no modelo do papel ---- */
 function imprimir(p) {
   const bx = on => `<span class="pb">${on ? "✓" : ""}</span>`;
-  const yn = h => `<span style="white-space:nowrap">SIM${bx(p[h] === "SIM")} NÃO${bx(p[h] === "NÃO")}</span>`;
   const L = (lab, val, fl) => `<div class="pl" style="flex:${fl || 1}"><b>${lab}</b><span>${esc(val || "")}</span></div>`;
-  const col = qs => qs.map(q => `<div class="pq"><span>${esc(q[0])}</span>${yn(q[0])}</div>${q[1] ? `<div class="ps">${q[1]}: ${esc(p[xh(q)] || "")}</div>` : ""}`).join("");
+  const col = qs => qs.map(q => `<div class="pq"><span>${esc(q[0])}</span><span class="o">SIM${bx(p[q[0]] === "SIM")}</span><span class="o">NÃO${bx(p[q[0]] === "NÃO")}</span></div>${q[1] ? `<div class="ps">${q[1]}: <i>${esc(p[xh(q)] || "")}</i></div>` : ""}`).join("");
   const mod = lista(p["Modalidade da massagem"]), man = lista(p["Manobra(s) utilizada(s)"]);
   const dFicha = okIso(p["Data da ficha"]) ? fmtD(p["Data da ficha"]) : "";
-  const comp = [["Data de nascimento", fmtD(p["Data de nascimento"])], ["Profissão", p.Profissão], ["Contato de emergência", p["Contato de emergência"]],
-    ["Queixa principal", p["Queixa principal"]], ["Dor (0–10)", p["Dor (0–10)"]], ["Regiões de dor", p["Regiões de dor"]]].filter(x => x[1]);
+  const comp = [["Data de nascimento", okIso(p["Data de nascimento"]) ? fmtD(p["Data de nascimento"]) : ""], ["Profissão", esc(p.Profissão)],
+    ["Contato de emergência", esc(p["Contato de emergência"])], ["Dor (0–10)", esc(p["Dor (0–10)"])], ["Regiões de dor", esc(p["Regiões de dor"])],
+    ["Queixa principal", esc(p["Queixa principal"])]].filter(x => x[1]);
   $("#imp").innerHTML = `
-    <div class="ph"><div style="width:200px"><img src="icons/icon-192.png" alt="" style="width:64px;height:64px;border-radius:14px"></div>
-      <div style="flex:1;text-align:center"><div class="t1">Massoterapia</div><div class="t2">FICHA DE ANAMNESE</div></div></div>
-    <div class="pr">${L("Nome:", p.Nome, 3)}${L("Idade:", p.Idade, 1)}</div>
+    <div class="ph"><img src="icons/icon-192.png" alt=""><div><div class="t1">Massoterapia</div><div class="t2">FICHA DE ANAMNESE</div></div><div></div></div>
+    <div class="pr">${L("Nome:", p.Nome, 4)}${L("Idade:", p.Idade, 1)}</div>
     <div class="pr">${L("Endereço:", p.Endereço)}</div>
-    <div class="pr">${L("Telefone:", p.Telefone, 2)}<div class="pl" style="flex:0 0 auto;font-size:8pt">É WhatsApp?${bx(p["É WhatsApp?"] === "Sim")}</div>${L("E-mail:", p["E-mail"], 2)}</div>
+    <div class="pr">${L("Telefone:", p.Telefone, 3)}<div class="pl" style="flex:0 0 auto;font-size:8.4pt">É WhatsApp?${bx(p["É WhatsApp?"] === "Sim")}</div>${L("E-mail:", p["E-mail"], 3)}</div>
     <div class="pr">${L("RG:", p.RG)}${L("CPF:", p.CPF)}</div>
+    <div class="sec">Anamnese</div>
     <div class="pg"><div>${col(PERGUNTAS.slice(0, 10))}</div><div>${col(PERGUNTAS.slice(10))}</div></div>
-    <div class="pq" style="margin-top:4px"><span>${OUTRO}</span></div><div class="ps" style="min-height:26px">Especifique: ${esc(p[OUTRO] || "")}</div>
-    ${comp.length ? `<div style="margin-top:6px;font-size:8.6pt"><b>Informações complementares:</b> ${comp.map(c => `${c[0]}: ${c[0].startsWith("Data") ? c[1] : esc(c[1])}`).join(" · ")}</div>` : ""}
-    <p style="margin:8px 0 4px">${DECLARACAO}${p["Declaração aceita"] === "Sim" ? " ✓" : ""}</p>
-    <div class="pr" style="align-items:flex-end">${L("Data:", dFicha, 1)}<div class="pl" style="flex:2"><b>Assinatura:</b><span>${okAss(p.Assinatura) ? `<img class="ass" src="${p.Assinatura}" alt="">` : ""}</span></div></div>
+    <div class="pq" style="grid-template-columns:1fr;margin-top:4px"><span>${OUTRO}</span></div>
+    <div class="ps" style="min-height:22px">Especifique: <i>${esc(p[OUTRO] || "")}</i></div>
+    ${comp.length ? `<div class="sec">Informações complementares</div><div class="comp">${comp.map(c => `<div><b>${c[0]}:</b> ${c[1]}</div>`).join("")}</div>` : ""}
+    <p class="pdec">${DECLARACAO}${p["Declaração aceita"] === "Sim" ? " ✓" : ""}</p>
+    <div class="pr" style="align-items:flex-end">${L("Data:", dFicha, 1)}<div class="pl" style="flex:2.2"><b>Assinatura:</b><span style="overflow:visible">${okAss(p.Assinatura) ? `<img class="ass" src="${p.Assinatura}" alt="">` : ""}</span></div></div>
     <div class="pbox">
       <div class="pv">Modalidade da massagem:</div>
-      <div>${MODALIDADES.map(m => bx(mod.indexOf(m) >= 0) + m).join("&nbsp;&nbsp; ")}&nbsp;&nbsp; ${bx(!!p["Modalidade – outra"])}${esc(p["Modalidade – outra"] || "________")}</div>
+      <div class="ops">${MODALIDADES.map(m => `<span>${bx(mod.indexOf(m) >= 0)}${m}</span>`).join("")}<span>${bx(!!p["Modalidade – outra"])}${esc(p["Modalidade – outra"] || "Outra: ________")}</span></div>
       <div class="pv">Manobra(s) utilizada(s):</div>
-      <div>${MANOBRAS.map(m => bx(man.indexOf(m) >= 0) + m).join("&nbsp;&nbsp; ")}</div>
-      <div style="display:flex;gap:12px;margin-top:8px"><div style="flex:1">
-        <div style="border:1px solid #333;border-radius:8px;padding:4px 8px;margin-bottom:6px">Objetivo principal: ${esc(p["Objetivo principal"] || "")}</div>
-        <div style="border:1px solid #333;border-radius:8px;padding:4px 8px;min-height:110px;white-space:pre-wrap">Observações: ${esc(p.Observações || "")}</div></div>
-        <div style="width:170px;border-left:1px solid #333;padding-left:10px">Profissional:<div style="border-bottom:1px solid #333;min-height:18px">${esc(p.Profissional || "")}</div><div style="margin-top:22px">Data: ${dFicha}</div></div></div>
+      <div class="ops">${MANOBRAS.map(m => `<span>${bx(man.indexOf(m) >= 0)}${m}</span>`).join("")}</div>
+      <div class="pf"><div>
+        <div class="bx2">Objetivo principal: ${esc(p["Objetivo principal"] || "")}</div>
+        <div class="bx2" style="min-height:76px;margin-bottom:0">Observações: ${esc(p.Observações || "")}</div></div>
+        <div style="border-left:1px solid #333;padding-left:10px">Profissional:<div style="border-bottom:1px solid #333;min-height:18px">${esc(p.Profissional || "")}</div><div style="margin-top:18px">Data: ${dFicha}</div></div></div>
     </div>`;
+  ajustarFolha();
   const imgs = Array.from(document.querySelectorAll("#imp img"));
   Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(() => window.print(), 150));
 }
+
+/* Reduz a ficha, se precisar, para caber inteira em UMA folha A4 (área útil ≈ 186 × 277 mm). */
+function ajustarFolha() {
+  const el = $("#imp");
+  el.style.zoom = "";
+  el.style.cssText = "display:block;position:absolute;left:-10000px;top:0;visibility:hidden";
+  const alt = el.scrollHeight;
+  el.style.cssText = "";
+  const z = Math.min(1, 930 / Math.max(1, alt));   // 930px ≈ 246 mm: cabe com as margens do iPhone e do computador
+  if (z < 1) el.style.zoom = z.toFixed(3);
+}
+window.addEventListener("beforeprint", () => { if ($("#imp").innerHTML) ajustarFolha(); });
 
 /* ---------- ações ---------- */
 const ACT = {
