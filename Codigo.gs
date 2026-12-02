@@ -9,6 +9,15 @@
 
 const SENHA_NOVA = '';   // <- escreva a senha aqui só na hora de rodar "definirSenha"; depois apague
 
+const CONFIRMAR_AUTOMATICO = true;  // true = o agendamento já entra como "Confirmado" (sem WhatsApp)
+const AVISAR_POR_EMAIL = true;      // manda um e-mail a cada agendamento novo ou cancelado
+const EMAIL_AVISO = '';             // vazio = o e-mail da conta dona da planilha; ou escreva outro
+const LINK_PAINEL = 'https://rayles-medeiros.github.io/painel.html';
+// Aviso também no WhatsApp da Rayles (serviço gratuito CallMeBot, opcional).
+// Para ativar: veja o LEIA-ME, pegue a "apikey" e preencha as duas linhas abaixo.
+const WHATSAPP_AVISO_TELEFONE = '';   // ex.: '+5588921535990'
+const WHATSAPP_AVISO_APIKEY = '';     // ex.: '123456'
+
 const ABA_AGENDA = 'Agendamentos';
 const ABA_BLOQUEIOS = 'Bloqueios';
 const ABA_CIDADES = 'Cidades';
@@ -50,6 +59,7 @@ function doGet(e) {
 function doPost(e) {
   const trava = LockService.getScriptLock();
   trava.waitLock(20000);
+  let aviso = null;
   try {
     const d = JSON.parse(e.postData.contents);
     if (String(d.acao || '').indexOf('adm_') === 0) return admin_(d);
@@ -60,6 +70,13 @@ function doPost(e) {
       for (let i = 1; i < linhas.length; i++) {
         if (linhas[i][COL.id] === d.id && digitos_(linhas[i][COL.tel]) === digitos_(d.tel)) {
           aba.getRange(i + 1, COL.status + 1).setValue('Cancelado');
+          const r = linhas[i];
+          aviso = ['Cancelado: ' + r[COL.nome] + ' – ' + br_(data_(r[COL.data])) + ' às ' + hora_(r[COL.hora]),
+            ['O paciente cancelou pelo app. O horário já voltou a ficar livre no site.', '',
+             'Paciente: ' + r[COL.nome], 'WhatsApp: ' + r[COL.tel] + '  (https://wa.me/55' + digitos_(r[COL.tel]).replace(/^55/, '') + ')',
+             'Atendimento: ' + r[3], 'Dia: ' + diaSemana_(data_(r[COL.data])) + ', ' + br_(data_(r[COL.data])) + ' às ' + hora_(r[COL.hora]),
+             'Local: ' + r[4], '', 'Painel: ' + LINK_PAINEL],
+            '❌ Cancelado pelo paciente: ' + r[COL.nome] + ' – ' + r[3] + ' – ' + diaSemana_(data_(r[COL.data])) + ', ' + br_(data_(r[COL.data])) + ' às ' + hora_(r[COL.hora]) + '. O horário voltou a ficar livre.'];
           return json_({ ok: true });
         }
       }
@@ -80,14 +97,58 @@ function doPost(e) {
       (!b.hora || (ini < min_(b.hora) + INTERVALO && fim > min_(b.hora))));
     if (ocupado || bloqueado) return json_({ ok: false, motivo: 'ocupado' });
 
+    const status = CONFIRMAR_AUTOMATICO ? 'Confirmado' : 'Aguardando';
     aba.appendRow([new Date(), "'" + data, "'" + hora, txt_(d.servico), txt_(d.local), txt_(d.nome),
-      txt_(d.tel), txt_(d.primeira), txt_(d.pagamento), txt_(d.queixa), 'Aguardando', txt_(d.id), dur]);
-    return json_({ ok: true });
+      txt_(d.tel), txt_(d.primeira), txt_(d.pagamento), txt_(d.queixa), status, txt_(d.id), dur]);
+    aviso = ['Novo agendamento: ' + String(d.nome).slice(0, 60) + ' – ' + br_(data) + ' às ' + hora,
+      ['Paciente: ' + d.nome, 'WhatsApp: ' + d.tel + '  (https://wa.me/55' + digitos_(d.tel).replace(/^55/, '') + ')', '',
+       'Atendimento: ' + d.servico + ' (' + dur + ' min)', 'Dia: ' + diaSemana_(data) + ', ' + br_(data) + ' às ' + hora,
+       'Local: ' + d.local, 'Primeira consulta: ' + (d.primeira || '-'), 'Pagamento: ' + (d.pagamento || '-'),
+       'Queixa: ' + (d.queixa || '-'), '', 'Situação: ' + status, 'Painel: ' + LINK_PAINEL],
+      '📅 Novo agendamento: ' + String(d.nome).slice(0, 60) + ' – ' + d.servico + ' – ' + diaSemana_(data) + ', ' + br_(data) + ' às ' + hora +
+      ' (' + String(d.local).slice(0, 60) + '). WhatsApp do paciente: https://wa.me/55' + digitos_(d.tel).replace(/^55/, '') + ' · Painel: ' + LINK_PAINEL];
+    return json_({ ok: true, status: status });
   } catch (err) {
     return json_({ ok: false, motivo: 'erro', detalhe: String(err) });
   } finally {
     trava.releaseLock();
+    if (aviso) { avisar_(aviso[0], aviso[1]); if (aviso[2]) avisarWhatsApp_(aviso[2]); }
   }
+}
+
+/** Envia o aviso por e-mail (se falhar, o agendamento continua valendo). */
+function avisar_(assunto, linhas) {
+  if (!AVISAR_POR_EMAIL) return;
+  try {
+    const para = EMAIL_AVISO || Session.getEffectiveUser().getEmail();
+    if (para) MailApp.sendEmail({ to: para, subject: assunto, body: linhas.join('\n'), name: 'Agenda Rayles' });
+  } catch (err) { console.log('Aviso não enviado: ' + err); }
+}
+
+/** Mensagem curta no WhatsApp da Rayles (só nome, atendimento, dia e hora; sem a queixa). */
+function avisarWhatsApp_(texto) {
+  if (!WHATSAPP_AVISO_TELEFONE || !WHATSAPP_AVISO_APIKEY) return;
+  try {
+    UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(WHATSAPP_AVISO_TELEFONE) +
+      '&apikey=' + encodeURIComponent(WHATSAPP_AVISO_APIKEY) + '&text=' + encodeURIComponent(texto), { muteHttpExceptions: true });
+  } catch (err) { console.log('WhatsApp não enviado: ' + err); }
+}
+
+/** Rode para testar o aviso no WhatsApp. */
+function testarWhatsApp() {
+  if (!WHATSAPP_AVISO_TELEFONE || !WHATSAPP_AVISO_APIKEY) throw new Error('Preencha WHATSAPP_AVISO_TELEFONE e WHATSAPP_AVISO_APIKEY primeiro.');
+  avisarWhatsApp_('Teste: os avisos de agendamento no WhatsApp estão funcionando. Painel: ' + LINK_PAINEL);
+  Logger.log('Mensagem de teste enviada. Confira o WhatsApp.');
+}
+
+/** Rode para testar se o e-mail de aviso está chegando. */
+function testarAviso() {
+  avisar_('Teste: aviso de agendamento', ['Se você recebeu este e-mail, os avisos de agendamento estão funcionando.', '', 'Painel: ' + LINK_PAINEL]);
+  Logger.log('E-mail de teste enviado para ' + (EMAIL_AVISO || Session.getEffectiveUser().getEmail()));
+}
+function diaSemana_(iso) {
+  const p = iso.split('-').map(Number);
+  return ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(p[0], p[1] - 1, p[2]).getDay()];
 }
 
 /* ================= PAINEL (área restrita da Rayles) ================= */

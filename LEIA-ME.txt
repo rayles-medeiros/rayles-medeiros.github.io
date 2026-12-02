@@ -120,3 +120,36 @@ Segurança:
 - Esqueceu a senha? Repita os passos 3 e 4 com uma senha nova.
 - Fichas têm dados de saúde (LGPD): não compartilhe a planilha e use senha forte na
   conta Google (de preferência com verificação em duas etapas).
+
+
+AGENDAMENTO DIRETO (SEM WHATSAPP) E AVISO POR E-MAIL
+====================================================
+Quando o link /exec está colado em agendaOnline, o paciente só toca em
+"Confirmar agendamento": o horário fica reservado e já entra como "Confirmado".
+Ele não precisa mandar mensagem (o WhatsApp aparece só como opção).
+
+A Rayles recebe:
+- um E-MAIL na hora, a cada agendamento novo e a cada cancelamento feito pelo paciente
+  (no celular, o app do Gmail avisa com notificação);
+- o agendamento no PAINEL, aba Agenda.
+
+Ajustes no começo do Codigo.gs:
+- CONFIRMAR_AUTOMATICO = true   -> false para entrar como "Aguardando" e você confirmar no painel
+- AVISAR_POR_EMAIL = true       -> false para não receber e-mails
+- EMAIL_AVISO = ''              -> vazio usa o e-mail da conta dona da planilha; ou escreva outro
+Para testar o e-mail: rode a função "testarAviso" no Apps Script.
+
+AVISO NO WHATSAPP DA RAYLES (opcional, grátis)
+Usa o serviço CallMeBot, que manda mensagens só para o seu próprio número.
+1. No celular da Rayles, salve o contato do CallMeBot. O número está na página oficial:
+   https://www.callmebot.com/blog/free-api-whatsapp-messages/
+2. Mande para esse contato, pelo WhatsApp: I allow callmebot to send me messages
+3. Em até 2 minutos chega a resposta com a "APIKEY" (um número).
+4. No Codigo.gs, preencha:
+   const WHATSAPP_AVISO_TELEFONE = '+5588921535990';
+   const WHATSAPP_AVISO_APIKEY = 'o número recebido';
+5. Salve, rode "testarWhatsApp" e publique uma nova versão.
+A mensagem leva só nome, atendimento, dia, hora, local e link do WhatsApp do paciente
+(a queixa vai só no e-mail). É um serviço de terceiros e gratuito: pode atrasar ou falhar
+de vez em quando; o e-mail e o painel continuam valendo.
+Se o Google pedir autorização de novo (permissão para enviar e-mail), autorize.

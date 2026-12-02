@@ -259,8 +259,8 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
       <h2>Como funciona</h2>
       <div class="card stack">
         <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>1. Escolha o dia e o horário</h3><p class="muted">Veja na agenda os horários livres e escolha o melhor para você.</p></div></div>
-        <div class="info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><div><h3>2. Envie pelo WhatsApp</h3><p class="muted">Seu pedido chega pronto, com todos os dados. É só tocar em enviar.</p></div></div>
-        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h3>3. Receba a confirmação</h3><p class="muted">A Rayles responde pelo WhatsApp confirmando o seu horário.</p></div></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><div><h3 id="cf2t">2. Envie pelo WhatsApp</h3><p class="muted" id="cf2p">Seu pedido chega pronto, com todos os dados. É só tocar em enviar.</p></div></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h3 id="cf3t">3. Receba a confirmação</h3><p class="muted" id="cf3p">A Rayles responde pelo WhatsApp confirmando o seu horário.</p></div></div>
       </div>
     </div>
 
@@ -386,7 +386,7 @@ nav.bottom button[aria-current="page"] svg{color:var(--brown)}
 
     <div id="bk-ok" class="card ok-box" hidden>
       <div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <h3>Horário reservado!</h3>
+      <h3 id="okTit">Horário reservado!</h3>
       <p class="muted" style="margin-top:6px" id="okTxt"></p>
       <div class="stack" style="margin-top:16px">
         <a class="btn btn-wa" id="okWa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
@@ -494,8 +494,12 @@ const CONFIG = {
     { cidade: "Poranga - CE",    endereco: "[Endereço], Poranga - CE",                  domicilio: true }
   ],
   // Datas abertas nas outras cidades: [data, cidade, início, fim]
+  // Pode repetir a data para 2 cidades no mesmo dia, ou 2 períodos na mesma cidade.
   // Exemplo: ["2026-12-10", "Ararendá", "08:00", "22:00"],
   diasCidades: [],
+  // Tempo de viagem entre as cidades (minutos). Fica bloqueado antes e depois de cada período
+  // em outra cidade, para não marcar paciente sem tempo de chegar.
+  deslocamentoMin: 60,
   domiciliar: "Atendimento em casa, com agendamento prévio. Taxa de deslocamento combinada pelo WhatsApp.",
   // Expediente por dia da semana (0 = domingo ... 6 = sábado): [abre, fecha]. null = fechado.
   expediente: {
@@ -554,6 +558,15 @@ const CONFIG = {
     ["Meu horário já está garantido quando envio o pedido?", "Assim que você envia o pedido, o horário fica reservado e some da agenda para outras pessoas. A confirmação final chega pelo WhatsApp."]
   ]
 };
+
+/* Com a agenda online ligada, o agendamento é direto: o paciente confirma no app,
+   a Rayles recebe por e-mail e no painel. O WhatsApp fica opcional. */
+const DIRETO = !!CONFIG.agendaOnline;
+if (DIRETO) {
+  const troca = { "Como remarco ou cancelo?": "Em \"Meus horários\", toque em Cancelar: o horário é liberado na hora e a Rayles é avisada. Para remarcar, toque em Remarcar e fale com ela pelo WhatsApp.",
+    "Meu horário já está garantido quando envio o pedido?": "Sim. Ao tocar em Confirmar agendamento, o horário fica reservado para você e a Rayles recebe o aviso na hora. Não precisa mandar mensagem." };
+  CONFIG.faq = CONFIG.faq.map(([q, a]) => [q === "Meu horário já está garantido quando envio o pedido?" ? "Meu horário já fica garantido?" : q, troca[q] || a]);
+}
 /* ===================================================================== */
 
 const $ = s => document.querySelector(s);
@@ -615,6 +628,13 @@ function fillStatic(){
   $('#destaques').innerHTML = CONFIG.servicos.filter(s=>s.destaque).map(svcHTML).join('');
   $('#listaServicos').innerHTML = Object.entries(CONFIG.categorias).map(([c,titulo])=>`<h3 style="margin:10px 0 2px;color:var(--brown)">${esc(titulo)}</h3>` + CONFIG.servicos.filter(s=>s.cat===c).map(s=>`<button type="button" class="card svc" style="text-align:left;cursor:pointer;width:100%" data-agendar="${s.id}">
       <div class="ic">${svg(s.ic)}</div><div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p><div class="meta">⏱ cerca de ${s.dur} min · Agendar →</div></div></button>`).join('')).join('');
+  if(DIRETO){
+    $('#cf2t').textContent='2. Confirme o agendamento'; $('#cf2p').textContent='Preencha seu nome e WhatsApp e toque em Confirmar. Pronto, sem precisar mandar mensagem.';
+    $('#cf3t').textContent='3. Horário garantido'; $('#cf3p').textContent='A Rayles recebe o seu agendamento na hora. Acompanhe em "Meus horários".';
+    const be=$('#btnEnviar'); be.className='btn btn-primary btn-block';
+    be.querySelector('svg').outerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    $('#btnEnviarTxt').textContent='Confirmar agendamento';
+  }
   $('#faq').innerHTML = CONFIG.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   const prox = proximoDisponivel();
   if(prox) $('#hNext span').textContent = `Próximo horário: ${prox.label}`;
@@ -635,11 +655,17 @@ function todasDatasCidades(){
 }
 function datasDaCidade(i){ const hoje=iso(new Date()); return todasDatasCidades().filter(x=>x.i===i && x.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)); }
 // Janela de atendimento de um dia para a cidade escolhida: [abre, fecha] ou null
-function janelaDoDia(d, cidadeIdx){
-  const key=iso(d), outras=todasDatasCidades().filter(x=>x.data===key);
-  if(cidadeIdx>0){ const x=outras.find(o=>o.i===cidadeIdx); return x?[x.ini,x.fim]:null; }
-  if(outras.length) return null;          // neste dia ela está em outra cidade
-  return CONFIG.expediente[d.getDay()] || null;
+// Períodos em que ela atende na cidade escolhida, naquele dia: [[abre, fecha], ...]
+function janelasDoDia(d, cidadeIdx){
+  const key=iso(d);
+  if(cidadeIdx>0) return todasDatasCidades().filter(x=>x.data===key && x.i===cidadeIdx).map(x=>[x.ini,x.fim]);
+  const e = CONFIG.expediente[d.getDay()]; return e ? [e] : [];
+}
+// Períodos em que ela está em OUTRA cidade (com tempo de viagem antes e depois), em minutos
+function foraDaCidade(d, cidadeIdx){
+  const key=iso(d), viagem=CONFIG.deslocamentoMin||0;
+  return todasDatasCidades().filter(x=>x.data===key && x.i!==cidadeIdx)
+    .map(x=>({ ini: minutos(x.ini)-viagem, fim: minutos(x.fim)+viagem }));
 }
 const minutos = hhmm => { const [h,m]=String(hhmm).split(':').map(Number); return h*60+(m||0); };
 const hhmm = t => `${pad(Math.floor(t/60))}:${pad(t%60)}`;
@@ -677,20 +703,24 @@ async function carregarAgenda(){
 function slotsDoDia(d){
   const key = iso(d);
   if (CONFIG.diasBloqueados.includes(key) || bloqueadoRemoto(key,'')) return [];
-  const exp = janelaDoDia(d, bk.cidade||0);
-  if (!exp) return [];
+  const cid = bk.cidade||0;
+  const janelas = janelasDoDia(d, cid);
+  if (!janelas.length) return [];
   const dur = (svAtual() && svAtual().dur) || CONFIG.intervaloMin;   // duração da sessão escolhida
-  const abre = minutos(exp[0]), fecha = minutos(exp[1]), passo = CONFIG.intervaloMin || 30;
-  const occ = ocupadosDoDia(key);
+  const passo = CONFIG.intervaloMin || 30;
+  const occ = ocupadosDoDia(key).concat(foraDaCidade(d, cid));     // agendados + horários em outra cidade
   const agora = new Date(); const limite = new Date(agora.getTime()+CONFIG.antecedenciaHoras*3600e3);
-  const lista=[];
-  for(let t=abre; t+Math.min(dur,passo)<=fecha; t+=passo){
-    const dt=new Date(d); dt.setHours(Math.floor(t/60), t%60, 0, 0);
-    const cabe = t+dur<=fecha;
-    const conflito = occ.some(o=> t < o.fim && t+dur > o.ini);
-    lista.push({ h: hhmm(t), livre: dt>limite && cabe && !conflito });
-  }
-  return lista;
+  const lista=[], vistos=new Set();
+  janelas.map(([a,b])=>[minutos(a),minutos(b)]).sort((x,y)=>x[0]-y[0]).forEach(([abre,fecha])=>{
+    for(let t=abre; t+Math.min(dur,passo)<=fecha; t+=passo){
+      if(vistos.has(t)) continue; vistos.add(t);
+      const dt=new Date(d); dt.setHours(Math.floor(t/60), t%60, 0, 0);
+      const cabe = t+dur<=fecha;
+      const conflito = occ.some(o=> t < o.fim && t+dur > o.ini);
+      lista.push({ h: hhmm(t), livre: dt>limite && cabe && !conflito });
+    }
+  });
+  return lista.sort((x,y)=>x.h.localeCompare(y.h));
 }
 function proximoDisponivel(){
   const d0=new Date(); d0.setHours(0,0,0,0);
@@ -862,7 +892,7 @@ async function enviar(){
   const ag = { id, servico:sv.nome, dur:sv.dur, data:bk.data, hora:bk.hora, local:bk.local, cidade:bk.cidade||0, nome, tel, status:'aguardando' };
   let janela = null;
   if(CONFIG.agendaOnline){
-    janela = window.open('', '_blank');
+    if(!DIRETO) janela = window.open('', '_blank');
     const btn=$('#btnEnviar'); btn.disabled=true; $('#btnEnviarTxt').textContent='Reservando horário…';
     let res=null;
     try{
@@ -871,7 +901,7 @@ async function enviar(){
           primeira:bk.primeira, pagamento:$('#fPag').value, queixa }) });
       res = await r.json();
     }catch(e){ res = { ok:false, motivo:'rede' }; }
-    btn.disabled=false; $('#btnEnviarTxt').textContent='Reservar e enviar pelo WhatsApp';
+    btn.disabled=false; $('#btnEnviarTxt').textContent=DIRETO?'Confirmar agendamento':'Reservar e enviar pelo WhatsApp';
     if(!res.ok){
       if(janela) janela.close();
       $('#erro').textContent = res.motivo==='ocupado'
@@ -880,12 +910,20 @@ async function enviar(){
       bk.hora=null; await carregarAgenda(); irPasso(3); $('#erro').textContent='Esse horário acabou de ser reservado por outra pessoa. Escolha outro horário.'; return;
     }
     remoto.ocupados.push(`${bk.data} ${bk.hora}|${sv.dur}`);
+    if(res.status) ag.statusRemoto = res.status;
   }
   const lista = store.get('agendamentos',[]); lista.push(ag); store.set('agendamentos',lista);
   store.set('paciente',{nome,tel});
-  if(janela && !janela.closed){ janela.location.href = waLink(msg); } else { window.open(waLink(msg),'_blank','noopener'); }
-  $('#okWa').href = waLink(msg);
-  $('#okTxt').textContent = `${sv.nome} — ${fmtData(d)}, às ${bk.hora}. ${CONFIG.agendaOnline?'Este horário já ficou bloqueado para outras pessoas. ':''}Envie a mensagem no WhatsApp para ${CONFIG.nome.split(' ')[0]} confirmar.`;
+  const primeiroNome = CONFIG.nome.split(' ')[0];
+  if(DIRETO){
+    $('#okTit').textContent = 'Agendamento confirmado!';
+    $('#okTxt').textContent = `${sv.nome} — ${fmtData(d)}, às ${bk.hora}. Seu horário está reservado e a ${primeiroNome} já recebeu o seu agendamento. Não precisa mandar mensagem.`;
+    $('#okWa').hidden = true;
+  } else {
+    if(janela && !janela.closed){ janela.location.href = waLink(msg); } else { window.open(waLink(msg),'_blank','noopener'); }
+    $('#okWa').href = waLink(msg);
+    $('#okTxt').textContent = `${sv.nome} — ${fmtData(d)}, às ${bk.hora}. Envie a mensagem no WhatsApp para ${primeiroNome} confirmar.`;
+  }
   $('#okIcs').onclick = ()=>baixarIcs(ag);
   $('#bk-form').hidden=true; $('#bk-ok').hidden=false; window.scrollTo(0,0);
   renderMeus(); fillStatic();
@@ -903,7 +941,7 @@ function renderMeus(){
     const dt = new Date(`${a.data}T${a.hora}:00`); const passado = dt<agora;
     const d = new Date(a.data+'T00:00:00');
     const conf = /^confirm/i.test(a.statusRemoto||'');
-    const st = a.status==='cancelado' ? '<span class="badge past">Cancelado</span>' : passado ? '<span class="badge past">Realizado</span>' : conf ? '<span class="badge ok">Confirmado</span>' : '<span class="badge">Aguardando confirmação</span>';
+    const st = a.status==='cancelado' ? '<span class="badge past">Cancelado</span>' : passado ? '<span class="badge past">Realizado</span>' : conf ? '<span class="badge ok">Confirmado</span>' : `<span class="badge">${DIRETO?'Agendado':'Aguardando confirmação'}</span>`;
     const acoes = (a.status==='cancelado'||passado) ? `<button class="btn btn-ghost" type="button" data-del="${a.id}">Remover</button>`
       : `<button class="btn btn-ghost" type="button" data-ics="${a.id}">Calendário</button>
          <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Gostaria de REMARCAR minha sessão de ${a.servico} de ${fmtData(d)} às ${a.hora}. Nome: ${a.nome}.`)}">Remarcar</a>
@@ -913,16 +951,18 @@ function renderMeus(){
 }
 async function cancelar(id){
   const lista = store.get('agendamentos',[]); const a = lista.find(x=>x.id==id); if(!a) return;
-  if(!confirm('Cancelar esta sessão? O horário será liberado e vamos abrir o WhatsApp para avisar.')) return;
-  const janela = window.open('', '_blank');
+  if(!confirm(DIRETO ? 'Cancelar esta sessão? O horário será liberado e a Rayles será avisada.' : 'Cancelar esta sessão? O horário será liberado e vamos abrir o WhatsApp para avisar.')) return;
+  const janela = DIRETO ? null : window.open('', '_blank');
   if(CONFIG.agendaOnline){
     try{ await fetch(CONFIG.agendaOnline,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'cancelar',id:a.id,tel:a.tel})}); }catch(e){}
     remoto.ocupados = remoto.ocupados.filter(x=>!x.startsWith(`${a.data} ${a.hora}`));
   }
   a.status='cancelado'; store.set('agendamentos',lista);
   const d=new Date(a.data+'T00:00:00');
-  const url = waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Preciso CANCELAR minha sessão de ${a.servico} de ${fmtData(d)} às ${a.hora}. Nome: ${a.nome}.`);
-  if(janela && !janela.closed) janela.location.href=url; else window.open(url,'_blank','noopener');
+  if(!DIRETO){
+    const url = waLink(`Olá, ${CONFIG.nome.split(' ')[0]}! Preciso CANCELAR minha sessão de ${a.servico} de ${fmtData(d)} às ${a.hora}. Nome: ${a.nome}.`);
+    if(janela && !janela.closed) janela.location.href=url; else window.open(url,'_blank','noopener');
+  }
   renderMeus(); renderDias(); fillStatic();
 }
 function baixarIcs(a){
